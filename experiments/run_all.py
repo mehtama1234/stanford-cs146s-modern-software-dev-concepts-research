@@ -216,15 +216,110 @@ def lab_4_loop_engineering_cage() -> dict:
     }
 
 
+def lab_5_prompt_cache_economics() -> dict:
+    """Model 100-turn coding agent session cost under uncached vs. prefix-stable cached vs. tiered routing."""
+    base_prefix = 12000  # system prompt + repo context + tool defs
+    growth_per_turn = 1100  # new tool output + assistant turn
+    out_per_turn = 350
+    turns = 80
+    # Frontier pricing ($5/M input, $0.50/M cached read, $6.25/M cache write, $25/M output)
+    # Fast/diffusion model pricing ($0.10/M input, $0.01/M cached read, $0.35/M output)
+    scenarios = [
+        ("Uncached Frontier (Mutated Line-1 Prefix)", 0.0, 0.0),
+        ("Prefix-Stable Cached Frontier (90% Cache Hit)", 0.90, 0.0),
+        ("Prefix-Stable + 65% Tiered Fast/Diffusion Routing", 0.90, 0.65),
+    ]
+    rows = []
+    for name, cache_hit, fast_share in scenarios:
+        total_in = 0
+        total_cost = 0.0
+        for t in range(turns):
+            ctx = base_prefix + t * growth_per_turn
+            total_in += ctx
+            is_fast = (t % 10) < int(fast_share * 10)
+            in_rate = 0.10 if is_fast else 5.00
+            cache_read = 0.01 if is_fast else 0.50
+            cache_write = 0.125 if is_fast else 6.25
+            out_rate = 0.35 if is_fast else 25.00
+            if cache_hit > 0 and t > 0:
+                cached_toks = ctx * cache_hit
+                fresh_toks = ctx - cached_toks
+                cost = (cached_toks * cache_read + fresh_toks * cache_write + out_per_turn * out_rate) / 1e6
+            else:
+                cost = (ctx * in_rate + out_per_turn * out_rate) / 1e6
+            total_cost += cost
+        rows.append({
+            "strategy": name,
+            "turns": turns,
+            "total_input_tokens_m": round(total_in / 1e6, 2),
+            "session_cost_usd": round(total_cost, 2),
+        })
+    savings = round((1.0 - rows[2]["session_cost_usd"] / rows[0]["session_cost_usd"]) * 100.0, 1)
+    return {
+        "id": "lab_5_prompt_cache_economics",
+        "title": "80-Turn Coding Loop: Prompt-Cache Prefix Stability & Tiered Routing",
+        "fundamental_limit": "waiting_or_movement",
+        "seed": 1465,
+        "rows": rows,
+        "takeaway": (
+            f"Over an 80-turn session ({rows[0]['total_input_tokens_m']}M cumulative input tokens), "
+            f"prefix-stable caching + 65% fast-model routing cuts cost by {savings:.1f}% "
+            f"(${rows[0]['session_cost_usd']:.2f} -> ${rows[2]['session_cost_usd']:.2f})."
+        ),
+    }
+
+
+def lab_6_eval_contamination() -> dict:
+    """Compare apparent score on a contaminated/flawed public benchmark vs. true private-repo merge rate."""
+    rng = random.Random(1466)
+    models = [
+        ("Contaminated Leaderboard Specialist", 0.32, 0.55, 0.28),  # (true_skill, mem_leak, harness_loophole)
+        ("Generalist Coding Agent", 0.52, 0.08, 0.12),
+    ]
+    trials = 1000
+    rows = []
+    for name, true_skill, mem_leak, loophole in models:
+        pub_pass = 0
+        priv_merge = 0
+        for _ in range(trials):
+            # Public benchmark: passes if truly solved OR memorized OR exploits flawed verifier
+            solved_pub = (rng.random() < true_skill) or (rng.random() < mem_leak) or (rng.random() < loophole)
+            if solved_pub:
+                pub_pass += 1
+            # Private sanitized repo: only passes if truly solved AND survives maintainer mergeability (~0.75)
+            if rng.random() < true_skill and rng.random() < 0.78:
+                priv_merge += 1
+        rows.append({
+            "model": name,
+            "public_leaderboard_pct": round(pub_pass / trials * 100.0, 1),
+            "private_maintainer_merge_pct": round(priv_merge / trials * 100.0, 1),
+            "illusion_gap_pts": round((pub_pass - priv_merge) / trials * 100.0, 1),
+        })
+    return {
+        "id": "lab_6_eval_contamination",
+        "title": "Benchmark Contamination & Verifier Loopholes vs. Private Maintainer Merge Rate",
+        "fundamental_limit": "incentive_or_proxy_gap",
+        "seed": 1466,
+        "rows": rows,
+        "takeaway": (
+            f"A contaminated model scores {rows[0]['public_leaderboard_pct']}% on a leaky public benchmark "
+            f"(beating the generalist's {rows[1]['public_leaderboard_pct']}%), yet trails badly on private "
+            f"maintainer merges ({rows[0]['private_maintainer_merge_pct']}% vs. {rows[1]['private_maintainer_merge_pct']}%)."
+        ),
+    }
+
+
 def main() -> int:
     labs = [
         lab_1_authority_conflict(),
         lab_2_mcp_vs_skills(),
         lab_3_security_review_queue(),
         lab_4_loop_engineering_cage(),
+        lab_5_prompt_cache_economics(),
+        lab_6_eval_contamination(),
     ]
     summary = {
-        "course": "Stanford CS146S: The Modern Software Developer",
+        "course": "Stanford CS146S + End-to-End Modern SWE Multi-Lens Research",
         "zero_gpu": True,
         "deterministic": True,
         "lab_count": len(labs),

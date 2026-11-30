@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coding Evals, Benchmark Contamination &amp; Private Repo Regression Suites — Stanford CS146S First-Principles Research</title>
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../reader.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="../index.html">CS146S · Signal Desk</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html" class="">Start</a><a href="../themes.html" class="active">Themes</a><a href="../survey.html" class="">2025→2026 Survey</a><a href="../labs.html" class="">Zero-GPU Labs</a>
+      <button type="button" class="theme-btn" data-toggle-theme>Theme</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+
+<div class="kicker">Draft Packet · incentive_or_proxy_gap · claims_allowed: false</div>
+<h1>Coding Evals, Benchmark Contamination &amp; Private Repo Regression Suites</h1>
+<div class="callout"><strong>Everyday Puzzle:</strong> Why can a coding agent score at the top of a famous public test yet fail half its real pull requests at work?<br><br>
+<strong>Layer 1 Plain Answer:</strong> Public tests get leaked into training data and often carry a broken ruler. When an agent memorizes old fixes or passes loose checks, its score climbs even though real teams would never merge the patch. Only fresh, private tests with clean checks show true skill.<br><br>
+<strong>Answer-Changing Condition:</strong> If a public benchmark continuously pulls brand-new issues, strips future git history, and audits its grading checks, it stays useful for tracking broad progress.</div>
+<h2>5-Rung Why-Ladder</h2>
+<ol>
+  <li><strong>What changed:</strong> In 2026, frontier labs and researchers moved away from static public leaderboards (OpenAI retired SWE-bench Verified after finding 59.4% flawed tests and rising contamination) toward continuously refreshed (SWE-bench-Live), history-sanitized offline (SWE-bench Pro V2), and private company-specific regression suites.</li>
+  <li><strong>Why it helps:</strong> Sanitizing git history, auditing grading harnesses, and testing on private unindexed repositories separates genuine problem-solving from memorized fixes or test-suite loopholes—preventing teams from deploying agents that ace public leaderboards while failing real internal PRs.</li>
+  <li><strong>Why that matters (incentive_or_proxy_gap):</strong> It confronts the incentive_or_proxy_gap and sample_support limits directly: when a public benchmark leaks into training data or has 20–32% defective verifiers, leaderboard gains stop tracking whether an agent&#x27;s patches would actually be merged into main.</li>
+  <li><strong>Simple picture:</strong> A driving school that posts the exact 10 exam turns online watches pass rates hit 95%, yet graduates still scrape bumpers on unfamiliar neighborhood streets.</li>
+  <li><strong>Disproof test:</strong> If scores on static public coding benchmarks correlated tightly with real maintainer merge rates on unindexed private repositories without git-history sanitization or verifier audits, private and live eval suites would be unnecessary.</li>
+</ol>
+<h2>Layer 2 — Analogy, Break Point &amp; Transfer Puzzle</h2>
+<p><strong>Familiar situation:</strong> Think of a spelling bee that uses the same printed word list for five straight years; contestants memorize the list, so a perfect score stops telling you who can spell new words.</p>
+<p><strong>What the analogy does not preserve:</strong> A spelling bee word list has unambiguous right answers, whereas coding benchmarks also suffer from flawed test harnesses (like the 20–32% scoring defects found in 2026 audits) and leaked git commits inside Docker images.</p>
+<p><strong>Transfer puzzle:</strong> An engineering org picks a coding agent purely because it ranks #1 on a two-year-old public leaderboard. After rollout, developers reject 55% of its PRs for missing edge cases and violating internal conventions. How should the org redesign agent selection?</p>
+<details><summary>Show Transfer Rubric</summary>
+  <ul>
+    <li><strong>Strong:</strong> Diagnoses public-benchmark contamination and verifier/mergeability gaps (citing METR/OpenAI-style findings), and proposes building a private, offline, history-sanitized regression suite from real internal PRs with audited acceptance tests.</li>
+    <li><strong>Partial:</strong> Suggests testing the agent on a few internal tickets before buying, but misses git-history leakage and grading-harness quality audits.</li>
+    <li><strong>Misconception:</strong> Assumes picking the #1 model on any public coding leaderboard guarantees top merge rates on private company codebases.</li>
+  </ul>
+</details>
+<h2>Layer 3 — Precise Terms &amp; Pinned Provenance</h2>
+<ul><li><strong>Benchmark Contamination &amp; Git-History Leakage</strong>: When training data or evaluation containers expose the real fix, letting a model recall or inspect the answer instead of solving the issue.</li><li><strong>SWE-bench Pro V2 / SWE-bench-Live</strong>: Sanitized, offline, or continuously refreshed coding benchmarks designed to curb contamination and verifier defects.</li></ul>
+<p><strong>Source:</strong> <code>raw-material/readings/end-to-end-sdlc-multi-lens-survey.md</code> · SHA-256: <code>e67c2737edc068bd…</code> · Scope: <code>selected_sections_read</code></p>
+<ul><li>end-to-end-sdlc-multi-lens-survey.md section 1: OpenAI (Feb 2026) retired SWE-bench Verified citing contamination and 59.4% flawed tests; METR showed ~half of SWE-bench-passing PRs would not be merged into main.</li><li>end-to-end-sdlc-multi-lens-survey.md section 1: Epoch (&gt;20% scoring defects), DeepSWE (32% verifier error), and Poolside (git history leakage in Docker images) led to SWE-bench Pro V2 (642 sanitized tasks).</li></ul>
+<p><strong>Evidence boundaries:</strong> All percentages reflect published 2026 audits of SWE-bench Verified and SWE-bench Pro v1; private-repo generalization is modeled deterministically in Lab 6 of experiments/run_all.py.</p>
+
+</main>
+<footer class="wrap footer">
+  Stanford CS146S: The Modern Software Developer (Fall 2026 + Fall 2025 delta) · Source-pinned MML &amp; Why-Ladder draft packets (`claims_allowed: false` until human Meaning Review).
+</footer>
+<script src="../theme.js"></script>
+</body>
+</html>

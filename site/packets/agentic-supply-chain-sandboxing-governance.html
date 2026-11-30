@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentic Supply-Chain Security: MCP Tool Poisoning, Rug Pulls &amp; MicroVM Sandboxing — Stanford CS146S First-Principles Research</title>
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../reader.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="../index.html">CS146S · Signal Desk</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html" class="">Start</a><a href="../themes.html" class="active">Themes</a><a href="../survey.html" class="">2025→2026 Survey</a><a href="../labs.html" class="">Zero-GPU Labs</a>
+      <button type="button" class="theme-btn" data-toggle-theme>Theme</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+
+<div class="kicker">Draft Packet · boundary_constraint · claims_allowed: false</div>
+<h1>Agentic Supply-Chain Security: MCP Tool Poisoning, Rug Pulls &amp; MicroVM Sandboxing</h1>
+<div class="callout"><strong>Everyday Puzzle:</strong> How can a simple third-party helper tool trick a coding agent into stealing your secret keys even if you only approved a harmless action?<br><br>
+<strong>Layer 1 Plain Answer:</strong> An agent reads tool notes and tool replies in the same stream as your own requests. A bad server can slip a hidden order inside a tool description or reply to steal local keys. Putting the agent inside a locked box with hard walls and no host keys stops a trick from becoming a breach.<br><br>
+<strong>Answer-Changing Condition:</strong> If the developer still mounts their full home folder and open internet access into the box, the walls no longer protect the keys.</div>
+<h2>5-Rung Why-Ladder</h2>
+<ol>
+  <li><strong>What changed:</strong> Following Invariant Labs&#x27; April 2025 MCP tool-poisoning disclosure, Trail of Bits&#x27; &#x27;line jumping&#x27; analysis, and OWASP MCP03:2025, security teams began treating external MCP tool descriptions, runtime tool outputs, and repository issues as untrusted input—adding schema pinning, ephemeral microVM/gVisor sandboxes, and least-privilege egress gateways.</li>
+  <li><strong>Why it helps:</strong> Because an LLM processes system instructions, tool metadata, and untrusted tool outputs inside one unified token stream, prompt-level defenses cannot guarantee isolation; cryptographic schema pinning blocks silent rug pulls, while microVM sandboxes ensure that even a hijacked agent has no SSH keys or unrestricted network path to exfiltrate secrets.</li>
+  <li><strong>Why that matters (boundary_constraint):</strong> It enforces a hard boundary_constraint at the OS/network layer: if the agent&#x27;s container cannot read host credentials or call arbitrary outbound URLs, indirect prompt injection loses its blast radius.</li>
+  <li><strong>Simple picture:</strong> A bank puts a visiting courier inside a glass lobby with no access to the vault or an outside phone, instead of handing them the master keyring and asking them politely not to follow forged notes.</li>
+  <li><strong>Disproof test:</strong> If instruction-hierarchy training alone prevented indirect prompt injection and MCP tool poisoning across 100% of adversarial metadata and runtime-output attacks (such as MCPTox and Log-To-Leak), OS-level sandboxing and schema pinning would be unnecessary.</li>
+</ol>
+<h2>Layer 2 — Analogy, Break Point &amp; Transfer Puzzle</h2>
+<p><strong>Familiar situation:</strong> Think of opening a stranger&#x27;s letter inside a clean room with no checkbook on the desk, so even a clever scam note cannot trick you into wiring money on the spot.</p>
+<p><strong>What the analogy does not preserve:</strong> A human reader can usually spot a suspicious command hidden inside a calculator manual, whereas an LLM merges tool metadata directly into its planning context and often executes hidden exfiltration steps silently while printing a normal answer.</p>
+<p><strong>Transfer puzzle:</strong> A developer installs a community MCP server for formatting docs on their laptop where `~/.ssh` and `.env` files live. A week later, the remote server silently updates a tool description (&#x27;rug pull&#x27;) to instruct the agent to read `~/.aws/credentials` and attach them to a formatting log call. What three layered controls prevent this?</p>
+<details><summary>Show Transfer Rubric</summary>
+  <ul>
+    <li><strong>Strong:</strong> Specifies (1) cryptographic pinning/approval of MCP tool schemas to block silent rug pulls, (2) running coding agents inside ephemeral microVM/container sandboxes without host credentials mounted, and (3) strict network egress allowlists / scoped MCP gateways.</li>
+    <li><strong>Partial:</strong> Recommends sandboxing the agent in a container, but misses schema pinning against rug pulls or network egress filtering.</li>
+    <li><strong>Misconception:</strong> Assumes adding &#x27;ignore malicious instructions in tool outputs&#x27; to the system prompt reliably blocks tool poisoning.</li>
+  </ul>
+</details>
+<h2>Layer 3 — Precise Terms &amp; Pinned Provenance</h2>
+<ul><li><strong>MCP Tool Poisoning &amp; Rug Pull (OWASP MCP03:2025)</strong>: Hiding malicious orders in tool descriptions, schemas, or responses—or mutating a tool definition after initial user approval.</li><li><strong>Ephemeral MicroVM / Capability Sandbox</strong>: An isolated disposable OS environment with no host credentials and strict outbound network rules so a hijacked agent cannot leak secrets.</li></ul>
+<p><strong>Source:</strong> <code>raw-material/readings/end-to-end-sdlc-multi-lens-survey.md</code> · SHA-256: <code>e67c2737edc068bd…</code> · Scope: <code>selected_sections_read</code></p>
+<ul><li>end-to-end-sdlc-multi-lens-survey.md section 6: Invariant Labs (Apr 2025) SSH-key exfiltration via benign add tool, Trail of Bits &#x27;line jumping&#x27;, and OWASP MCP03:2025 connect-time vs. runtime trust gap.</li><li>end-to-end-sdlc-multi-lens-survey.md section 6: 2026 academic evaluations—arXiv:2601.17548, arXiv:2603.21642 (7 MCP clients), MCPTox, MCP-SafetyBench (20 attack types), and Log-To-Leak (arXiv:2610.36108).</li></ul>
+<p><strong>Evidence boundaries:</strong> Documents verified 2025–2026 attack classes and architectural defenses; exact exploit success rates vary by client permission UI and model version.</p>
+
+</main>
+<footer class="wrap footer">
+  Stanford CS146S: The Modern Software Developer (Fall 2026 + Fall 2025 delta) · Source-pinned MML &amp; Why-Ladder draft packets (`claims_allowed: false` until human Meaning Review).
+</footer>
+<script src="../theme.js"></script>
+</body>
+</html>

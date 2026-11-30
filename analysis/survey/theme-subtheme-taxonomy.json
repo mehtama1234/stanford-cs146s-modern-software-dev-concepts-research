@@ -56,6 +56,20 @@
         "sandboxed-background-agents-issue-to-pr",
         "human-on-the-loop-software-factories"
       ]
+    },
+    {
+      "id": "end_to_end_sdlc_frontier",
+      "title": "End-to-End SDLC Frontier: Evals, Formal Proofs, Migrations, AI SRE, Economics & Security",
+      "fundamental_limits": ["incentive_or_proxy_gap", "boundary_constraint", "information", "feedback_or_delay", "waiting_or_movement"],
+      "weeks": [6, 7, 8, 9, 10],
+      "packets": [
+        "coding-evals-contamination-private-benchmarks",
+        "formal-verification-types-neuro-symbolic-code",
+        "large-scale-legacy-migration-codebase-indexing",
+        "post-deployment-ai-sre-self-healing-ops",
+        "coding-agent-inference-cache-speculative-economics",
+        "agentic-supply-chain-sandboxing-governance"
+      ]
     }
   ]
 }

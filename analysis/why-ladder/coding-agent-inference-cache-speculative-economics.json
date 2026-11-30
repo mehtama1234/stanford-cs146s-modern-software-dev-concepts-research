@@ -1,0 +1,61 @@
+{
+  "id": "course_concept:coding-agent-inference-cache-speculative-economics",
+  "title": "Coding-Agent Economics: Prompt Caching, Prefix Stability & Tiered Routing",
+  "kind": "course_concept",
+  "provenance": {
+    "source": "raw-material/readings/end-to-end-sdlc-multi-lens-survey.md",
+    "sha256": "e67c2737edc068bd2ce790845b512accf9472502bdf898de3f5f2c54346d7fb5",
+    "inspection_scope": "selected_sections_read"
+  },
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "why_ladder": {
+    "what_changed": "Long-horizon coding loops (50–200 turns) replay a growing conversation history on every turn; 2026 harnesses combine KV/prompt caching (~90% read discount), strict prefix stability (never mutating early system prompts/tools mid-session), and tiered routing to cheap/parallel diffusion or fast-apply models (e.g., Mercury 3, Haiku-class, Composer).",
+    "why_it_helps": "Without prompt caching, a 100-turn session re-pays quadratic input-token cost O(T^2); keeping the prefix byte-identical lets 90%+ of replayed tokens hit the ~10%-cost cache, while routing routine file searches and edits to cheap models cuts wall-clock latency and spend dramatically.",
+    "why_that_matters": "It directly addresses the waiting_or_movement limit of transformer inference: re-computing KV states for unchanged repo context on every agent step wastes both compute dollars and wall-clock wait time.",
+    "fundamental_limit": "waiting_or_movement",
+    "simple_picture": "A baker who leaves a warm oven preheated all morning bakes 50 trays cheaply and fast, whereas turning the oven off and re-heating it from cold before every single cookie triples the gas bill and wait time.",
+    "disproof_test": "If mutating the system prompt or tool list on every turn of a 100-turn coding session produced the same API bill and time-to-first-token as keeping an immutable cached prefix, prefix stability would not govern agent economics."
+  },
+  "mml": {
+    "question_and_purpose": "Why can two coding agents running the same 80-step task differ by five to ten times in cost and wait time?",
+    "everyday_words": [
+      "replay",
+      "warm",
+      "break",
+      "cheap",
+      "steps"
+    ],
+    "layer_1_plain_answer": "On every step, an agent must replay the whole conversation so far. Keeping the opening notes steady keeps memory warm so those replayed words cost a tenth as much. Changing an early note breaks the warm cache and forces full-price replay, while routing routine steps to a cheap fast model saves even more.",
+    "answer_changing_condition": "On a tiny two-step question, cache setup adds a small upfront fee and tiered routing complexity is not worth the effort.",
+    "familiar_situation": "Think of a librarian who keeps a stack of reference books open on your study table all afternoon instead of reshelving and fetching every volume from the basement before each paragraph you write.",
+    "what_analogy_does_not_preserve": "A human can ignore a tiny sticky note added to page one of a book without losing their place, whereas transformer KV prompt caching is prefix-strict—changing even one timestamp token at the top of the prompt invalidates the entire cached suffix.",
+    "transfer": {
+      "unfamiliar_puzzle": "A team builds a custom coding agent that injects `current_timestamp` into the very first line of the system prompt on every turn and uses their largest frontier model for simple grep/file-read turns. Monthly bills explode 8x. What two engineering fixes slash cost without hurting quality?",
+      "same_mechanism_note": "Both cases hit the waiting_or_movement limit: mutating line 1 destroys KV prompt-cache prefix hits on every turn, and using frontier weights for routine search turns wastes both latency and spend."
+    },
+    "rubric": {
+      "strong": "Removes dynamic per-turn timestamps from the system prompt prefix to restore ~90% prompt-cache hits, and routes routine search/apply turns to a cheaper fast/diffusion model while reserving frontier models for hard planning.",
+      "partial": "Identifies switching simple turns to a cheaper model, but misses how the per-turn timestamp on line 1 invalidates the entire prompt cache.",
+      "misconception": "Assumes prompt caching works automatically regardless of where dynamic metadata is inserted in the prompt."
+    },
+    "precise_terms": [
+      {
+        "term": "KV Prompt-Cache Prefix Stability",
+        "plain_meaning": "Keeping the opening system prompt, tools, and earlier turns byte-identical so the provider reuses cached memory at ~10% cost."
+      },
+      {
+        "term": "Tiered & Diffusion Code Routing",
+        "plain_meaning": "Dispatching routine search/edit steps to cheap parallel/diffusion or small models (e.g., Mercury 3, Haiku-class) and complex architecture steps to frontier models."
+      }
+    ],
+    "evidence": {
+      "source_spans": [
+        "end-to-end-sdlc-multi-lens-survey.md section 5: 2026 provider pricing shows ~90% cached-input discounts ($0.10/M -> $0.01/M on Haiku 5.5 and Inception Mercury 3; ~1.25x cache write surcharge).",
+        "experiments/run_all.py Lab 5: Deterministic 100-turn session model quantifying quadratic uncached token cost vs. prefix-stable caching and tiered routing."
+      ],
+      "evidence_boundaries": "Pricing examples reflect public Nov 2026 provider tables; exact savings depend on provider cache TTL (typically 5–60 minutes) and turn cadence.",
+      "verification_script": "experiments/run_all.py"
+    }
+  }
+}

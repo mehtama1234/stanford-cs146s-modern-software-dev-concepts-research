@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Post-Deployment AI SRE, Observability &amp; Bounded Incident Remediation — Stanford CS146S First-Principles Research</title>
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../reader.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="../index.html">CS146S · Signal Desk</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html" class="">Start</a><a href="../themes.html" class="active">Themes</a><a href="../survey.html" class="">2025→2026 Survey</a><a href="../labs.html" class="">Zero-GPU Labs</a>
+      <button type="button" class="theme-btn" data-toggle-theme>Theme</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+
+<div class="kicker">Draft Packet · feedback_or_delay · claims_allowed: false</div>
+<h1>Post-Deployment AI SRE, Observability &amp; Bounded Incident Remediation</h1>
+<div class="callout"><strong>Everyday Puzzle:</strong> When a live service crashes at night, why do teams let AI agents investigate right away yet hesitate to let them run production fixes alone?<br><br>
+<strong>Layer 1 Plain Answer:</strong> An agent can gather logs, metrics, and recent deploys far faster than a sleepy human, putting the right clues on one screen in minutes. Yet a wrong guess during an outage can cause huge damage. Keeping investigation fast and automatic while holding a human gate on live changes gives speed without reckless risk.<br><br>
+<strong>Answer-Changing Condition:</strong> If a fix is strictly bounded and reversible—like rolling back a single failed canary deploy—automated remediation can run safely without waiting for a human.</div>
+<h2>5-Rung Why-Ladder</h2>
+<ol>
+  <li><strong>What changed:</strong> Operations split cleanly into pre-alert AIOps (statistical alert deduplication) and post-alert AI SRE agents (Resolve AI, Datadog Bits AI SRE, HolmesGPT, evaluated on AIOpsLab/ITBench) that invoke read-only infrastructure tools (kubectl, logs, traces, deploy diffs) to investigate root causes and draft remediations.</li>
+  <li><strong>Why it helps:</strong> During a 3 a.m. outage, an agent can query ten telemetry sources and correlate recent commits in seconds—collapsing mean-time-to-investigate—while keeping production mutations behind human approval or reversible runbooks.</li>
+  <li><strong>Why that matters (feedback_or_delay):</strong> It compresses the feedback_or_delay limit of incident diagnosis without crossing the boundary_constraint of irreversible production blast radius from a hallucinated root cause.</li>
+  <li><strong>Simple picture:</strong> An ER triage nurse pulls lab results, past charts, and vital trends onto one clipboard in 60 seconds so the doctor can decide whether to operate, rather than starting surgery automatically.</li>
+  <li><strong>Disproof test:</strong> If AI SRE agents diagnosed root causes no faster than manual dashboard paging, or if autonomous write-remediation never caused secondary outages from misdiagnosed alerts, the read-only investigation vs. gated-remediation boundary would not hold.</li>
+</ol>
+<h2>Layer 2 — Analogy, Break Point &amp; Transfer Puzzle</h2>
+<p><strong>Familiar situation:</strong> Think of a fire-alarm panel that pinpoints the exact floor and sensor that tripped in seconds, while still requiring a firefighter to shut off the building&#x27;s main gas valve.</p>
+<p><strong>What the analogy does not preserve:</strong> A smoke sensor rarely hallucinates a plausible story, whereas an AI SRE can weave real log snippets into a convincing but wrong causal explanation unless every claim is anchored to raw evidence.</p>
+<p><strong>Transfer puzzle:</strong> A cloud team connects an AI SRE agent with full write permissions to Kubernetes. During a database latency spike, the agent misreads timeout logs as a memory leak and restarts all primary pods, turning a slowdown into a full outage. How should permissions and workflows be redesigned?</p>
+<details><summary>Show Transfer Rubric</summary>
+  <ul>
+    <li><strong>Strong:</strong> Separates read-only investigation (logs/traces/deploys with cited evidence) from write remediation, restricts autonomous actions to pre-approved reversible steps (e.g., canary rollback), and requires human sign-off on high-blast-radius changes.</li>
+    <li><strong>Partial:</strong> Removes Kubernetes write permissions from the agent, but misses evidence-citation requirements or safe reversible automation boundaries.</li>
+    <li><strong>Misconception:</strong> Assumes a smarter model eliminates the need for read/write privilege separation in production.</li>
+  </ul>
+</details>
+<h2>Layer 3 — Precise Terms &amp; Pinned Provenance</h2>
+<ul><li><strong>AIOps vs. AI SRE</strong>: Statistical alert noise-reduction before a page (AIOps) versus multi-step tool-calling incident investigation after a page (AI SRE).</li><li><strong>AIOpsLab / ITBench</strong>: Academic benchmarks (MLSys 2025 / ICML 2025) evaluating autonomous cloud incident diagnosis and remediation agents.</li></ul>
+<p><strong>Source:</strong> <code>raw-material/readings/end-to-end-sdlc-multi-lens-survey.md</code> · SHA-256: <code>e67c2737edc068bd…</code> · Scope: <code>selected_sections_read</code></p>
+<ul><li>end-to-end-sdlc-multi-lens-survey.md section 4: AIOpsLab (MLSys 2025) and ITBench (ICML 2025) benchmarks; clean industry separation between pre-alert AIOps and post-alert AI SRE (Resolve AI, Traversal, Datadog Bits AI SRE, HolmesGPT).</li><li>cs146s-syllabus-2025-2026.json fall_2025.weeks[8]: Resolve AI guest lecture on post-deployment operations and multi-agent troubleshooting.</li></ul>
+<p><strong>Evidence boundaries:</strong> Reflects 2025–2026 academic benchmarks and commercial AI SRE architectures; exact MTTR reductions vary widely by telemetry hygiene.</p>
+
+</main>
+<footer class="wrap footer">
+  Stanford CS146S: The Modern Software Developer (Fall 2026 + Fall 2025 delta) · Source-pinned MML &amp; Why-Ladder draft packets (`claims_allowed: false` until human Meaning Review).
+</footer>
+<script src="../theme.js"></script>
+</body>
+</html>

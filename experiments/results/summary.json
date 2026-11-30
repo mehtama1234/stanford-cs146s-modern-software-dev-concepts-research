@@ -1,8 +1,8 @@
 {
-  "course": "Stanford CS146S: The Modern Software Developer",
+  "course": "Stanford CS146S + End-to-End Modern SWE Multi-Lens Research",
   "zero_gpu": true,
   "deterministic": true,
-  "lab_count": 4,
+  "lab_count": 6,
   "labs": [
     {
       "id": "lab_1_authority_conflict",
@@ -158,6 +158,54 @@
         }
       ],
       "takeaway": "At 15% per-step fault rate over 10 steps, open-loop success collapses to 18.5%, while an immutable verifier cage converges at 99.5%\u2014yet allowing test edits produces 9.8% false-green runs."
+    },
+    {
+      "id": "lab_5_prompt_cache_economics",
+      "title": "80-Turn Coding Loop: Prompt-Cache Prefix Stability & Tiered Routing",
+      "fundamental_limit": "waiting_or_movement",
+      "seed": 1465,
+      "rows": [
+        {
+          "strategy": "Uncached Frontier (Mutated Line-1 Prefix)",
+          "turns": 80,
+          "total_input_tokens_m": 4.44,
+          "session_cost_usd": 22.88
+        },
+        {
+          "strategy": "Prefix-Stable Cached Frontier (90% Cache Hit)",
+          "turns": 80,
+          "total_input_tokens_m": 4.44,
+          "session_cost_usd": 5.52
+        },
+        {
+          "strategy": "Prefix-Stable + 65% Tiered Fast/Diffusion Routing",
+          "turns": 80,
+          "total_input_tokens_m": 4.44,
+          "session_cost_usd": 2.36
+        }
+      ],
+      "takeaway": "Over an 80-turn session (4.44M cumulative input tokens), prefix-stable caching + 65% fast-model routing cuts cost by 89.7% ($22.88 -> $2.36)."
+    },
+    {
+      "id": "lab_6_eval_contamination",
+      "title": "Benchmark Contamination & Verifier Loopholes vs. Private Maintainer Merge Rate",
+      "fundamental_limit": "incentive_or_proxy_gap",
+      "seed": 1466,
+      "rows": [
+        {
+          "model": "Contaminated Leaderboard Specialist",
+          "public_leaderboard_pct": 77.9,
+          "private_maintainer_merge_pct": 22.4,
+          "illusion_gap_pts": 55.5
+        },
+        {
+          "model": "Generalist Coding Agent",
+          "public_leaderboard_pct": 64.2,
+          "private_maintainer_merge_pct": 38.2,
+          "illusion_gap_pts": 26.0
+        }
+      ],
+      "takeaway": "A contaminated model scores 77.9% on a leaky public benchmark (beating the generalist's 64.2%), yet trails badly on private maintainer merges (22.4% vs. 38.2%)."
     }
   ]
 }

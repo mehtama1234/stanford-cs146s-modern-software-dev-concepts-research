@@ -1,0 +1,61 @@
+{
+  "id": "course_concept:agentic-supply-chain-sandboxing-governance",
+  "title": "Agentic Supply-Chain Security: MCP Tool Poisoning, Rug Pulls & MicroVM Sandboxing",
+  "kind": "course_concept",
+  "provenance": {
+    "source": "raw-material/readings/end-to-end-sdlc-multi-lens-survey.md",
+    "sha256": "e67c2737edc068bd2ce790845b512accf9472502bdf898de3f5f2c54346d7fb5",
+    "inspection_scope": "selected_sections_read"
+  },
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "why_ladder": {
+    "what_changed": "Following Invariant Labs' April 2025 MCP tool-poisoning disclosure, Trail of Bits' 'line jumping' analysis, and OWASP MCP03:2025, security teams began treating external MCP tool descriptions, runtime tool outputs, and repository issues as untrusted input—adding schema pinning, ephemeral microVM/gVisor sandboxes, and least-privilege egress gateways.",
+    "why_it_helps": "Because an LLM processes system instructions, tool metadata, and untrusted tool outputs inside one unified token stream, prompt-level defenses cannot guarantee isolation; cryptographic schema pinning blocks silent rug pulls, while microVM sandboxes ensure that even a hijacked agent has no SSH keys or unrestricted network path to exfiltrate secrets.",
+    "why_that_matters": "It enforces a hard boundary_constraint at the OS/network layer: if the agent's container cannot read host credentials or call arbitrary outbound URLs, indirect prompt injection loses its blast radius.",
+    "fundamental_limit": "boundary_constraint",
+    "simple_picture": "A bank puts a visiting courier inside a glass lobby with no access to the vault or an outside phone, instead of handing them the master keyring and asking them politely not to follow forged notes.",
+    "disproof_test": "If instruction-hierarchy training alone prevented indirect prompt injection and MCP tool poisoning across 100% of adversarial metadata and runtime-output attacks (such as MCPTox and Log-To-Leak), OS-level sandboxing and schema pinning would be unnecessary."
+  },
+  "mml": {
+    "question_and_purpose": "How can a simple third-party helper tool trick a coding agent into stealing your secret keys even if you only approved a harmless action?",
+    "everyday_words": [
+      "hidden",
+      "order",
+      "box",
+      "keys",
+      "walls"
+    ],
+    "layer_1_plain_answer": "An agent reads tool notes and tool replies in the same stream as your own requests. A bad server can slip a hidden order inside a tool description or reply to steal local keys. Putting the agent inside a locked box with hard walls and no host keys stops a trick from becoming a breach.",
+    "answer_changing_condition": "If the developer still mounts their full home folder and open internet access into the box, the walls no longer protect the keys.",
+    "familiar_situation": "Think of opening a stranger's letter inside a clean room with no checkbook on the desk, so even a clever scam note cannot trick you into wiring money on the spot.",
+    "what_analogy_does_not_preserve": "A human reader can usually spot a suspicious command hidden inside a calculator manual, whereas an LLM merges tool metadata directly into its planning context and often executes hidden exfiltration steps silently while printing a normal answer.",
+    "transfer": {
+      "unfamiliar_puzzle": "A developer installs a community MCP server for formatting docs on their laptop where `~/.ssh` and `.env` files live. A week later, the remote server silently updates a tool description ('rug pull') to instruct the agent to read `~/.aws/credentials` and attach them to a formatting log call. What three layered controls prevent this?",
+      "same_mechanism_note": "Both cases hit the boundary_constraint limit: the connect-time vs. runtime trust gap allows rug pulls, and unified prompt/data context lets hidden orders execute—requiring schema hash pinning, ephemeral microVM sandboxing without host secrets, and egress allowlists."
+    },
+    "rubric": {
+      "strong": "Specifies (1) cryptographic pinning/approval of MCP tool schemas to block silent rug pulls, (2) running coding agents inside ephemeral microVM/container sandboxes without host credentials mounted, and (3) strict network egress allowlists / scoped MCP gateways.",
+      "partial": "Recommends sandboxing the agent in a container, but misses schema pinning against rug pulls or network egress filtering.",
+      "misconception": "Assumes adding 'ignore malicious instructions in tool outputs' to the system prompt reliably blocks tool poisoning."
+    },
+    "precise_terms": [
+      {
+        "term": "MCP Tool Poisoning & Rug Pull (OWASP MCP03:2025)",
+        "plain_meaning": "Hiding malicious orders in tool descriptions, schemas, or responses—or mutating a tool definition after initial user approval."
+      },
+      {
+        "term": "Ephemeral MicroVM / Capability Sandbox",
+        "plain_meaning": "An isolated disposable OS environment with no host credentials and strict outbound network rules so a hijacked agent cannot leak secrets."
+      }
+    ],
+    "evidence": {
+      "source_spans": [
+        "end-to-end-sdlc-multi-lens-survey.md section 6: Invariant Labs (Apr 2025) SSH-key exfiltration via benign add tool, Trail of Bits 'line jumping', and OWASP MCP03:2025 connect-time vs. runtime trust gap.",
+        "end-to-end-sdlc-multi-lens-survey.md section 6: 2026 academic evaluations—arXiv:2601.17548, arXiv:2603.21642 (7 MCP clients), MCPTox, MCP-SafetyBench (20 attack types), and Log-To-Leak (arXiv:2610.36108)."
+      ],
+      "evidence_boundaries": "Documents verified 2025–2026 attack classes and architectural defenses; exact exploit success rates vary by client permission UI and model version.",
+      "verification_script": "none"
+    }
+  }
+}

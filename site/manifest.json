@@ -1,7 +1,7 @@
 {
-  "file_count": 46,
+  "file_count": 52,
   "files": {
-    "index.html": "109e05c6ddc1ea72fd6d530effb44175099b7f0574c1e5b0ad0f2e2c169e1018",
+    "index.html": "26d25840908b30b6d0d3435230b0ac4ed1a10ff93a19c4018ce3e0af2693b2d0",
     "kit/boards.css": "cefe46512885cddfd3bb049aec9f23bfe0d741fc4da15bde0b4821373e6d47b8",
     "kit/charts.js": "f70df18a8217f7813863e37e3a4fb38262c783b98369abf539695bd601fe7cc8",
     "kit/course.css": "14bd40c8010294afcea617c32dc8a4c6bca699356cfb47edd7baa541f06c100f",
@@ -27,18 +27,24 @@
     "kit/fonts/source-serif-4-latin-wght-normal.woff2": "382475f38242c52d42a3e5ff8dc69b5d73f10d0d21e4550b5fe232984688779a",
     "kit/site.css": "983829bb41a9eb876bd6530f0d0cee3cfbf684a5bff9ce1bc6a60649f5d072ab",
     "kit/tokens.css": "0322c791baed59df5d85b74dbdde8f2c8467f02b9aa60356ebf53df987c1ce35",
-    "labs.html": "5f8ead75975c12990a4965af3cfd72f53153b6831ce4ce8c19e6cb9e9e43d5aa",
+    "labs.html": "9627321810c7a5c255c3ca53a74babd612b16c6dad124ef044d7251d97532a1e",
     "packets/agent-skills-vs-mcp-progressive-disclosure.html": "b948f1d7213cac70759a1091fbf0ec55572b9146e1be1c832aafe3b58ba51155",
     "packets/agentic-code-review-faros-paradox.html": "c7f190966e6620c225123b72aaf31fad511c5d14075da6471c1363c22e92359d",
+    "packets/agentic-supply-chain-sandboxing-governance.html": "fba85551aa520567c321ebc64c95dad2acaa919be9bb29b5af43cb083849f6c9",
     "packets/ai-security-scanning-false-positive-trap.html": "a1bbe898b33be88c11c439bc8d98c36f8a54f447a045c85b067ff478e2fc306f",
     "packets/authority-maps-and-stale-doc-conflicts.html": "01160568295a1a279958e3d954c5f86555cefea20c8dc20cbfcbc29ec0cd8cbc",
+    "packets/coding-agent-inference-cache-speculative-economics.html": "cfccd0f023437299576cf730ae4465ed2134d98ec54a2f8a0e79e92c8d6d5ba9",
     "packets/coding-agent-loop-and-trace-dissection.html": "a9d88217af7e7f3fa7befdc0f48c32264b54fb448344bafc219225782a06e036",
+    "packets/coding-evals-contamination-private-benchmarks.html": "f63f518287b3ecbd9ad4b2781a359f05c0ce60eb61d465f98c472ba89313edd5",
     "packets/deterministic-hooks-and-harness-boundaries.html": "6ce88e0192f25cf686f71a8e40a09c6698a1e9f190c9cb692e3efb9e064a364e",
     "packets/eight-pillar-agent-readiness.html": "752cbe25fa1bd94d8404f7e6b46343e6991a0aebcfef428d8334a6fcac53c845",
+    "packets/formal-verification-types-neuro-symbolic-code.html": "210c64ab016980c32516abd1e5386e37ec04bf9dec85483d252f2657b50b8526",
     "packets/four-context-failure-modes.html": "87f8fab1cad75d869e5bd736f2f622178e4b8307a702b261e32e7cb5dc968ee0",
     "packets/human-on-the-loop-software-factories.html": "94a147e987b0a6fdef355b2d14d7a9f36e88edb74b62aceca897bfd0a5c959f1",
+    "packets/large-scale-legacy-migration-codebase-indexing.html": "c79b0a3dfad42ca0c2a1f04598235c72590bb269facf29bd945cdcf0fabada27",
     "packets/loop-engineering-feedback-cages.html": "33e8b4c9df52d1a450039f30df9e126d47de9fb93d229e0a5b1458bf3ac2d04b",
     "packets/mcp-tool-ergonomics-and-oauth.html": "c1c6e693ea6f9b67372e026a41db46a69429bed0b940be4cae2c5a23618f6bac",
+    "packets/post-deployment-ai-sre-self-healing-ops.html": "792c30aa12591f071f0be1159985bb08f82027e501f5fac00a5ba7c6989ebaa0",
     "packets/repo-context-files-signal-vs-noise.html": "ae337f29fa29dd3c093a5ec330a56bf36957f23a39e4cfe0203ea5b418a2b03a",
     "packets/sandboxed-background-agents-issue-to-pr.html": "6230171635b924c38de5c5721af41927aa8cbea948d34eec5ce9f1fe0c8ea0b0",
     "packets/spec-driven-development-reppit.html": "4a67a22d12f49e1e1560067e58ba6e57bae89a57fc4630397f5dc20dce6a7429",
@@ -46,6 +52,6 @@
     "reader.css": "edee35d6687c52a8dc9f49683af75c517f96af53b5020e336f11173429f3db05",
     "survey.html": "62ac0f4b31195bd95ac26dd94f8f79c07f3a3782e30a7c7f73a5fe2fd4eac3b7",
     "theme.js": "68363f79bbc0bba9732ec055f2876bc2284708c3fbd075c6b4cf914be82fbd93",
-    "themes.html": "3210da3f48ab40d5c55e04cd1eceaef835ebb1ee02ef795c9f8d9f3203f879cd"
+    "themes.html": "c76a7179e7862a6bdf9ab15b752248c48e402f73b1d237d917e26cbb5b367de8"
   }
 }

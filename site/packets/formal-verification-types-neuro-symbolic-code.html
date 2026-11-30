@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formal Verification, Strong Types &amp; Neuro-Symbolic Synthesis (Vericoding) — Stanford CS146S First-Principles Research</title>
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../reader.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="../index.html">CS146S · Signal Desk</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html" class="">Start</a><a href="../themes.html" class="active">Themes</a><a href="../survey.html" class="">2025→2026 Survey</a><a href="../labs.html" class="">Zero-GPU Labs</a>
+      <button type="button" class="theme-btn" data-toggle-theme>Theme</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+
+<div class="kicker">Draft Packet · boundary_constraint · claims_allowed: false</div>
+<h1>Formal Verification, Strong Types &amp; Neuro-Symbolic Synthesis (Vericoding)</h1>
+<div class="callout"><strong>Everyday Puzzle:</strong> When agents write code ten times faster, how can a team check critical logic with zero false alarms?<br><br>
+<strong>Layer 1 Plain Answer:</strong> Normal tests only check a few sample cases, and AI reviewers raise too many false alarms. A strict formal check forces the helper to supply a step-by-step proof that its code obeys every rule on every input. Humans then focus on checking the rules instead of hunting bugs line by line.<br><br>
+<strong>Answer-Changing Condition:</strong> If the written rules themselves are too weak or leave out a real requirement, a perfect proof still proves the wrong thing.</div>
+<h2>5-Rung Why-Ladder</h2>
+<ol>
+  <li><strong>What changed:</strong> Research and verification teams in 2025–2026 pair LLMs with machine-checked proof assistants and auto-active verifiers (Dafny, Verus/Rust, Lean 4) in neuro-symbolic loops—shifting humans from writing low-level proof tactics to reviewing formal specifications.</li>
+  <li><strong>Why it helps:</strong> Unlike unit tests (which check only sampled inputs) or LLM code reviewers (which carry ~85% false-positive noise), a type checker or SMT/proof verifier mathematically rejects every invalid proof with zero false positives, turning cheap LLM retries into certified correctness.</li>
+  <li><strong>Why that matters (boundary_constraint):</strong> It establishes a hard boundary_constraint that scales cleanly with 10x agent code volume: once a specification is right, the verifier never grows tired, never rubber-stamps, and never misses an edge case.</li>
+  <li><strong>Simple picture:</strong> Instead of hiring ten inspectors to eyeball whether a bridge truss looks sturdy, you run the blueprint through a structural physics checker that refuses to sign off until every load equation balances.</li>
+  <li><strong>Disproof test:</strong> If LLM-generated formal proofs regularly passed Lean/Dafny/Verus type-checking while still violating the checked specification, or if writing and auditing formal specs always cost more than fixing production bugs in safety-critical modules, vericoding would fail to pay off.</li>
+</ol>
+<h2>Layer 2 — Analogy, Break Point &amp; Transfer Puzzle</h2>
+<p><strong>Familiar situation:</strong> Think of a spell-checker versus a strict accounting ledger that refuses to close the books unless debits and credits balance to the exact cent.</p>
+<p><strong>What the analogy does not preserve:</strong> An accounting ledger checks simple arithmetic automatically, whereas writing formal program specifications and helping solvers discharge complex invariants still demands skilled human judgment—which is why off-the-shelf LLMs succeed far more often in auto-active Dafny (82%) than interactive Lean 4 (27%).</p>
+<p><strong>Transfer puzzle:</strong> A fintech team uses an LLM to rewrite its core ledger settlement module. Unit tests pass, yet reviewers worry about subtle integer-overflow and double-spend corner cases. How can they use a neuro-symbolic workflow, and what new risk must humans still review?</p>
+<details><summary>Show Transfer Rubric</summary>
+  <ul>
+    <li><strong>Strong:</strong> Proposes encoding conservation/non-overflow invariants in a machine-checked verifier (e.g., Verus/Rust or Dafny) with an LLM retry loop, and explicitly warns that humans must audit the formal specification so no vacuous specs or sorry placeholders slip through.</li>
+    <li><strong>Partial:</strong> Recommends adding strong types or formal verification to the settlement module, but misses the risk of weak/misaligned specifications.</li>
+    <li><strong>Misconception:</strong> Assumes adding more unit tests or a second LLM reviewer gives the same guarantee as a machine-checked proof.</li>
+  </ul>
+</details>
+<h2>Layer 3 — Precise Terms &amp; Pinned Provenance</h2>
+<ul><li><strong>Vericoding (Neuro-Symbolic Program Synthesis)</strong>: Generating code together with a machine-checked proof in a loop against a formal verifier like Dafny, Verus, or Lean 4.</li><li><strong>Auto-Active vs. Interactive Verifier</strong>: SMT-backed verifiers (Dafny, Verus) that automate routine proof steps versus interactive theorem provers (Lean 4) requiring explicit tactic scripts.</li></ul>
+<p><strong>Source:</strong> <code>raw-material/readings/end-to-end-sdlc-multi-lens-survey.md</code> · SHA-256: <code>e67c2737edc068bd…</code> · Scope: <code>selected_sections_read</code></p>
+<ul><li>end-to-end-sdlc-multi-lens-survey.md section 2: Benchmark for Vericoding (2025-2026) reported off-the-shelf LLM success of 27% in Lean, 44% in Verus/Rust, and 82% in Dafny.</li><li>end-to-end-sdlc-multi-lens-survey.md section 2: Nov 2026 Dafny study verified 37 complex graph/transition algorithms (including Hopcroft-Tarjan triconnectivity) in hours to days; Stanford VeriBench (NeurIPS 2026) tracks Lean 4 artifacts and remaining sorry placeholders.</li></ul>
+<p><strong>Evidence boundaries:</strong> Vericoding success rates (27%/44%/82%) apply to benchmark synthesis suites rather than arbitrary legacy enterprise monorepos; formalization overhead remains non-trivial outside core invariants.</p>
+
+</main>
+<footer class="wrap footer">
+  Stanford CS146S: The Modern Software Developer (Fall 2026 + Fall 2025 delta) · Source-pinned MML &amp; Why-Ladder draft packets (`claims_allowed: false` until human Meaning Review).
+</footer>
+<script src="../theme.js"></script>
+</body>
+</html>
