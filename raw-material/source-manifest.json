@@ -1,0 +1,299 @@
+{
+  "course": "Stanford CS146S: The Modern Software Developer",
+  "site_url": "https://themodernsoftware.dev/",
+  "assignments_repo": "https://github.com/mihail911/modern-software-dev-assignments",
+  "harvested_at_utc": "2026-11-30T05:20:08.834640+00:00",
+  "total_pinned_files": 29,
+  "files": [
+    {
+      "local_path": "raw-material/assignments/fall2026/README.md",
+      "source_url": "https://github.com/mihail911/modern-software-dev-assignments/blob/f4f9d18834e1cd2f6d011c8931cf2ad50bcb0079/README.md",
+      "upstream_repo": "mihail911/modern-software-dev-assignments",
+      "branch": "master",
+      "commit_sha": "f4f9d18834e1cd2f6d011c8931cf2ad50bcb0079",
+      "sha256": "de19d7f8f55b55fc5983f3bcda5a68b0103c7641ad2ee068d67e0668e9e86e27",
+      "bytes": 824,
+      "inspection_scope": "complete_source_read"
+    },
+    {
+      "local_path": "raw-material/assignments/fall2026/week1/assignment.md",
+      "source_url": "https://github.com/mihail911/modern-software-dev-assignments/blob/f4f9d18834e1cd2f6d011c8931cf2ad50bcb0079/week1/assignment.md",
+      "upstream_repo": "mihail911/modern-software-dev-assignments",
+      "branch": "master",
+      "commit_sha": "f4f9d18834e1cd2f6d011c8931cf2ad50bcb0079",
+      "sha256": "690229137e566f4bd81ee591c71711ca6a965a089a2a5eb518d6a030d47e0ff8",
+      "bytes": 10070,
+      "inspection_scope": "complete_source_read"
+    },
+    {
+      "local_path": "raw-material/assignments/fall2026/week1/writeup.md",
+      "source_url": "https://github.com/mihail911/modern-software-dev-assignments/blob/f4f9d18834e1cd2f6d011c8931cf2ad50bcb0079/week1/writeup.md",
+      "upstream_repo": "mihail911/modern-software-dev-assignments",
+      "branch": "master",
+      "commit_sha": "f4f9d18834e1cd2f6d011c8931cf2ad50bcb0079",
+      "sha256": "34aff1fc88dfcba0c378755f06d935fea3ad3cec4447a74a36367fd0b507b244",
+      "bytes": 3393,
+      "inspection_scope": "complete_source_read"
+    },
+    {
+      "local_path": "raw-material/assignments/fall2026/week2/assignment.md",
+      "source_url": "https://github.com/mihail911/modern-software-dev-assignments/blob/f4f9d18834e1cd2f6d011c8931cf2ad50bcb0079/week2/assignment.md",
+      "upstream_repo": "mihail911/modern-software-dev-assignments",
+      "branch": "master",
+      "commit_sha": "f4f9d18834e1cd2f6d011c8931cf2ad50bcb0079",
+      "sha256": "ea590fa307a23f2768067f3bb594432ecb07e14ab9093488fcc4873df2d69651",
+      "bytes": 5165,
+      "inspection_scope": "complete_source_read"
+    },
+    {
+      "local_path": "raw-material/assignments/fall2026/week2/writeup.md",
+      "source_url": "https://github.com/mihail911/modern-software-dev-assignments/blob/f4f9d18834e1cd2f6d011c8931cf2ad50bcb0079/week2/writeup.md",
+      "upstream_repo": "mihail911/modern-software-dev-assignments",
+      "branch": "master",
+      "commit_sha": "f4f9d18834e1cd2f6d011c8931cf2ad50bcb0079",
+      "sha256": "85fdef1ca040821cce936a065d11219be8f5fb5f57b2b30da3455973f68a6b93",
+      "bytes": 1757,
+      "inspection_scope": "complete_source_read"
+    },
+    {
+      "local_path": "raw-material/assignments/fall2026/week3/assignment.md",
+      "source_url": "https://github.com/mihail911/modern-software-dev-assignments/blob/f4f9d18834e1cd2f6d011c8931cf2ad50bcb0079/week3/assignment.md",
+      "upstream_repo": "mihail911/modern-software-dev-assignments",
+      "branch": "master",
+      "commit_sha": "f4f9d18834e1cd2f6d011c8931cf2ad50bcb0079",
+      "sha256": "2e942e8a4a915fbb956fadf691215d6ab57e0f141992cec72836dce63aec02b7",
+      "bytes": 4960,
+      "inspection_scope": "complete_source_read"
+    },
+    {
+      "local_path": "raw-material/assignments/fall2026/week3/writeup.md",
+      "source_url": "https://github.com/mihail911/modern-software-dev-assignments/blob/f4f9d18834e1cd2f6d011c8931cf2ad50bcb0079/week3/writeup.md",
+      "upstream_repo": "mihail911/modern-software-dev-assignments",
+      "branch": "master",
+      "commit_sha": "f4f9d18834e1cd2f6d011c8931cf2ad50bcb0079",
+      "sha256": "c332acd31fc18fc79bcaaa04cd65653c894a1f84e186dc92600383cce38ec67b",
+      "bytes": 1193,
+      "inspection_scope": "complete_source_read"
+    },
+    {
+      "local_path": "raw-material/assignments/fall2026/week4/assignment.md",
+      "source_url": "https://github.com/mihail911/modern-software-dev-assignments/blob/f4f9d18834e1cd2f6d011c8931cf2ad50bcb0079/week4/assignment.md",
+      "upstream_repo": "mihail911/modern-software-dev-assignments",
+      "branch": "master",
+      "commit_sha": "f4f9d18834e1cd2f6d011c8931cf2ad50bcb0079",
+      "sha256": "f807f34e31c0e58b9d77bd2409be8774108e8847dd2c7c246eb985cae057cc99",
+      "bytes": 3794,
+      "inspection_scope": "complete_source_read"
+    },
+    {
+      "local_path": "raw-material/assignments/fall2026/week4/writeup.md",
+      "source_url": "https://github.com/mihail911/modern-software-dev-assignments/blob/f4f9d18834e1cd2f6d011c8931cf2ad50bcb0079/week4/writeup.md",
+      "upstream_repo": "mihail911/modern-software-dev-assignments",
+      "branch": "master",
+      "commit_sha": "f4f9d18834e1cd2f6d011c8931cf2ad50bcb0079",
+      "sha256": "5183926146e8c590e251db8547903e9cd0bb2d87761146a8ad8fc5b300a033d1",
+      "bytes": 958,
+      "inspection_scope": "complete_source_read"
+    },
+    {
+      "local_path": "raw-material/assignments/fall2026/week5/assignment.md",
+      "source_url": "https://github.com/mihail911/modern-software-dev-assignments/blob/f4f9d18834e1cd2f6d011c8931cf2ad50bcb0079/week5/assignment.md",
+      "upstream_repo": "mihail911/modern-software-dev-assignments",
+      "branch": "master",
+      "commit_sha": "f4f9d18834e1cd2f6d011c8931cf2ad50bcb0079",
+      "sha256": "28ffeae940d00a12fa534e51169dcdf17d45f627b70d8b6201c6102b6d37df0f",
+      "bytes": 3412,
+      "inspection_scope": "complete_source_read"
+    },
+    {
+      "local_path": "raw-material/assignments/fall2026/week5/writeup.md",
+      "source_url": "https://github.com/mihail911/modern-software-dev-assignments/blob/f4f9d18834e1cd2f6d011c8931cf2ad50bcb0079/week5/writeup.md",
+      "upstream_repo": "mihail911/modern-software-dev-assignments",
+      "branch": "master",
+      "commit_sha": "f4f9d18834e1cd2f6d011c8931cf2ad50bcb0079",
+      "sha256": "afbc3ed417fdb294e851a28b6fabd582592b59ce50ebc8d07d0d2621a904dd21",
+      "bytes": 1630,
+      "inspection_scope": "complete_source_read"
+    },
+    {
+      "local_path": "raw-material/assignments/fall2026/week6/app/README.md",
+      "source_url": "https://github.com/mihail911/modern-software-dev-assignments/blob/f4f9d18834e1cd2f6d011c8931cf2ad50bcb0079/week6/app/README.md",
+      "upstream_repo": "mihail911/modern-software-dev-assignments",
+      "branch": "master",
+      "commit_sha": "f4f9d18834e1cd2f6d011c8931cf2ad50bcb0079",
+      "sha256": "a907246c5e229ff0b19e3edec94f62e8da6629c2732d5991fe79b7d33a200009",
+      "bytes": 2528,
+      "inspection_scope": "complete_source_read"
+    },
+    {
+      "local_path": "raw-material/assignments/fall2026/week6/app/AGENTS.md",
+      "source_url": "https://github.com/mihail911/modern-software-dev-assignments/blob/f4f9d18834e1cd2f6d011c8931cf2ad50bcb0079/week6/app/AGENTS.md",
+      "upstream_repo": "mihail911/modern-software-dev-assignments",
+      "branch": "master",
+      "commit_sha": "f4f9d18834e1cd2f6d011c8931cf2ad50bcb0079",
+      "sha256": "4d0f5b96560a2cfd0e26273ab2dca5e1d36940661ae4d5202c83be3a135e8515",
+      "bytes": 1786,
+      "inspection_scope": "complete_source_read"
+    },
+    {
+      "local_path": "raw-material/assignments/fall2026/week6/app/CLAUDE.md",
+      "source_url": "https://github.com/mihail911/modern-software-dev-assignments/blob/f4f9d18834e1cd2f6d011c8931cf2ad50bcb0079/week6/app/CLAUDE.md",
+      "upstream_repo": "mihail911/modern-software-dev-assignments",
+      "branch": "master",
+      "commit_sha": "f4f9d18834e1cd2f6d011c8931cf2ad50bcb0079",
+      "sha256": "ba8947ffd7a76b35158b39d4fc17f7bf64aab6f1b2a5c45b11c08f25c2a29f0b",
+      "bytes": 894,
+      "inspection_scope": "complete_source_read"
+    },
+    {
+      "local_path": "raw-material/assignments/fall2026/week6/app/contracts/delivery.md",
+      "source_url": "https://github.com/mihail911/modern-software-dev-assignments/blob/f4f9d18834e1cd2f6d011c8931cf2ad50bcb0079/week6/app/contracts/delivery.md",
+      "upstream_repo": "mihail911/modern-software-dev-assignments",
+      "branch": "master",
+      "commit_sha": "f4f9d18834e1cd2f6d011c8931cf2ad50bcb0079",
+      "sha256": "6adc235b54ba56427850f930e7889289ce56b1783a03a16080e10d922771a2d0",
+      "bytes": 493,
+      "inspection_scope": "complete_source_read"
+    },
+    {
+      "local_path": "raw-material/assignments/fall2026/week6/app/contracts/harness.md",
+      "source_url": "https://github.com/mihail911/modern-software-dev-assignments/blob/f4f9d18834e1cd2f6d011c8931cf2ad50bcb0079/week6/app/contracts/harness.md",
+      "upstream_repo": "mihail911/modern-software-dev-assignments",
+      "branch": "master",
+      "commit_sha": "f4f9d18834e1cd2f6d011c8931cf2ad50bcb0079",
+      "sha256": "f8ac96ecc987c543d89f92302c83f02248861258daca2b7185ee9212e6cc154b",
+      "bytes": 3923,
+      "inspection_scope": "complete_source_read"
+    },
+    {
+      "local_path": "raw-material/assignments/fall2026/week6/app/contracts/evidence.md",
+      "source_url": "https://github.com/mihail911/modern-software-dev-assignments/blob/f4f9d18834e1cd2f6d011c8931cf2ad50bcb0079/week6/app/contracts/evidence.md",
+      "upstream_repo": "mihail911/modern-software-dev-assignments",
+      "branch": "master",
+      "commit_sha": "f4f9d18834e1cd2f6d011c8931cf2ad50bcb0079",
+      "sha256": "bd0c3b0705cd51beb8d8f187f200094c00e6d205e020cb8f9d5edabaef193894",
+      "bytes": 4085,
+      "inspection_scope": "complete_source_read"
+    },
+    {
+      "local_path": "raw-material/assignments/fall2026/week6/app/docs/adr/0003-at-most-once-delivery.md",
+      "source_url": "https://github.com/mihail911/modern-software-dev-assignments/blob/f4f9d18834e1cd2f6d011c8931cf2ad50bcb0079/week6/app/docs/adr/0003-at-most-once-delivery.md",
+      "upstream_repo": "mihail911/modern-software-dev-assignments",
+      "branch": "master",
+      "commit_sha": "f4f9d18834e1cd2f6d011c8931cf2ad50bcb0079",
+      "sha256": "dd130f132106cc59ec1924139a63c3e06f079d9dd13c6a86aafb2c9efb4d8df1",
+      "bytes": 1854,
+      "inspection_scope": "complete_source_read"
+    },
+    {
+      "local_path": "raw-material/assignments/fall2026/week6/app/docs/adr/0006-api-assigns-delivery-ids.md",
+      "source_url": "https://github.com/mihail911/modern-software-dev-assignments/blob/f4f9d18834e1cd2f6d011c8931cf2ad50bcb0079/week6/app/docs/adr/0006-api-assigns-delivery-ids.md",
+      "upstream_repo": "mihail911/modern-software-dev-assignments",
+      "branch": "master",
+      "commit_sha": "f4f9d18834e1cd2f6d011c8931cf2ad50bcb0079",
+      "sha256": "390eb3183d7b9483bd0c04ed62e179e1f2a5e32f45fe5bcd65d526b620495f2d",
+      "bytes": 1614,
+      "inspection_scope": "complete_source_read"
+    },
+    {
+      "local_path": "raw-material/assignments/fall2026/week6/app/docs/adr/0008-router-owns-delivery-identity.md",
+      "source_url": "https://github.com/mihail911/modern-software-dev-assignments/blob/f4f9d18834e1cd2f6d011c8931cf2ad50bcb0079/week6/app/docs/adr/0008-router-owns-delivery-identity.md",
+      "upstream_repo": "mihail911/modern-software-dev-assignments",
+      "branch": "master",
+      "commit_sha": "f4f9d18834e1cd2f6d011c8931cf2ad50bcb0079",
+      "sha256": "ce5787fe3f147420df1d627add129bbbce70febb6aade176cfeec2f207b32f63",
+      "bytes": 1949,
+      "inspection_scope": "complete_source_read"
+    },
+    {
+      "local_path": "raw-material/assignments/fall2026/week6/app/docs/adr/0009-at-least-once-delivery.md",
+      "source_url": "https://github.com/mihail911/modern-software-dev-assignments/blob/f4f9d18834e1cd2f6d011c8931cf2ad50bcb0079/week6/app/docs/adr/0009-at-least-once-delivery.md",
+      "upstream_repo": "mihail911/modern-software-dev-assignments",
+      "branch": "master",
+      "commit_sha": "f4f9d18834e1cd2f6d011c8931cf2ad50bcb0079",
+      "sha256": "4039e755dafdd8c5f6f71b31854ea334bcec4cce1f0128dc3918cb4c18fa91e5",
+      "bytes": 2143,
+      "inspection_scope": "complete_source_read"
+    },
+    {
+      "local_path": "raw-material/assignments/fall2026/week6/app/docs/adr/0011-derived-attempt-ids.md",
+      "source_url": "https://github.com/mihail911/modern-software-dev-assignments/blob/f4f9d18834e1cd2f6d011c8931cf2ad50bcb0079/week6/app/docs/adr/0011-derived-attempt-ids.md",
+      "upstream_repo": "mihail911/modern-software-dev-assignments",
+      "branch": "master",
+      "commit_sha": "f4f9d18834e1cd2f6d011c8931cf2ad50bcb0079",
+      "sha256": "c15832bc40fb8f2eecc531a459516f0b70c8e1c327332114b0849ba3b1dc33a2",
+      "bytes": 1802,
+      "inspection_scope": "complete_source_read"
+    },
+    {
+      "local_path": "raw-material/assignments/fall2026/week6/app/docs/adr/0013-idempotency-keys-in-memory.md",
+      "source_url": "https://github.com/mihail911/modern-software-dev-assignments/blob/f4f9d18834e1cd2f6d011c8931cf2ad50bcb0079/week6/app/docs/adr/0013-idempotency-keys-in-memory.md",
+      "upstream_repo": "mihail911/modern-software-dev-assignments",
+      "branch": "master",
+      "commit_sha": "f4f9d18834e1cd2f6d011c8931cf2ad50bcb0079",
+      "sha256": "5518763492ea7f8380a3692370b3b3ab8a137fea9074b02895a0198712bca306",
+      "bytes": 1568,
+      "inspection_scope": "complete_source_read"
+    },
+    {
+      "local_path": "raw-material/assignments/fall2026/week6/app/docs/postmortems/2026-03-INC-1907-missing-deliveries-after-restart.md",
+      "source_url": "https://github.com/mihail911/modern-software-dev-assignments/blob/f4f9d18834e1cd2f6d011c8931cf2ad50bcb0079/week6/app/docs/postmortems/2026-03-INC-1907-missing-deliveries-after-restart.md",
+      "upstream_repo": "mihail911/modern-software-dev-assignments",
+      "branch": "master",
+      "commit_sha": "f4f9d18834e1cd2f6d011c8931cf2ad50bcb0079",
+      "sha256": "92a5c99e205be58428fd213111a592534e8042203336cc03a32565a0a663687c",
+      "bytes": 5338,
+      "inspection_scope": "complete_source_read"
+    },
+    {
+      "local_path": "raw-material/assignments/fall2026/week6/app/docs/postmortems/2026-08-INC-2188-duplicate-deliveries-after-endpoint-change.md",
+      "source_url": "https://github.com/mihail911/modern-software-dev-assignments/blob/f4f9d18834e1cd2f6d011c8931cf2ad50bcb0079/week6/app/docs/postmortems/2026-08-INC-2188-duplicate-deliveries-after-endpoint-change.md",
+      "upstream_repo": "mihail911/modern-software-dev-assignments",
+      "branch": "master",
+      "commit_sha": "f4f9d18834e1cd2f6d011c8931cf2ad50bcb0079",
+      "sha256": "a9bcff4000b994f2e317c99b3ffd63f1ff37d77561a367168c21c4bfeea207ce",
+      "bytes": 4051,
+      "inspection_scope": "complete_source_read"
+    },
+    {
+      "local_path": "raw-material/assignments/fall2025/README.md",
+      "source_url": "https://github.com/mihail911/modern-software-dev-assignments/blob/ca2df55b78d6194612b65ae3fbfaa55a4678a683/README.md",
+      "upstream_repo": "mihail911/modern-software-dev-assignments",
+      "branch": "fall2025",
+      "commit_sha": "ca2df55b78d6194612b65ae3fbfaa55a4678a683",
+      "sha256": "572a569634919471bb37741a5c3fa6bfb7c412a908b34448b2c51f567bac6666",
+      "bytes": 824,
+      "inspection_scope": "complete_source_read"
+    },
+    {
+      "local_path": "raw-material/assignments/fall2025/week1/README.md",
+      "source_url": "https://github.com/mihail911/modern-software-dev-assignments/blob/ca2df55b78d6194612b65ae3fbfaa55a4678a683/week1/README.md",
+      "upstream_repo": "mihail911/modern-software-dev-assignments",
+      "branch": "fall2025",
+      "commit_sha": "ca2df55b78d6194612b65ae3fbfaa55a4678a683",
+      "sha256": "493dfb0b16db813f3dd15a94a93810cc3b707c5b3c6dc3d1f3667c2c6ad06a0e",
+      "bytes": 197,
+      "inspection_scope": "complete_source_read"
+    },
+    {
+      "local_path": "raw-material/assignments/fall2025/week5/README.md",
+      "source_url": "https://github.com/mihail911/modern-software-dev-assignments/blob/ca2df55b78d6194612b65ae3fbfaa55a4678a683/week5/README.md",
+      "upstream_repo": "mihail911/modern-software-dev-assignments",
+      "branch": "fall2025",
+      "commit_sha": "ca2df55b78d6194612b65ae3fbfaa55a4678a683",
+      "sha256": "e83d88350393eb476cfb7894d82996aacfc2435f1d884a3055b4ac676398a20b",
+      "bytes": 1193,
+      "inspection_scope": "complete_source_read"
+    },
+    {
+      "local_path": "raw-material/assignments/fall2025/week7/README.md",
+      "source_url": "https://github.com/mihail911/modern-software-dev-assignments/blob/ca2df55b78d6194612b65ae3fbfaa55a4678a683/week7/README.md",
+      "upstream_repo": "mihail911/modern-software-dev-assignments",
+      "branch": "fall2025",
+      "commit_sha": "ca2df55b78d6194612b65ae3fbfaa55a4678a683",
+      "sha256": "d3f5a676d68e717bfef7dde4619e69d3a626fe53728dc9ef3fdde7c65a335dca",
+      "bytes": 1398,
+      "inspection_scope": "complete_source_read"
+    }
+  ]
+}

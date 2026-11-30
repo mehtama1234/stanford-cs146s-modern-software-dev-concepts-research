@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCP Tool Ergonomics, Structured Errors &amp; OAuth Lifecycles — Stanford CS146S First-Principles Research</title>
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../reader.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="../index.html">CS146S · Signal Desk</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html" class="">Start</a><a href="../themes.html" class="active">Themes</a><a href="../survey.html" class="">2025→2026 Survey</a><a href="../labs.html" class="">Zero-GPU Labs</a>
+      <button type="button" class="theme-btn" data-toggle-theme>Theme</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+
+<div class="kicker">Draft Packet · information · claims_allowed: false</div>
+<h1>MCP Tool Ergonomics, Structured Errors &amp; OAuth Lifecycles</h1>
+<div class="callout"><strong>Everyday Puzzle:</strong> Why does wrapping a web service directly for a coding helper fail even when every API call works by hand?<br><br>
+<strong>Layer 1 Plain Answer:</strong> A helper sees only the input shapes, short labels, and reply text you expose. Raw service dumps bury the needed facts in noise, and raw crash traces stop the work cold. Clear input limits, plain errors that say whether to retry, safety brakes on changes, and quiet sign-in renewal keep the chain moving.<br><br>
+<strong>Answer-Changing Condition:</strong> If your written labels ever disagree with the strict input shapes, the helper hits confusing rejections that neither side can fix cleanly.</div>
+<h2>5-Rung Why-Ladder</h2>
+<ol>
+  <li><strong>What changed:</strong> Week 2 shifts MCP server design from thin API wrappers to agent-ergonomic contracts: schema-level Literal constraints instead of prose, shaped minimal outputs, structured retryable vs. fatal errors, write-tool brakes (readOnlyHint, dry_run), and cached silent OAuth refresh.</li>
+  <li><strong>Why it helps:</strong> Because a coding agent only ever sees tool schemas, docstrings, and return payloads, putting constraints into typed schemas prevents silent parameter mismatches, shaping responses avoids flooding the context window with raw vendor JSON, and structured errors let the loop recover without crashing the turn.</li>
+  <li><strong>Why that matters (information):</strong> It addresses the waiting_or_movement and information limits simultaneously: raw API dumps waste context bandwidth, while unstructured tracebacks or browser-popup OAuth prompts stall autonomous tool chains mid-flight.</li>
+  <li><strong>Simple picture:</strong> A control panel for a blindfolded operator replaces a 50-page manual with notched dials that only click into valid stops, short status lights, and a red safety cover over the launch switch.</li>
+  <li><strong>Disproof test:</strong> If passing raw vendor JSON and Python stack traces to a coding agent produced the same tool-chaining completion rate and token cost as typed schemas, shaped outputs, and structured errors, agent-ergonomic MCP design would add no value.</li>
+</ol>
+<h2>Layer 2 — Analogy, Break Point &amp; Transfer Puzzle</h2>
+<p><strong>Familiar situation:</strong> Think of designing a kitchen order ticket with checkboxes for valid toppings instead of a blank line, plus a clear note saying &#x27;out of basil, pick another herb&#x27; instead of walking away silently.</p>
+<p><strong>What the analogy does not preserve:</strong> A human cook can walk out and ask a waiter to clarify an odd order, whereas a long-running tool server cannot pop up a browser window for sign-in mid-call and must return structured recovery data.</p>
+<p><strong>Transfer puzzle:</strong> A data team wraps its warehouse query API for an internal assistant. The wrapper takes free-text SQL flags, dumps 400-column raw JSON rows, and raises raw HTTP 401 exceptions when tokens expire after an hour. The assistant constantly loops and stalls. What four interface fixes solve the root cause?</p>
+<details><summary>Show Transfer Rubric</summary>
+  <ul>
+    <li><strong>Strong:</strong> Specifies typed enum/Literal input schemas, shaped minimal output fields, structured retryable vs. fatal error objects, a dry-run or read-only brake on mutations, and cached silent OAuth token refresh with an actionable error if refresh fails.</li>
+    <li><strong>Partial:</strong> Fixes raw JSON output or token caching, but leaves free-text parameters, raw tracebacks, or unguarded write actions in place.</li>
+    <li><strong>Misconception:</strong> Assumes adding longer prose instructions to the system prompt will compensate for raw JSON dumps and crashing tool exceptions.</li>
+  </ul>
+</details>
+<h2>Layer 3 — Precise Terms &amp; Pinned Provenance</h2>
+<ul><li><strong>Schema-Level Constraints (Literal / Enum)</strong>: Encoding allowed values directly in the tool&#x27;s typed input schema rather than burying them in prose docstrings.</li><li><strong>Write-Tool Brake (readOnlyHint / dry_run)</strong>: Metadata and preview-before-commit controls that stop an agent from mutating external state blindly.</li><li><strong>Silent OAuth Refresh</strong>: Caching and renewing expired access tokens in the background without opening an interactive browser during a tool call.</li></ul>
+<p><strong>Source:</strong> <code>raw-material/assignments/fall2026/week2/assignment.md</code> · SHA-256: <code>ea590fa307a23f27…</code> · Scope: <code>complete_source_read</code></p>
+<ul><li>week2/assignment.md lines 29-37: Five agent-ergonomics rules—constraints in schema not prose, shaped outputs, structured retryable vs. non-retryable errors, chaining docstrings, and write-tool brakes.</li><li>week2/assignment.md lines 39-46: Full OAuth 2.0 code exchange with cached tokens, silent refresh, minimal scopes, no committed secrets, and non-blocking mid-session expiry handling.</li></ul>
+<p><strong>Evidence boundaries:</strong> Source specifies the Fall 2026 Week 2 engineering contract and grading rubric; exact token savings depend on the wrapped third-party API payload size.</p>
+
+</main>
+<footer class="wrap footer">
+  Stanford CS146S: The Modern Software Developer (Fall 2026 + Fall 2025 delta) · Source-pinned MML &amp; Why-Ladder draft packets (`claims_allowed: false` until human Meaning Review).
+</footer>
+<script src="../theme.js"></script>
+</body>
+</html>

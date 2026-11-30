@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eight-Pillar Agent Readiness &amp; Critiquing Automated Checklists — Stanford CS146S First-Principles Research</title>
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../reader.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="../index.html">CS146S · Signal Desk</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html" class="">Start</a><a href="../themes.html" class="active">Themes</a><a href="../survey.html" class="">2025→2026 Survey</a><a href="../labs.html" class="">Zero-GPU Labs</a>
+      <button type="button" class="theme-btn" data-toggle-theme>Theme</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+
+<div class="kicker">Draft Packet · feedback_or_delay · claims_allowed: false</div>
+<h1>Eight-Pillar Agent Readiness &amp; Critiquing Automated Checklists</h1>
+<div class="callout"><strong>Everyday Puzzle:</strong> When a coding helper struggles on an older codebase, why is the codebase itself often the real bottleneck?<br><br>
+<strong>Layer 1 Plain Answer:</strong> A helper learns whether an edit works only by running local checks. When a project has a broken setup, slow tests, or missing linters, the helper flies blind. Auditing the codebase finds the one cheap fix that restores fast feedback, though no fixed score fits every project.<br><br>
+<strong>Answer-Changing Condition:</strong> A generic checklist can over-weight enterprise checks (like complex observability) on a tiny library while missing repo-specific blockers like flaky integration tests.</div>
+<h2>5-Rung Why-Ladder</h2>
+<ol>
+  <li><strong>What changed:</strong> Week 5 (with guest Eno Reyes, CTO of Factory) audits real open-source repos across eight readiness pillars (Style &amp; Validation, Build System, Testing, Documentation, Dev Environment, Code Quality, Observability, Security &amp; Governance) and requires comparing three diverse repos to find the cheapest high-leverage fix and critique where the scoring framework itself falls short.</li>
+  <li><strong>Why it helps:</strong> Most coding-agent failures blamed on &#x27;weak models&#x27; are actually missing repository feedback loops—broken local builds, missing fast tests, or undocumented environment setup—so auditing repo infrastructure fixes root causes for every agent and human simultaneously.</li>
+  <li><strong>Why that matters (feedback_or_delay):</strong> It attacks the feedback_or_delay limit at the codebase level: an agent cannot self-correct if running a build or unit test takes 20 minutes or fails due to undocumented local dependencies.</li>
+  <li><strong>Simple picture:</strong> Before blaming a new chef for slow meals, you inspect the kitchen and find dull knives, unlabeled spice jars, and an oven with no temperature gauge.</li>
+  <li><strong>Disproof test:</strong> If agents achieved identical PR merge rates on repos with broken builds, zero automated tests, and missing dev setup as on repos with fast deterministic tests and clean builds, repository readiness would not predict agent success.</li>
+</ol>
+<h2>Layer 2 — Analogy, Break Point &amp; Transfer Puzzle</h2>
+<p><strong>Familiar situation:</strong> Think of a home inspection checklist that catches a missing smoke alarm and leaky shutoff valve, yet docks a small cabin for lacking a two-car garage.</p>
+<p><strong>What the analogy does not preserve:</strong> A home inspection is static, whereas repo readiness directly changes the speed and accuracy of an agent&#x27;s live edit-test-repair loop on every task.</p>
+<p><strong>Transfer puzzle:</strong> A company runs an automated readiness score on three services—a small CLI tool, a legacy monolith, and a web app. The tool flags &#x27;missing Kubernetes dashboards&#x27; as top priority on all three, even though the monolith&#x27;s unit tests cannot run locally at all. How should the engineering lead prioritize?</p>
+<details><summary>Show Transfer Rubric</summary>
+  <ul>
+    <li><strong>Strong:</strong> Prioritizes restoring fast local build/test feedback loops on the monolith as the cheapest high-leverage fix, compares patterns across all three repos, and explicitly critiques why the generic checklist misweighted Kubernetes dashboards for a small CLI.</li>
+    <li><strong>Partial:</strong> Chooses local tests over dashboards, but does not explain why automated readiness frameworks mis-score different repo archetypes.</li>
+    <li><strong>Misconception:</strong> Follows the automated readiness tool&#x27;s top remediation item mechanically to maximize the numerical score.</li>
+  </ul>
+</details>
+<h2>Layer 3 — Precise Terms &amp; Pinned Provenance</h2>
+<ul><li><strong>Eight-Pillar Agent Readiness Framework</strong>: Factory&#x27;s 60+ criterion audit across Style &amp; Validation, Build System, Testing, Documentation, Dev Environment, Code Quality, Observability, and Security &amp; Governance.</li><li><strong>Cheapest High-Leverage Fix</strong>: The smallest repository change (usually fast deterministic tests or reproducible build commands) that unlocks the biggest jump in agent self-correction.</li></ul>
+<p><strong>Source:</strong> <code>raw-material/assignments/fall2026/week5/assignment.md</code> · SHA-256: <code>28ffeae940d00a12…</code> · Scope: <code>complete_source_read</code></p>
+<ul><li>week5/assignment.md lines 15-28: Eight pillars and 60+ criteria evaluated across three contrasting OSS repos via Factory&#x27;s readiness report.</li><li>week5/assignment.md lines 41-48: Explicit requirement to identify the cheapest high-leverage fix, critique where the framework falls short, and scope claims to a 3-repo sample.</li></ul>
+<p><strong>Evidence boundaries:</strong> Verified directly from Fall 2026 Week 5 assignment specification; does not assume Factory&#x27;s weights are optimal for all repository types.</p>
+
+</main>
+<footer class="wrap footer">
+  Stanford CS146S: The Modern Software Developer (Fall 2026 + Fall 2025 delta) · Source-pinned MML &amp; Why-Ladder draft packets (`claims_allowed: false` until human Meaning Review).
+</footer>
+<script src="../theme.js"></script>
+</body>
+</html>

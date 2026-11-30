@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spec-Driven Development &amp; The RePPIT Iterative Loop — Stanford CS146S First-Principles Research</title>
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../reader.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="../index.html">CS146S · Signal Desk</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html" class="">Start</a><a href="../themes.html" class="active">Themes</a><a href="../survey.html" class="">2025→2026 Survey</a><a href="../labs.html" class="">Zero-GPU Labs</a>
+      <button type="button" class="theme-btn" data-toggle-theme>Theme</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+
+<div class="kicker">Draft Packet · boundary_constraint · claims_allowed: false</div>
+<h1>Spec-Driven Development &amp; The RePPIT Iterative Loop</h1>
+<div class="callout"><strong>Everyday Puzzle:</strong> Why does writing a one-page plan before asking a coding helper to build a feature save time instead of slowing you down?<br><br>
+<strong>Layer 1 Plain Answer:</strong> A short prompt forces a helper to guess your rules, edge cases, and which files matter. Those guesses often clash with code two folders away and trigger heavy rework. A one-page plan sets clear limits up front so the build lands inside the right lines.<br><br>
+<strong>Answer-Changing Condition:</strong> If the task is a tiny throwaway script with no shared files or lasting rules, a formal plan takes longer than just writing and testing the code.</div>
+<h2>5-Rung Why-Ladder</h2>
+<ol>
+  <li><strong>What changed:</strong> Fall 2026 Week 2 replaces bare-prompt code generation with spec-driven development and the RePPIT loop—writing an explicit short design spec (constraints, non-goals, relevant files, invariants, and verifiable acceptance criteria) before any agent edits code.</li>
+  <li><strong>Why it helps:</strong> A bare prompt leaves architectural choices, existing data models, and non-goals underspecified, causing the agent to invent duplicate types or contradictory paths; an executable spec locks boundaries upfront and turns review into checking code against stated invariants.</li>
+  <li><strong>Why that matters (boundary_constraint):</strong> It tightens the boundary_constraint and information limits before generation begins: resolving ambiguity in a 1-page spec costs minutes, whereas unwinding a 2,000-line agent diff built on a wrong assumption costs hours.</li>
+  <li><strong>Simple picture:</strong> An architect hands a builder a one-page blueprint showing load-bearing walls, exact room widths, and what must stay untouched before anyone picks up a saw.</li>
+  <li><strong>Disproof test:</strong> If running the same coding agent on a multi-file feature with a bare one-sentence prompt matched a one-page spec (constraints, non-goals, relevant files) in architectural consistency and rework rate, spec-driven development would add pure overhead.</li>
+</ol>
+<h2>Layer 2 — Analogy, Break Point &amp; Transfer Puzzle</h2>
+<p><strong>Familiar situation:</strong> Think of ordering custom shelves by writing down exact wall measurements, weight limits, and pipes to avoid before the carpenter cuts any wood.</p>
+<p><strong>What the analogy does not preserve:</strong> Wood cannot be cheaply un-cut, whereas code diffs can be reverted—yet reverting and re-reading large wrong diffs still burns scarce human review time and pollutes context.</p>
+<p><strong>Transfer puzzle:</strong> A startup asks a coding agent to &#x27;add user roles to the billing app&#x27; in one prompt. The agent creates a brand-new user table that ignores the existing authentication module and breaks three downstream endpoints. What should the engineer write before re-running the agent?</p>
+<details><summary>Show Transfer Rubric</summary>
+  <ul>
+    <li><strong>Strong:</strong> Writes a concise specification naming existing auth modules/files to reuse, explicit non-goals (no duplicate user table), invariants, and runnable acceptance tests before letting the agent edit code.</li>
+    <li><strong>Partial:</strong> Mentions pointing the agent to the auth file, but omits non-goals and verifiable acceptance criteria.</li>
+    <li><strong>Misconception:</strong> Assumes asking the agent to &#x27;be careful and follow best practices&#x27; will prevent it from inventing duplicate data models.</li>
+  </ul>
+</details>
+<h2>Layer 3 — Precise Terms &amp; Pinned Provenance</h2>
+<ul><li><strong>Spec-Driven Development</strong>: Authoring concise constraints, non-goals, target files, and testable acceptance criteria before invoking code generation.</li><li><strong>RePPIT Loop</strong>: CS146S&#x27;s structured iterative workflow for planning, specifying, implementing, and testing with coding agents rather than one-shot prompting.</li></ul>
+<p><strong>Source:</strong> <code>raw-material/syllabus/cs146s-syllabus-2025-2026.json</code> · SHA-256: <code>ec090946609b0712…</code> · Scope: <code>selected_sections_read</code></p>
+<ul><li>cs146s-syllabus-2025-2026.json fall_2026.core_pillars &amp; weeks[1]: Week 2 covers &#x27;Advanced Context Engineering, RePPIT &amp; Spec-Driven Development&#x27;.</li><li>week4/assignment.md lines 50-56: Parallel emphasis on concise, repo-specific constraints and guardrails over generic prose.</li></ul>
+<p><strong>Evidence boundaries:</strong> Captures the Fall 2026 Week 2 syllabus framing and course description; exact slide decks for Fall 2026 Week 2 are linked dynamically on the client-rendered course site.</p>
+
+</main>
+<footer class="wrap footer">
+  Stanford CS146S: The Modern Software Developer (Fall 2026 + Fall 2025 delta) · Source-pinned MML &amp; Why-Ladder draft packets (`claims_allowed: false` until human Meaning Review).
+</footer>
+<script src="../theme.js"></script>
+</body>
+</html>

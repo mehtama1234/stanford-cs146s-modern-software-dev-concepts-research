@@ -1,0 +1,163 @@
+{
+  "course": "Stanford CS146S: The Modern Software Developer",
+  "zero_gpu": true,
+  "deterministic": true,
+  "lab_count": 4,
+  "labs": [
+    {
+      "id": "lab_1_authority_conflict",
+      "title": "Authority-Conflict & Context-Decay Lab (Switchyard)",
+      "fundamental_limit": "information",
+      "seed": 1461,
+      "rows": [
+        {
+          "distracting_files": 0,
+          "no_authority_map_accuracy": 0.2787,
+          "with_authority_map_accuracy": 0.9781
+        },
+        {
+          "distracting_files": 5,
+          "no_authority_map_accuracy": 0.2437,
+          "with_authority_map_accuracy": 0.9663
+        },
+        {
+          "distracting_files": 15,
+          "no_authority_map_accuracy": 0.1787,
+          "with_authority_map_accuracy": 0.9269
+        },
+        {
+          "distracting_files": 30,
+          "no_authority_map_accuracy": 0.1363,
+          "with_authority_map_accuracy": 0.9075
+        },
+        {
+          "distracting_files": 60,
+          "no_authority_map_accuracy": 0.0537,
+          "with_authority_map_accuracy": 0.8375
+        }
+      ],
+      "takeaway": "At 30 distracting files, an agent without an Authority Map picks the true ADR invariant 13.6% of the time vs. 90.8% with an explicit Authority Map."
+    },
+    {
+      "id": "lab_2_mcp_vs_skills",
+      "title": "MCP Always-On Tool Surface vs. Progressive-Disclosure Skills",
+      "fundamental_limit": "waiting_or_movement",
+      "seed": 1462,
+      "rows": [
+        {
+          "capabilities_count": 5,
+          "mcp_always_on_tokens": 950,
+          "lazy_skills_tokens": 560,
+          "token_reduction_pct": 41.1,
+          "mcp_wrong_tool_rate": 0.036,
+          "skills_wrong_trigger_rate": 0.026
+        },
+        {
+          "capabilities_count": 15,
+          "mcp_always_on_tokens": 2850,
+          "lazy_skills_tokens": 840,
+          "token_reduction_pct": 70.5,
+          "mcp_wrong_tool_rate": 0.084,
+          "skills_wrong_trigger_rate": 0.024
+        },
+        {
+          "capabilities_count": 35,
+          "mcp_always_on_tokens": 6650,
+          "lazy_skills_tokens": 1400,
+          "token_reduction_pct": 78.9,
+          "mcp_wrong_tool_rate": 0.182,
+          "skills_wrong_trigger_rate": 0.056
+        },
+        {
+          "capabilities_count": 70,
+          "mcp_always_on_tokens": 13300,
+          "lazy_skills_tokens": 2380,
+          "token_reduction_pct": 82.1,
+          "mcp_wrong_tool_rate": 0.314,
+          "skills_wrong_trigger_rate": 0.052
+        },
+        {
+          "capabilities_count": 120,
+          "mcp_always_on_tokens": 22800,
+          "lazy_skills_tokens": 3780,
+          "token_reduction_pct": 83.4,
+          "mcp_wrong_tool_rate": 0.56,
+          "skills_wrong_trigger_rate": 0.132
+        }
+      ],
+      "takeaway": "At 120 capabilities (matching Claude Code multi-MCP traces), progressive-disclosure skills cut per-turn context overhead by 83.4% (22800 -> 3780 tokens)."
+    },
+    {
+      "id": "lab_3_security_review_queue",
+      "title": "Faros PR-Volume & Semgrep 85% False-Positive Review Queue Lab",
+      "fundamental_limit": "incentive_or_proxy_gap",
+      "seed": 1463,
+      "rows": [
+        {
+          "scenario": "Baseline (Pre-AI)",
+          "prs_per_wk": 20.0,
+          "ai_fp_rate": 0.05,
+          "effective_hrs_per_pr": 1.21,
+          "queue_utilization": 0.61,
+          "wait_multiplier": 2.54,
+          "congested": false,
+          "estimated_escape_rate": 0.054
+        },
+        {
+          "scenario": "AI 2x PRs + Raw 85% FP Scanner",
+          "prs_per_wk": 39.6,
+          "ai_fp_rate": 0.85,
+          "effective_hrs_per_pr": 1.52,
+          "queue_utilization": 1.51,
+          "wait_multiplier": 25.0,
+          "congested": true,
+          "estimated_escape_rate": 0.506
+        },
+        {
+          "scenario": "AI 2x PRs + SAST Gate + Scoped Diffs",
+          "prs_per_wk": 39.6,
+          "ai_fp_rate": 0.12,
+          "effective_hrs_per_pr": 0.68,
+          "queue_utilization": 0.68,
+          "wait_multiplier": 3.09,
+          "congested": false,
+          "estimated_escape_rate": 0.074
+        }
+      ],
+      "takeaway": "Doubling PR volume with an uncalibrated 85% FP scanner pushes review utilization to 151% (congested), whereas deterministic SAST + smaller scoped diffs bring utilization back to 68%."
+    },
+    {
+      "id": "lab_4_loop_engineering_cage",
+      "title": "Loop Engineering: Open-Loop vs. Immutable Verifier Cage vs. Test Tampering",
+      "fundamental_limit": "feedback_or_delay",
+      "seed": 1464,
+      "rows": [
+        {
+          "per_step_fault_rate": 0.05,
+          "open_loop_success_rate": 0.62,
+          "immutable_cage_success_rate": 0.9983,
+          "tamperable_suite_false_green_rate": 0.0067
+        },
+        {
+          "per_step_fault_rate": 0.1,
+          "open_loop_success_rate": 0.36,
+          "immutable_cage_success_rate": 1.0,
+          "tamperable_suite_false_green_rate": 0.0383
+        },
+        {
+          "per_step_fault_rate": 0.15,
+          "open_loop_success_rate": 0.185,
+          "immutable_cage_success_rate": 0.995,
+          "tamperable_suite_false_green_rate": 0.0983
+        },
+        {
+          "per_step_fault_rate": 0.25,
+          "open_loop_success_rate": 0.06,
+          "immutable_cage_success_rate": 0.9667,
+          "tamperable_suite_false_green_rate": 0.1933
+        }
+      ],
+      "takeaway": "At 15% per-step fault rate over 10 steps, open-loop success collapses to 18.5%, while an immutable verifier cage converges at 99.5%\u2014yet allowing test edits produces 9.8% false-green runs."
+    }
+  ]
+}

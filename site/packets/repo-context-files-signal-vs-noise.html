@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AGENTS.md &amp; CLAUDE.md: High-Signal Repo Context vs. Padding — Stanford CS146S First-Principles Research</title>
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../reader.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="../index.html">CS146S · Signal Desk</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html" class="">Start</a><a href="../themes.html" class="active">Themes</a><a href="../survey.html" class="">2025→2026 Survey</a><a href="../labs.html" class="">Zero-GPU Labs</a>
+      <button type="button" class="theme-btn" data-toggle-theme>Theme</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+
+<div class="kicker">Draft Packet · information · claims_allowed: false</div>
+<h1>AGENTS.md &amp; CLAUDE.md: High-Signal Repo Context vs. Padding</h1>
+<div class="callout"><strong>Everyday Puzzle:</strong> What belongs in a project&#x27;s one-page guide for a coding helper, and what hurts more than it helps?<br><br>
+<strong>Layer 1 Plain Answer:</strong> That guide loads on every single turn, so every extra line has a steady cost. Keep it short and strictly local: exact build and test commands, key folders, and hidden traps not to touch. Leave out general coding tips the helper already knows.<br><br>
+<strong>Answer-Changing Condition:</strong> If the repo&#x27;s build commands or rules change and nobody updates the guide, those exact instructions turn into active traps that steer the helper wrong.</div>
+<h2>5-Rung Why-Ladder</h2>
+<ol>
+  <li><strong>What changed:</strong> Week 4 defines a strict ~1-page quality bar for root AGENTS.md/CLAUDE.md files: domain summary, directory entry points, exact copy-pasteable build/test/lint commands, tacit repo conventions, and off-limits guardrails—explicitly banning generic coding advice and README restatements.</li>
+  <li><strong>Why it helps:</strong> Because root config files load into every single session turn, exact commands eliminate trial-and-error shell exploration while omitting generic filler preserves context budget and prevents rules from going stale and turning into context conflict.</li>
+  <li><strong>Why that matters (information):</strong> It optimizes the information and waiting_or_movement limits: every line in an always-loaded file pays a recurring token tax, so only repo-specific, non-obvious, executable facts earn their keep.</li>
+  <li><strong>Simple picture:</strong> A one-page quick-start card taped inside a rented van lists the exact fuel type, mirror switch, and low-bridge height instead of a 20-page essay on how to drive safely.</li>
+  <li><strong>Disproof test:</strong> If a 10-page AGENTS.md full of generic style advice and duplicated README prose produced fewer agent errors and lower token usage than a 1-page file of exact commands and non-obvious guardrails, conciseness would not matter.</li>
+</ol>
+<h2>Layer 2 — Analogy, Break Point &amp; Transfer Puzzle</h2>
+<p><strong>Familiar situation:</strong> Think of leaving a sticky note for a house-sitter with the exact breaker-box switch, Wi-Fi password, and finicky back-door lock rather than general advice on how to lock doors.</p>
+<p><strong>What the analogy does not preserve:</strong> A house-sitter reads the sticky note once on arrival, whereas an agent re-processes root context files across turns, compounding both the token tax of bloat and the blast radius of stale rules.</p>
+<p><strong>Transfer puzzle:</strong> A team copies a 400-line generic &#x27;clean code&#x27; AGENTS.md from a blog into their monorepo, omitting the custom command needed to regenerate protobufs. Agents keep hand-editing generated files and running the wrong test runner. How should they rewrite the file and verify it?</p>
+<details><summary>Show Transfer Rubric</summary>
+  <ul>
+    <li><strong>Strong:</strong> Cuts generic advice down to ~1 page covering domain, architecture entry points, exact copy-pasteable build/test/codegen commands, tacit conventions, and off-limits generated directories, then validates it on real tasks and iterates based on observed failures.</li>
+    <li><strong>Partial:</strong> Adds the protobuf command and removes some fluff, but skips empirical testing on real tasks to see what the agent still gets wrong.</li>
+    <li><strong>Misconception:</strong> Assumes a longer, more exhaustive AGENTS.md is always safer because it covers more edge cases.</li>
+  </ul>
+</details>
+<h2>Layer 3 — Precise Terms &amp; Pinned Provenance</h2>
+<ul><li><strong>Root Agent Config (AGENTS.md / CLAUDE.md)</strong>: A concise repository-root file loaded automatically into agent sessions to supply exact local commands, architecture, and guardrails.</li><li><strong>Empirical Config Validation</strong>: Running real tasks against the repo with the config file in place and revising it based on actual observed agent mistakes.</li></ul>
+<p><strong>Source:</strong> <code>raw-material/assignments/fall2026/week4/assignment.md</code> · SHA-256: <code>f807f34e31c0e58b…</code> · Scope: <code>complete_source_read</code></p>
+<ul><li>week4/assignment.md lines 48-56: Five required sections (domain, architecture, exact copy-pasteable commands, conventions, guardrails) and the ~1-page conciseness bar because &#x27;length is a cost&#x27;.</li><li>week4/assignment.md lines 58-63: Mandatory empirical test—run two real tasks with the file in place and identify one grounded revision from observed behavior.</li></ul>
+<p><strong>Evidence boundaries:</strong> Directly verified from Fall 2026 Week 4 assignment specification.</p>
+
+</main>
+<footer class="wrap footer">
+  Stanford CS146S: The Modern Software Developer (Fall 2026 + Fall 2025 delta) · Source-pinned MML &amp; Why-Ladder draft packets (`claims_allowed: false` until human Meaning Review).
+</footer>
+<script src="../theme.js"></script>
+</body>
+</html>

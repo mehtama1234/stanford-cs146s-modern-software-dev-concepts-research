@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentic Code Review &amp; The Faros Paradox (+98% PRs, +91% Review Time) — Stanford CS146S First-Principles Research</title>
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../reader.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="../index.html">CS146S · Signal Desk</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html" class="">Start</a><a href="../themes.html" class="active">Themes</a><a href="../survey.html" class="">2025→2026 Survey</a><a href="../labs.html" class="">Zero-GPU Labs</a>
+      <button type="button" class="theme-btn" data-toggle-theme>Theme</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+
+<div class="kicker">Draft Packet · feedback_or_delay · claims_allowed: false</div>
+<h1>Agentic Code Review &amp; The Faros Paradox (+98% PRs, +91% Review Time)</h1>
+<div class="callout"><strong>Everyday Puzzle:</strong> When AI lets developers open twice as many pull requests, why does getting code reviewed take nearly twice as long?<br><br>
+<strong>Layer 1 Plain Answer:</strong> Writing code got fast, but human time to read and verify changes did not grow. Sending twice as many diffs into the same review queue makes work pile up and stretches wait times. Raising output only helps once you shrink diff size and filter bugs before humans read them.<br><br>
+<strong>Answer-Changing Condition:</strong> If automated tests and replay harnesses can verify a change&#x27;s behavior end to end without line-by-line human reading, the human review queue stops being the binding limit.</div>
+<h2>5-Rung Why-Ladder</h2>
+<ol>
+  <li><strong>What changed:</strong> CS146S Week 6 elevates code review into a first-class systems problem, anchored by the Faros study finding that teams with high AI adoption merged 98% more PRs while their PR review time rose 91%, pushing teams toward adversarial multi-agent pre-review and smaller scoped diffs.</li>
+  <li><strong>Why it helps:</strong> Recognizing that AI accelerates code *generation* far faster than human *verification* redirects engineering investment from faster typing to automated pre-merge filtering, smaller atomic PRs, and second-agent adversarial critique before a human ever opens the diff.</li>
+  <li><strong>Why that matters (feedback_or_delay):</strong> It exposes a textbook feedback_or_delay and incentive_or_proxy_gap collision: doubling incoming diffs into a fixed human review queue creates queueing congestion and pushes exhausted reviewers into rubber-stamping.</li>
+  <li><strong>Simple picture:</strong> Doubling the speed of a factory assembly line while keeping only one quality inspector at the end creates a pileup of boxes—and soon the inspector starts waving boxes through unopened.</li>
+  <li><strong>Disproof test:</strong> If doubling AI-generated PR volume left median PR review time flat or lower with no increase in escaped production defects, human review bandwidth would not be the binding bottleneck.</li>
+</ol>
+<h2>Layer 2 — Analogy, Break Point &amp; Transfer Puzzle</h2>
+<p><strong>Familiar situation:</strong> Think of a busy restaurant adding two extra stoves in the kitchen while keeping only one server to check plates and carry them out; food backs up under the heat lamps.</p>
+<p><strong>What the analogy does not preserve:</strong> Cold food on a counter is immediately visible, whereas a rushed code reviewer rubber-stamping a plausible-looking AI diff hides subtle trust-boundary defects that only surface weeks later in production.</p>
+<p><strong>Transfer puzzle:</strong> An engineering VP celebrates that AI coding tools doubled weekly PRs per engineer, yet release velocity barely moved and senior engineers report spending 60% of their day reviewing massive 1,500-line diffs. What metric exposed the bottleneck, and what two workflow changes relieve it?</p>
+<details><summary>Show Transfer Rubric</summary>
+  <ul>
+    <li><strong>Strong:</strong> Identifies review-queue congestion (PR review time rising alongside PR volume), explains why raw PR count is a misleading proxy, and proposes enforcing small atomic diffs plus deterministic test/adversarial-critic gates before human review.</li>
+    <li><strong>Partial:</strong> Notes that senior engineers are overloaded by large diffs and suggests smaller PRs, but misses automated pre-review verification or the queueing dynamic.</li>
+    <li><strong>Misconception:</strong> Assumes hiring faster typists or adding more code-generation seats will speed up overall release delivery.</li>
+  </ul>
+</details>
+<h2>Layer 3 — Precise Terms &amp; Pinned Provenance</h2>
+<ul><li><strong>Faros Review-Time Paradox</strong>: Empirical observation that high-AI-adoption teams merged 98% more PRs while PR review time grew 91%.</li><li><strong>Adversarial Critic Agent</strong>: A second independent agent pass tasked specifically with finding edge-case flaws, trust-boundary gaps, and spec mismatches before human review.</li></ul>
+<p><strong>Source:</strong> <code>raw-material/readings/curated-studies-and-readings.md</code> · SHA-256: <code>5c6e9385540fdedd…</code> · Scope: <code>selected_sections_read</code></p>
+<ul><li>curated-studies-and-readings.md section 2: Faros study cited in Mihail Eric&#x27;s Nov 2026 Latent Space CS146S discussion (+98% PRs merged, +91% PR review time).</li><li>cs146s-syllabus-2025-2026.json fall_2026.weeks[5]: Week 6 Agentic Code Review, Best Practices &amp; Architectures with Silas Alberti (Cognition).</li></ul>
+<p><strong>Evidence boundaries:</strong> Faros figures (+98% PRs, +91% review time) come from Mihail Eric&#x27;s public CS146S discussion; queue congestion under varying FP/review parameters is simulated in experiments/run_all.py.</p>
+
+</main>
+<footer class="wrap footer">
+  Stanford CS146S: The Modern Software Developer (Fall 2026 + Fall 2025 delta) · Source-pinned MML &amp; Why-Ladder draft packets (`claims_allowed: false` until human Meaning Review).
+</footer>
+<script src="../theme.js"></script>
+</body>
+</html>

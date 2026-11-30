@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Understanding as the New Bottleneck &amp; Explain-Diff Comprehension Checks — Stanford CS146S First-Principles Research</title>
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../reader.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="../index.html">CS146S · Signal Desk</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html" class="">Start</a><a href="../themes.html" class="active">Themes</a><a href="../survey.html" class="">2025→2026 Survey</a><a href="../labs.html" class="">Zero-GPU Labs</a>
+      <button type="button" class="theme-btn" data-toggle-theme>Theme</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+
+<div class="kicker">Draft Packet · incentive_or_proxy_gap · claims_allowed: false</div>
+<h1>Understanding as the New Bottleneck &amp; Explain-Diff Comprehension Checks</h1>
+<div class="callout"><strong>Everyday Puzzle:</strong> When an AI writes clean-looking code in seconds, why is skimming the diff a risky way to approve it?<br><br>
+<strong>Layer 1 Plain Answer:</strong> AI code almost always looks neat on the surface, which lulls a tired reader into a quick skim. A short walkthrough plus a sharp quiz forces you to spot hidden side effects before you own the change in production.<br><br>
+<strong>Answer-Changing Condition:</strong> If the change is strictly isolated behind a formal contract with complete automated verification (like a pure formatter or generated schema), deep human line-by-line comprehension adds little safety.</div>
+<h2>5-Rung Why-Ladder</h2>
+<ol>
+  <li><strong>What changed:</strong> CS146S highlights Geoffrey Litt&#x27;s thesis (&#x27;Understanding is the new bottleneck&#x27;) and the `explain-diff` skill: turning an AI-written patch into a structured visual/behavioral walkthrough and actively quizzing the human author before merge.</li>
+  <li><strong>Why it helps:</strong> AI-written diffs look locally neat and idiomatic even when they violate subtle cross-module invariants; forcing the human owner to answer targeted behavioral questions about the diff exposes comprehension gaps *before* the code enters production.</li>
+  <li><strong>Why that matters (incentive_or_proxy_gap):</strong> It closes the incentive_or_proxy_gap between &#x27;the diff looked clean when I skimmed it&#x27; and &#x27;I actually know what this patch changes and what it could break when paged at 3 a.m.&#x27;</li>
+  <li><strong>Simple picture:</strong> Before signing off on a contract drafted by an assistant, a lawyer must answer three pointed questions about what happens if the partner defaults—catching a hidden clause they skimmed past.</li>
+  <li><strong>Disproof test:</strong> If developers who skimmed AI diffs without behavioral walkthroughs diagnosed production regressions in that code just as accurately as developers who passed comprehension checks, understanding would not be a bottleneck.</li>
+</ol>
+<h2>Layer 2 — Analogy, Break Point &amp; Transfer Puzzle</h2>
+<p><strong>Familiar situation:</strong> Think of nodding along while someone solves a math problem on a whiteboard—everything looks smooth until you try to explain step four yourself and realize a sign flipped.</p>
+<p><strong>What the analogy does not preserve:</strong> On a whiteboard, only one student is fooled, whereas merging uncomprehended code transfers silent maintenance debt to the entire on-call team.</p>
+<p><strong>Transfer puzzle:</strong> A junior engineer uses a coding agent to submit a 600-line caching layer. All unit tests pass, but during an outage two weeks later neither the author nor the reviewer can explain how cache invalidation behaves on partial failure. What pre-merge practice would have caught this gap?</p>
+<details><summary>Show Transfer Rubric</summary>
+  <ul>
+    <li><strong>Strong:</strong> Proposes an explain-diff style behavioral walkthrough and active comprehension check (requiring the author to explain failure modes and invariants without reopening the file) before merge, plus scoping diffs smaller.</li>
+    <li><strong>Partial:</strong> Recommends writing a better PR description, but does not include active verification of the author&#x27;s understanding.</li>
+    <li><strong>Misconception:</strong> Assumes green unit tests mean nobody on the team needs to understand how the caching layer behaves under failure.</li>
+  </ul>
+</details>
+<h2>Layer 3 — Precise Terms &amp; Pinned Provenance</h2>
+<ul><li><strong>Explain-Diff Comprehension Skill</strong>: A workflow that transforms a code patch into a structured behavioral walkthrough and quizzes the human owner on edge cases before merge.</li><li><strong>Illusion of Local Correctness</strong>: The tendency of LLM-generated code to look syntactically clean locally while harboring silent architectural or trust-boundary blind spots.</li></ul>
+<p><strong>Source:</strong> <code>raw-material/readings/curated-studies-and-readings.md</code> · SHA-256: <code>5c6e9385540fdedd…</code> · Scope: <code>selected_sections_read</code></p>
+<ul><li>curated-studies-and-readings.md section 3: Geoffrey Litt&#x27;s &#x27;Understanding is the new bottleneck&#x27; and explain-diff skill featured in Mihail Eric&#x27;s Nov 2026 CS146S Latent Space episode.</li><li>week3/assignment.md line 44: PR review skill rubric requiring exact file/line citations separating blockers from suggestions.</li></ul>
+<p><strong>Evidence boundaries:</strong> Captures the CS146S Fall 2026 comprehension-bottleneck framing; no controlled RCT benchmark on explain-diff is claimed.</p>
+
+</main>
+<footer class="wrap footer">
+  Stanford CS146S: The Modern Software Developer (Fall 2026 + Fall 2025 delta) · Source-pinned MML &amp; Why-Ladder draft packets (`claims_allowed: false` until human Meaning Review).
+</footer>
+<script src="../theme.js"></script>
+</body>
+</html>

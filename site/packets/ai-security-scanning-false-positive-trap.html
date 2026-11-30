@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Security Scanning &amp; The 82–86% False-Positive Trap — Stanford CS146S First-Principles Research</title>
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../reader.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="../index.html">CS146S · Signal Desk</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html" class="">Start</a><a href="../themes.html" class="active">Themes</a><a href="../survey.html" class="">2025→2026 Survey</a><a href="../labs.html" class="">Zero-GPU Labs</a>
+      <button type="button" class="theme-btn" data-toggle-theme>Theme</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+
+<div class="kicker">Draft Packet · incentive_or_proxy_gap · claims_allowed: false</div>
+<h1>AI Security Scanning &amp; The 82–86% False-Positive Trap</h1>
+<div class="callout"><strong>Everyday Puzzle:</strong> If an AI security scanner catches real bugs that older tools miss, why does making it block every pull request backfire?<br><br>
+<strong>Layer 1 Plain Answer:</strong> An AI scanner can spot subtle real flaws, yet in real tests more than four out of five alarms were false and reruns changed their answers. That noise destroys trust and slows every merge. Pairing steady rule checks with focused proof keeps real risks visible.<br><br>
+<strong>Answer-Changing Condition:</strong> If an AI alert is automatically checked by a repeatable proof-of-concept test or deterministic rule before paging a human, the false-alarm noise drops sharply.</div>
+<h2>5-Rung Why-Ladder</h2>
+<ol>
+  <li><strong>What changed:</strong> CS146S Security week (with guest Isaac Evans, CEO of Semgrep) pairs deterministic static analysis (SAST/SCA) with LLM security review while highlighting Semgrep&#x27;s 11-repo study: Claude Code found 46 real vulnerabilities, but produced an 82–86% false-positive rate and non-deterministic outputs on identical code.</li>
+  <li><strong>Why it helps:</strong> Understanding that LLM scanners have high semantic recall alongside an ~85% false-positive noise floor stops teams from wiring raw AI security alerts as blocking CI gates—instead pairing deterministic SAST rules (low noise, repeatable) with targeted AI triage and evidence-backed exploit checks.</li>
+  <li><strong>Why that matters (incentive_or_proxy_gap):</strong> It exposes a severe incentive_or_proxy_gap: when 5 out of 6 security alerts are false alarms and reruns give different answers, engineers suffer alert fatigue and start ignoring real vulnerabilities too.</li>
+  <li><strong>Simple picture:</strong> A smoke alarm that detects real fires early but also screams five times a day whenever someone makes toast soon gets unplugged by the whole household.</li>
+  <li><strong>Disproof test:</strong> If an LLM security scanner ran deterministically on identical commits with a false-positive rate below 5% across large open-source repositories, it could replace deterministic SAST as a standalone blocking gate.</li>
+</ol>
+<h2>Layer 2 — Analogy, Break Point &amp; Transfer Puzzle</h2>
+<p><strong>Familiar situation:</strong> Think of an airport metal detector calibrated so loosely that it beeps on every pair of shoes; guards grow numb and start waving people through without looking closely.</p>
+<p><strong>What the analogy does not preserve:</strong> A metal detector beeps consistently on the same shoe, whereas an LLM scanner is non-deterministic—running it twice on the exact same file can flag different lines.</p>
+<p><strong>Transfer puzzle:</strong> A security team replaces its deterministic linter with an LLM PR-blocker. In week one it catches two genuine auth bugs, but raises 38 false alarms across 45 PRs and gives different verdicts when developers re-run CI. Developers begin adding `# skip-scan` tags. How should the pipeline be redesigned?</p>
+<details><summary>Show Transfer Rubric</summary>
+  <ul>
+    <li><strong>Strong:</strong> Separates deterministic SAST/SCA (blocking CI gate) from non-deterministic LLM review (advisory or filtered through reproducible exploit/evidence checks), explicitly citing alert fatigue and non-determinism from the ~85% false-positive regime.</li>
+    <li><strong>Partial:</strong> Suggests making the LLM scanner non-blocking to reduce friction, but omits deterministic baseline rules or evidence-based filtering.</li>
+    <li><strong>Misconception:</strong> Assumes tuning the prompt to &#x27;only report high-confidence bugs&#x27; will make LLM scanning deterministic and low-noise enough to replace SAST.</li>
+  </ul>
+</details>
+<h2>Layer 3 — Precise Terms &amp; Pinned Provenance</h2>
+<ul><li><strong>SAST / SCA (Static Application Security Testing / Software Composition Analysis)</strong>: Deterministic code-pattern and dependency scanners that produce repeatable, low-noise security checks.</li><li><strong>Alert-Fatigue Noise Floor</strong>: The false-positive threshold (such as 82–86% in Semgrep&#x27;s 11-repo study) above which human reviewers stop trusting or investigating security warnings.</li></ul>
+<p><strong>Source:</strong> <code>raw-material/readings/curated-studies-and-readings.md</code> · SHA-256: <code>5c6e9385540fdedd…</code> · Scope: <code>selected_sections_read</code></p>
+<ul><li>curated-studies-and-readings.md section 1: Semgrep study across 11 large OSS repos—Claude Code surfaced 46 real vulnerabilities with an 82–86% false-positive rate and non-deterministic results on identical code.</li><li>cs146s-syllabus-2025-2026.json fall_2026.weeks[6]: Week 7 Security in AI Codebases (SAST/SCA, prompt injection, agent-assisted remediation) with Isaac Evans (Semgrep).</li></ul>
+<p><strong>Evidence boundaries:</strong> Numbers (11 repos, 46 real vulnerabilities, 82–86% FP rate) are cited from CS146S Security week summaries of Semgrep&#x27;s study; exact false-positive curves are modeled in experiments/run_all.py.</p>
+
+</main>
+<footer class="wrap footer">
+  Stanford CS146S: The Modern Software Developer (Fall 2026 + Fall 2025 delta) · Source-pinned MML &amp; Why-Ladder draft packets (`claims_allowed: false` until human Meaning Review).
+</footer>
+<script src="../theme.js"></script>
+</body>
+</html>

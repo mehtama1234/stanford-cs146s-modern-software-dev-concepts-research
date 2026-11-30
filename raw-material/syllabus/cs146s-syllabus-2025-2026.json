@@ -1,0 +1,126 @@
+{
+  "course_id": "stanford-cs146s",
+  "title": "CS146S: The Modern Software Developer",
+  "institution": "Stanford University",
+  "instructor": "Mihail Eric",
+  "site_url": "https://themodernsoftware.dev/",
+  "fall2025_url": "https://themodernsoftware.dev/fall2025",
+  "assignments_repo": "https://github.com/mihail911/modern-software-dev-assignments",
+  "units": 3,
+  "prerequisites": "CS111/CS161 equivalent programming experience; CS221/229 recommended",
+  "lecture_video_availability": "No official public lecture videos (Canvas-only for enrolled students). Public artifacts: syllabus, linked readings, assignments repository (master + fall2025 branches), and practitioner interviews/talks.",
+  "open_source_partners": [
+    "Browserbase",
+    "HeyGen",
+    "CopilotKit",
+    "Semgrep",
+    "OpenHands",
+    "Milvus",
+    "Marimo",
+    "Pi",
+    "CrewAI",
+    "Warp",
+    "Vercel",
+    "cmux",
+    "Phoenix",
+    "Unsloth",
+    "Anyscale"
+  ],
+  "fall_2026": {
+    "dates": "2026-09-22 to 2026-12-03",
+    "schedule": "Tue/Thu 5:30-6:20 PM",
+    "core_pillars": [
+      "MCP (Model Context Protocol)",
+      "Agent Skills",
+      "Spec-Driven Development",
+      "Loop Engineering",
+      "The Software Factory"
+    ],
+    "weeks": [
+      {
+        "week": 1,
+        "topic": "Coding Agent Internals (Build Claude Code in 200 Lines)",
+        "guest": null,
+        "assignment": "Week 1: Trace Dissection of a Real Claude Code Session",
+        "theme_id": "agent_harnesses_tools_skills"
+      },
+      {
+        "week": 2,
+        "topic": "Advanced Context Engineering, RePPIT & Spec-Driven Development",
+        "guest": null,
+        "assignment": "Week 2: Build an MCP Server for a Third-Party API (Agent Ergonomics + OAuth)",
+        "theme_id": "context_engineering_and_specs"
+      },
+      {
+        "week": 3,
+        "topic": "Agent Skills & CLI (Including Web Skills)",
+        "guest": "Lee Robinson (VP DevRel, Cursor)",
+        "assignment": "Week 3: Author a Skill (Trigger Reliability + Encoding Judgment)",
+        "theme_id": "agent_harnesses_tools_skills"
+      },
+      {
+        "week": 4,
+        "topic": "Customizing Your Agent & Repository (CLAUDE.md, AGENTS.md, Hooks)",
+        "guest": "Boris Cherny (Creator of Claude Code, Anthropic)",
+        "assignment": "Week 4: Make a Messy Repo Agent-Ready",
+        "theme_id": "agent_ready_repos_and_loops"
+      },
+      {
+        "week": 5,
+        "topic": "Agent-Ready Repositories",
+        "guest": "Eno Reyes (CTO, Factory)",
+        "assignment": "Week 5: Agent-Readiness Report Across Three Open-Source Repos",
+        "theme_id": "agent_ready_repos_and_loops"
+      },
+      {
+        "week": 6,
+        "topic": "Agentic Code Review, Best Practices & Architectures",
+        "guest": "Silas Alberti (SVP Research, Cognition)",
+        "assignment": "Week 6: Switchyard Multi-Service Webhook System (Authority Conflicts, Contracts, Evaluation Harness)",
+        "theme_id": "verification_security_understanding"
+      },
+      {
+        "week": 7,
+        "topic": "Security in AI Codebases (SAST/SCA, Prompt Injection, Agent-Assisted Remediation)",
+        "guest": "Isaac Evans (CEO, Semgrep)",
+        "assignment": "Security & static analysis evaluation",
+        "theme_id": "verification_security_understanding"
+      },
+      {
+        "week": 8,
+        "topic": "Background Agents, Fleets & Issue-to-PR Workspaces",
+        "guest": "Practitioners (e.g., Monaco / Stripe Minions patterns)",
+        "assignment": "Background agent & sandboxed workspace workflows",
+        "theme_id": "background_agents_software_factories"
+      },
+      {
+        "week": 9,
+        "topic": "The Software Factory (Self-Running, Self-Improving Software Systems)",
+        "guest": null,
+        "assignment": "Open-source PR contribution & factory pipeline",
+        "theme_id": "background_agents_software_factories"
+      },
+      {
+        "week": 10,
+        "topic": "The AI-Native Team & The Future (MCP Portals, LLM Gateways, Human Judgment)",
+        "guest": null,
+        "assignment": "Final capstone & OSS contributions",
+        "theme_id": "background_agents_software_factories"
+      }
+    ]
+  },
+  "fall_2025": {
+    "weeks": [
+      {"week": 1, "topic": "LLMs and AI Coding Foundations", "guest": null, "status_in_2026": "replaced_by_agent_internals"},
+      {"week": 2, "topic": "Anatomy of a Coding Agent & MCP", "guest": null, "status_in_2026": "elevated_to_wk1_wk2"},
+      {"week": 3, "topic": "AI IDEs and Context Engineering", "guest": "Silas Alberti (Cognition)", "status_in_2026": "expanded_into_spec_driven_and_authority_maps"},
+      {"week": 4, "topic": "Coding Agent Patterns", "guest": "Boris Cherny (Anthropic)", "status_in_2026": "expanded_into_skills_hooks_and_repo_customization"},
+      {"week": 5, "topic": "The Modern Terminal", "guest": "Zach Lloyd (Warp)", "status_in_2026": "retired_tool_specific"},
+      {"week": 6, "topic": "AI Testing and Security", "guest": "Isaac Evans (Semgrep)", "status_in_2026": "retained_at_wk7"},
+      {"week": 7, "topic": "Code Review and Software Support", "guest": "Tomas Reimers (Graphite)", "status_in_2026": "elevated_to_wk6_agentic_review"},
+      {"week": 8, "topic": "Automated App Building", "guest": "Gaspar Garcia (Vercel)", "status_in_2026": "replaced_by_background_agents_wk8"},
+      {"week": 9, "topic": "Post-Deployment Operations", "guest": "Mayank Agarwal & Milind Ganjoo (Resolve AI)", "status_in_2026": "absorbed_into_software_factory_wk9"},
+      {"week": 10, "topic": "The Future of AI Software Engineering", "guest": "Martin Casado (a16z)", "status_in_2026": "evolved_into_ai_native_team_wk10"}
+    ]
+  }
+}

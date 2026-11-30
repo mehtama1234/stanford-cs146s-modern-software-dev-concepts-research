@@ -1,0 +1,61 @@
+{
+  "version": "1.0",
+  "course": "Stanford CS146S: The Modern Software Developer",
+  "themes": [
+    {
+      "id": "agent_harnesses_tools_skills",
+      "title": "Agent Harnesses, Tool Loops & Skill Interfaces",
+      "fundamental_limits": ["waiting_or_movement", "information"],
+      "weeks": [1, 2, 3, 4],
+      "packets": [
+        "coding-agent-loop-and-trace-dissection",
+        "mcp-tool-ergonomics-and-oauth",
+        "agent-skills-vs-mcp-progressive-disclosure",
+        "deterministic-hooks-and-harness-boundaries"
+      ]
+    },
+    {
+      "id": "context_engineering_and_specs",
+      "title": "Context Engineering & Spec-Driven Development",
+      "fundamental_limits": ["information", "boundary_constraint"],
+      "weeks": [2, 6],
+      "packets": [
+        "four-context-failure-modes",
+        "spec-driven-development-reppit",
+        "authority-maps-and-stale-doc-conflicts"
+      ]
+    },
+    {
+      "id": "agent_ready_repos_and_loops",
+      "title": "Agent-Ready Repositories & Loop Engineering",
+      "fundamental_limits": ["feedback_or_delay", "information"],
+      "weeks": [4, 5],
+      "packets": [
+        "repo-context-files-signal-vs-noise",
+        "eight-pillar-agent-readiness",
+        "loop-engineering-feedback-cages"
+      ]
+    },
+    {
+      "id": "verification_security_understanding",
+      "title": "Verification, Security & The Understanding Bottleneck",
+      "fundamental_limits": ["incentive_or_proxy_gap", "feedback_or_delay"],
+      "weeks": [6, 7],
+      "packets": [
+        "ai-security-scanning-false-positive-trap",
+        "agentic-code-review-faros-paradox",
+        "understanding-bottleneck-explain-diff"
+      ]
+    },
+    {
+      "id": "background_agents_software_factories",
+      "title": "Background Agents, Software Factories & AI-Native Teams",
+      "fundamental_limits": ["feedback_or_delay", "incentive_or_proxy_gap"],
+      "weeks": [8, 9, 10],
+      "packets": [
+        "sandboxed-background-agents-issue-to-pr",
+        "human-on-the-loop-software-factories"
+      ]
+    }
+  ]
+}

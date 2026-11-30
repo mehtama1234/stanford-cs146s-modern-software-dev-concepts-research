@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Authority Maps &amp; Surviving Stale-Doc Contradictions (Switchyard Case Study) — Stanford CS146S First-Principles Research</title>
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../reader.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="../index.html">CS146S · Signal Desk</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html" class="">Start</a><a href="../themes.html" class="active">Themes</a><a href="../survey.html" class="">2025→2026 Survey</a><a href="../labs.html" class="">Zero-GPU Labs</a>
+      <button type="button" class="theme-btn" data-toggle-theme>Theme</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+
+<div class="kicker">Draft Packet · information · claims_allowed: false</div>
+<h1>Authority Maps &amp; Surviving Stale-Doc Contradictions (Switchyard Case Study)</h1>
+<div class="callout"><strong>Everyday Puzzle:</strong> When two files in the same project tell a coding helper opposite rules, how does it know which one is true today?<br><br>
+<strong>Layer 1 Plain Answer:</strong> Real projects always collect older notes that no one updated. When a top-level guide and a newer decision record clash, a helper that trusts the first file it reads breaks the system. A clear rank of proof tells the helper which record holds the current truth.<br><br>
+<strong>Answer-Changing Condition:</strong> If the team itself disagrees on which document is current, no ranking rule can save the helper until humans settle the conflict and update the stale file.</div>
+<h2>5-Rung Why-Ladder</h2>
+<ol>
+  <li><strong>What changed:</strong> CS146S Fall 2026 Week 6 ships Switchyard—a realistic multi-service codebase where README.md and AGENTS.md state stale rules (at-most-once delivery, 5 retries, API-assigned IDs, bus v2) that directly contradict accepted ADRs (ADR-0009 at-least-once, 6 retries, ADR-0008 router-assigned IDs, bus v3)—motivating Basis&#x27;s Authority Map pattern.</li>
+  <li><strong>Why it helps:</strong> An Authority Map ranks sources of truth explicitly (e.g., runtime code &amp; accepted dated ADRs override stale READMEs and legacy docs), so an agent verifies contradictions before coding instead of obediently implementing an obsolete AGENTS.md rule that breaks production.</li>
+  <li><strong>Why that matters (information):</strong> It resolves the information limit of contradictory documentation in real aging repositories: without an explicit precedence rule, an agent treats a confidently written stale instruction file as ground truth.</li>
+  <li><strong>Simple picture:</strong> A hospital posts a clear rule on the chart rack: a signed doctor&#x27;s order from today always overrides last week&#x27;s printed handover sheet.</li>
+  <li><strong>Disproof test:</strong> If README.md and AGENTS.md in production repositories never drifted out of sync with newer architecture decisions and runtime code, agents would never need an authority hierarchy.</li>
+</ol>
+<h2>Layer 2 — Analogy, Break Point &amp; Transfer Puzzle</h2>
+<p><strong>Familiar situation:</strong> Think of a construction site where a dated structural change order signed this morning overrides the original blueprint printed three months ago.</p>
+<p><strong>What the analogy does not preserve:</strong> On a construction site, workers know to check the latest signed stamp automatically, whereas a coding agent often reads AGENTS.md first and treats its imperative rules as binding unless instructed to cross-check ADRs and contracts.</p>
+<p><strong>Transfer puzzle:</strong> A legacy payment repo has a root AGENTS.md saying &#x27;never retry failed webhooks,&#x27; a README listing 4 retry waits, and a dated 2026 ADR switching to 6 retries after 61 customer complaints. A coding agent edits the worker to delete retries. Why did it fail, and what structural artifact prevents this?</p>
+<details><summary>Show Transfer Rubric</summary>
+  <ul>
+    <li><strong>Strong:</strong> Diagnoses stale-doc context conflict (AGENTS.md/README vs. accepted dated ADR), proposes an explicit Authority Map ranking runtime contracts/accepted ADRs over prose summaries, and requires reconciling or pruning stale rules in AGENTS.md.</li>
+    <li><strong>Partial:</strong> Notices the contradiction and suggests updating AGENTS.md, but does not establish a general source-of-truth hierarchy for future drift.</li>
+    <li><strong>Misconception:</strong> Assumes AGENTS.md should always win because it was written specifically for coding agents.</li>
+  </ul>
+</details>
+<h2>Layer 3 — Precise Terms &amp; Pinned Provenance</h2>
+<ul><li><strong>Authority Map</strong>: An explicit precedence list telling an agent which artifacts (tests, schemas, dated ADRs, code, READMEs) win when sources disagree.</li><li><strong>Architecture Decision Record (ADR)</strong>: A dated, immutable engineering record capturing why a system invariant changed and which older rule it superseded.</li></ul>
+<p><strong>Source:</strong> <code>raw-material/assignments/fall2026/week6/app/docs/adr/0009-at-least-once-delivery.md</code> · SHA-256: <code>4039e755dafdd8c5…</code> · Scope: <code>complete_source_read</code></p>
+<ul><li>week6/app/AGENTS.md lines 18-22: Claims &#x27;At most once&#x27;, 5 retries (30s/2m/10m/1h), &#x27;api assigns ids&#x27;, and &#x27;Bus messages are version 2&#x27;.</li><li>week6/app/README.md lines 24-30: Claims &#x27;At most once&#x27; and different retry waits (10s/1m/5m/30m).</li><li>week6/app/docs/adr/0009-at-least-once-delivery.md lines 1-29: Accepted 2026-01-13, supersedes ADR-0003 with at-least-once delivery, 6 attempts (up to 6h), and router-assigned delivery IDs (ADR-0008) after ~2,300 lost attempts and 61 merchant complaints.</li></ul>
+<p><strong>Evidence boundaries:</strong> Directly verified from three pinned files inside Switchyard (raw-material/assignments/fall2026/week6/app/).</p>
+
+</main>
+<footer class="wrap footer">
+  Stanford CS146S: The Modern Software Developer (Fall 2026 + Fall 2025 delta) · Source-pinned MML &amp; Why-Ladder draft packets (`claims_allowed: false` until human Meaning Review).
+</footer>
+<script src="../theme.js"></script>
+</body>
+</html>
