@@ -1,0 +1,80 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:06-background-agents-and-software-factories",
+  "kind": "domain_synthesis",
+  "domain_id": "stanford-cs146s-modern-software-dev-concepts-research",
+  "title": "What separates a background coding fleet that merges real PRs from one that floods teams with slop?",
+  "question_and_purpose": "When agents run in parallel cloud workshops from issue to pull request, what keeps them from flooding maintainers with unwanted code?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "room",
+    "goal",
+    "gate",
+    "owner",
+    "fleet"
+  ],
+  "layer_1_plain_answer": "Each helper needs its own isolated room to boot the app and run tests without colliding with others. Yet a fast fleet with vague goals only floods reviewers with broken work. A human owner must set a clear goal, own the automated gate, and align with real maintainers before shipping.",
+  "why_ladder": {
+    "what_changed": "CS146S Weeks 8–10 move from synchronous laptop chat to isolated background agent workspaces (Stripe Minions, Monaco), human-on-the-loop Software Factories, and real merged PRs into 15 OSS partner repos.",
+    "why_it_helps": "Per-agent sandboxes eliminate local file/database collisions and let agents verify runtime behavior asynchronously, while real OSS maintainer gates enforce intent alignment and codebase fit.",
+    "why_that_matters": "It resolves the feedback_or_delay and waiting limits of single-threaded laptop coding only when paired with clear specs and external quality bars.",
+    "fundamental_limit": "feedback_or_delay",
+    "simple_picture": "A modern bottling plant lets machines fill thousands of bottles in separate lanes while engineers own the pressure sensors and reject gates—and the supermarket still refuses any crate that leaks.",
+    "disproof_test": "If unreviewed autonomous agent fleets running on shared staging environments with vague tickets achieved high merge rates into mature OSS repositories, isolated sandboxes and human-on-the-loop intent alignment would be unnecessary."
+  },
+  "familiar_situation": {
+    "example": "A test kitchen gives each cook a separate station with identical stoves and ingredients, while the head chef approves the menu and tastes every dish before service.",
+    "what_analogy_does_not_preserve": "Kitchen stations do not face git merge conflicts or credential-egress rules when parallel agents touch overlapping modules in the same repository."
+  },
+  "concepts": [
+    {
+      "word": "room",
+      "meaning": "An ephemeral isolated cloud workspace where one agent can boot and test the real app."
+    },
+    {
+      "word": "owner",
+      "meaning": "A human operating on the loop who defines intent, owns the quality bar, and handles high-risk risk."
+    }
+  ],
+  "relationships": [
+    "Parallel background agents without isolated sandboxes corrupt shared state and tests.",
+    "Local CI pass is only a partial proxy for real open-source maintainer intent and architectural fit."
+  ],
+  "mechanism": [
+    "Provision ephemeral per-agent workspaces with isolated dependencies and test databases.",
+    "Dispatch only well-scoped executable specs with automated lint/test gates.",
+    "Align intent with repo maintainers and govern fleet access via MCP portals and LLM gateways."
+  ],
+  "boundary": "Parallelizing ambiguous product tickets multiplies wasted review load rather than useful shipped features.",
+  "precise_terms": [
+    {
+      "term": "Human-on-the-Loop Software Factory",
+      "plain_anchor": "human owner setting goals and quality gates while a fleet runs routine loops"
+    },
+    {
+      "term": "Agent-Developer Workspace (Stripe Minions / Monaco)",
+      "plain_anchor": "isolated cloud room where an agent boots and tests the app"
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/06-background-agents-and-software-factories.md",
+    "source_sha256": "d4651ee28e841f1f4576c6d3a0d135065c7f52a366d05777c92cfeaf8e5f41ff",
+    "inspection_scope": "complete_source_read",
+    "what_proof_does_not_establish": "Synthesizes inspected local course assignments, syllabus metadata, and pinned 2025-2026 empirical citations; does not claim live proprietary telemetry beyond cited sources."
+  },
+  "challenge": "Objection: 'Any AI PR that passes unit tests should be merged.' Resolution: CS146S's 30% OSS PR requirement demonstrates that maintainers reject unrequested, poorly scoped, or uncomprehended patches even when unit tests pass.",
+  "transfer": {
+    "scenario": "A startup launches 10 overnight background agents against one shared staging database on vague tickets. By morning tests cross-contaminate and 9 of 10 PRs conflict or miss the real need.",
+    "question": "What two prerequisites were missing before scaling fleet concurrency?"
+  },
+  "rubric": {
+    "strong": "Identifies missing per-agent environment/database isolation and underspecified tickets, recommending ephemeral sandboxes plus crisp executable specs and human-on-the-loop intent gates.",
+    "partial": "Fixes the shared database with isolated containers, but misses spec clarity.",
+    "misconception": "Assumes higher agent concurrency automatically increases merged feature throughput."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "lab_count": 8,
+  "labs": [
+    {
+      "lab_id": "lab01_agent_harness_trace_and_tools",
+      "topic": "01-agent-harness-trace-and-tools",
+      "fundamental_limit": "information",
+      "metrics": {
+        "trials": 500,
+        "raw_wrapper_completion_pct": 53.4,
+        "ergonomic_mcp_completion_pct": 89.8,
+        "raw_payload_tokens": 4200,
+        "shaped_payload_tokens": 380
+      },
+      "takeaway": "Typed schemas, shaped outputs (4200->380 tokens), and structured retryable errors lift tool-chain completion from 53.4% to 89.8%."
+    },
+    {
+      "lab_id": "lab02_skills_hooks_and_progressive_disclosure",
+      "topic": "02-skills-hooks-and-progressive-disclosure",
+      "fundamental_limit": "waiting_or_movement",
+      "metrics": {
+        "capabilities": 120,
+        "mcp_always_on_tokens": 22800,
+        "lazy_skill_tokens": 3780,
+        "token_reduction_pct": 83.4,
+        "prompt_only_safety_violations_per_500": 41,
+        "deterministic_hook_violations_per_500": 0
+      },
+      "takeaway": "At 120 capabilities, lazy skills cut per-turn overhead by 83.4% (22800->3780 tokens) while deterministic hooks cut safety violations from 41/500 to 0/500."
+    },
+    {
+      "lab_id": "lab03_context_engineering_specs_and_authority_maps",
+      "topic": "03-context-engineering-specs-and-authority-maps",
+      "fundamental_limit": "information",
+      "metrics": {
+        "distracting_files": 30,
+        "no_authority_map_accuracy_pct": 12.6,
+        "with_authority_map_accuracy_pct": 89.7
+      },
+      "takeaway": "At 30 distracting files, an explicit Authority Map lifts Switchyard ADR-0009 invariant accuracy from 12.6% to 89.7%."
+    },
+    {
+      "lab_id": "lab04_agent_ready_repos_and_loop_engineering",
+      "topic": "04-agent-ready-repos-and-loop-engineering",
+      "fundamental_limit": "feedback_or_delay",
+      "metrics": {
+        "steps": 10,
+        "per_step_fault_rate": 0.15,
+        "open_loop_success_pct": 19.8,
+        "immutable_cage_success_pct": 100.0,
+        "tamperable_suite_false_green_pct": 9.3
+      },
+      "takeaway": "Over 10 steps at 15% fault rate, open-loop collapses to 19.8% vs. 100.0% for an immutable cage (tamperable tests yield 9.3% false-green passes)."
+    },
+    {
+      "lab_id": "lab05_security_review_and_understanding_bottleneck",
+      "topic": "05-security-review-and-understanding-bottleneck",
+      "fundamental_limit": "incentive_or_proxy_gap",
+      "metrics": {
+        "baseline_queue_util_pct": 60.6,
+        "ai_2x_raw_85fp_queue_util_pct": 150.9,
+        "ai_2x_sast_scoped_queue_util_pct": 67.6
+      },
+      "takeaway": "2x PR volume + 85% FP AI scanner pushes review load from 60.6% to 150.9% (saturated); deterministic SAST + scoped diffs restore it to 67.6%."
+    },
+    {
+      "lab_id": "lab06_background_agents_and_software_factories",
+      "topic": "06-background-agents-and-software-factories",
+      "fundamental_limit": "feedback_or_delay",
+      "metrics": {
+        "parallel_agents": 10,
+        "shared_env_vague_spec_merge_pct": 16.8,
+        "ephemeral_sandbox_aligned_spec_merge_pct": 78.2
+      },
+      "takeaway": "With 10 parallel agents, isolated ephemeral sandboxes + aligned specs lift maintainer PR merge rate from 16.8% to 78.2%."
+    },
+    {
+      "lab_id": "lab07_eval_contamination_and_formal_vericoding",
+      "topic": "07-eval-contamination-and-formal-vericoding",
+      "fundamental_limit": "boundary_constraint",
+      "metrics": {
+        "contaminated_public_pct": 79.0,
+        "contaminated_private_merge_pct": 26.8,
+        "generalist_public_pct": 60.9,
+        "generalist_private_merge_pct": 42.8,
+        "formal_oracle_false_positive_pct": 0.0
+      },
+      "takeaway": "Contaminated model wins public leaderboard (79.0% vs 60.9%) yet loses private merges (26.8% vs 42.8%); formal verifiers keep FP at 0.0%."
+    },
+    {
+      "lab_id": "lab08_migrations_ai_sre_cache_and_supply_chain_security",
+      "topic": "08-migrations-ai-sre-cache-and-supply-chain-security",
+      "fundamental_limit": "waiting_or_movement",
+      "metrics": {
+        "turns": 80,
+        "uncached_frontier_usd": 22.88,
+        "prefix_cached_tiered_usd": 2.36,
+        "cost_reduction_pct": 89.7
+      },
+      "takeaway": "Over 80 agent turns, byte-identical KV prompt caching + 60% fast-model routing cuts cost by 89.7% ($22.88 -> $2.36)."
+    }
+  ]
+}

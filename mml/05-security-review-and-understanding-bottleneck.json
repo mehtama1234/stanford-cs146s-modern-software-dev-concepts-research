@@ -1,0 +1,80 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:05-security-review-and-understanding-bottleneck",
+  "kind": "domain_synthesis",
+  "domain_id": "stanford-cs146s-modern-software-dev-concepts-research",
+  "title": "Why does doubling AI pull requests double review time while noisy AI scanners get ignored?",
+  "question_and_purpose": "When AI writes clean-looking code twice as fast, why do reviews stall and security alarms lose trust?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "queue",
+    "alarms",
+    "skim",
+    "proof",
+    "trust"
+  ],
+  "layer_1_plain_answer": "Sending twice as many diffs into the same human review queue makes work pile up. Noisy AI security tools raise four false alarms for every real flaw, which breaks trust and pushes tired people to skim neat diffs. Steady rule checks, smaller diffs, and short proof quizzes protect quality.",
+  "why_ladder": {
+    "what_changed": "CS146S Weeks 6–7 pair deterministic SAST/SCA blocking gates with evidence-filtered adversarial AI review, smaller scoped PRs, and active comprehension checks (explain-diff).",
+    "why_it_helps": "Moving deterministic low-noise checks to the blocking gate removes 82–86% false-alarm triage, shrinking diffs relieves queueing congestion, and behavioral quizzes expose uncomprehended side effects before merge.",
+    "why_that_matters": "It directly confronts the incentive_or_proxy_gap: neat AI syntax and noisy proxy scanners create false confidence and rubber-stamping unless anchored by deterministic checks and real human understanding.",
+    "fundamental_limit": "incentive_or_proxy_gap",
+    "simple_picture": "A smoke alarm that screams five times a day over burnt toast gets unplugged, and doubling assembly-line speed with one inspector creates a pile of unchecked boxes.",
+    "disproof_test": "If uncalibrated LLM security scanners ran deterministically below 5% false positives and doubling AI PR volume never raised human review wait times or escaped defects, review and security noise would not bottleneck delivery."
+  },
+  "familiar_situation": {
+    "example": "An airport checkpoint doubles incoming bags while setting the metal detector so loosely that four in five bags beep falsely; lines stall and guards wave bags through.",
+    "what_analogy_does_not_preserve": "A metal detector beeps consistently on the same object, whereas an LLM scanner is non-deterministic and can flag different lines across reruns of identical code."
+  },
+  "concepts": [
+    {
+      "word": "queue",
+      "meaning": "Fixed human reviewer bandwidth flooded by doubled AI diff volume."
+    },
+    {
+      "word": "alarms",
+      "meaning": "High false-positive security warnings (82–86%) that trigger alert fatigue."
+    }
+  ],
+  "relationships": [
+    "Doubling PR volume without automated pre-filtering saturates human review queues (+91% review time).",
+    "Active behavioral walkthrough quizzes counter the illusion of local correctness in AI diffs."
+  ],
+  "mechanism": [
+    "Use deterministic SAST/SCA and locked tests as the blocking CI gate.",
+    "Run LLM security/code review as advisory or evidence-gated triage rather than a raw PR blocker.",
+    "Enforce small atomic diffs and explain-diff comprehension checks for high-risk patches."
+  ],
+  "boundary": "Purely mechanical changes behind complete formal contracts (like auto-formatting) do not require deep line-by-line human quizzes.",
+  "precise_terms": [
+    {
+      "term": "Faros Review-Time Paradox (+98% PRs / +91% Review Time)",
+      "plain_anchor": "doubled diff volume jamming a fixed human review queue"
+    },
+    {
+      "term": "Semgrep 82–86% AI False-Positive Floor & Explain-Diff",
+      "plain_anchor": "noisy security alarms vs. steady rule checks and proof quizzes"
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/05-security-review-and-understanding-bottleneck.md",
+    "source_sha256": "ead6754e838b66a9457533fbce73211893aa2155bacf9292bb4d1c6f6319cfb7",
+    "inspection_scope": "complete_source_read",
+    "what_proof_does_not_establish": "Synthesizes inspected local course assignments, syllabus metadata, and pinned 2025-2026 empirical citations; does not claim live proprietary telemetry beyond cited sources."
+  },
+  "challenge": "Objection: 'Tell the LLM scanner to only report high-confidence bugs.' Resolution: Prompt wording does not eliminate non-determinism or substitute for deterministic SAST baselines.",
+  "transfer": {
+    "scenario": "A team adds coding agents (PRs double) and a blocking LLM security bot. Review time doubles, 80% of alerts are false positives, and developers start adding bypass tags.",
+    "question": "How should they redesign the CI and review pipeline?"
+  },
+  "rubric": {
+    "strong": "Uses deterministic SAST/SCA + locked tests as blocking gates, moves LLM review to evidence-gated advisory triage, enforces small atomic diffs, and adds explain-diff comprehension checks.",
+    "partial": "Makes the LLM scanner non-blocking, but omits deterministic baseline rules or diff-size/queue management.",
+    "misconception": "Assumes stricter prompt instructions make LLM security scanning deterministic."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

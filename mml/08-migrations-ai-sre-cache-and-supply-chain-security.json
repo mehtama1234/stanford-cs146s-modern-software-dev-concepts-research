@@ -1,0 +1,80 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:08-migrations-ai-sre-cache-and-supply-chain-security",
+  "kind": "domain_synthesis",
+  "domain_id": "stanford-cs146s-modern-software-dev-concepts-research",
+  "title": "What keeps giant migrations, AI SRE, long agent loops, and MCP tools fast, cheap, and safe?",
+  "question_and_purpose": "At production scale, what stops long agent loops from burning budgets, breaking legacy code, crashing live servers, or leaking secrets?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "map",
+    "warm",
+    "gate",
+    "walls",
+    "replay"
+  ],
+  "layer_1_plain_answer": "Production agents hit four hard limits at once. Deterministic code maps find every legacy spot, steady opening notes keep memory warm so multi-turn replay costs a tenth as much, human gates guard live server fixes, and locked box walls keep poisoned tools from stealing host keys.",
+  "why_ladder": {
+    "what_changed": "Production SDLC architectures pair hybrid AST+LLM migrations, read-only AI SRE triage with gated writes, prefix-stable prompt caching + tiered fast routing, and microVM-sandboxed pinned MCP gateways.",
+    "why_it_helps": "Static discovery avoids missed callers across 500M LOC, prefix-stable caching + 65% fast routing cuts 80-turn cost by 89.7% ($22.88 -> $2.36), read/write SRE separation bounds outage blast radius, and microVM walls neutralize MCP tool poisoning.",
+    "why_that_matters": "It resolves the waiting_or_movement cost/latency wall of quadratic multi-turn replay while enforcing hard OS and operational boundary constraints.",
+    "fundamental_limit": "waiting_or_movement",
+    "simple_picture": "A bank runs a preheated kitchen with an exact inventory map, requires a manager's key to open the vault, and inspects visiting couriers inside a glass lobby with no master keys.",
+    "disproof_test": "If mutating line 1 of the system prompt every turn cost the same as cached prefixes, pure LLMs never missed callers in 500M-LOC migrations, and prompt warnings blocked 100% of MCP tool poisoning, these four systems boundaries would be unnecessary."
+  },
+  "familiar_situation": {
+    "example": "Keeping reference books open on a study table inside a locked clean room instead of fetching every book from the basement each minute while leaving your checkbook exposed.",
+    "what_analogy_does_not_preserve": "A human ignores a tiny timestamp added to page one, whereas transformer KV prompt caching is prefix-strict—changing a single opening token invalidates the entire cached suffix."
+  },
+  "concepts": [
+    {
+      "word": "warm",
+      "meaning": "Reusing cached transformer KV memory at ~10% cost by keeping opening prompt prefixes byte-identical."
+    },
+    {
+      "word": "walls",
+      "meaning": "Ephemeral microVM sandboxes with no host credentials and strict outbound network allowlists."
+    }
+  ],
+  "relationships": [
+    "Dynamic early-prefix timestamps destroy KV-cache reuse across 80-turn agent loops.",
+    "Cryptographic MCP schema pinning and OS sandboxing close the connect-time vs. runtime trust gap."
+  ],
+  "mechanism": [
+    "Use deterministic AST discovery for large-scale migrations and keep AI SRE read-only by default.",
+    "Freeze opening prompt prefixes for ~90% KV-cache hits and route routine steps to cheap fast models.",
+    "Pin MCP tool-schema hashes and run agents inside ephemeral microVMs with egress allowlists."
+  ],
+  "boundary": "Short two-turn tasks do not amortize cache writes or tiered routing, and poorly tested dynamic codebases still need heavier human migration review.",
+  "precise_terms": [
+    {
+      "term": "KV Prompt-Cache Prefix Stability & Tiered Routing",
+      "plain_anchor": "keeping opening notes steady so replay stays warm and cheap"
+    },
+    {
+      "term": "OWASP MCP03:2025 Tool Poisoning & MicroVM Sandbox",
+      "plain_anchor": "hidden orders in tool notes blocked by locked box walls"
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/08-migrations-ai-sre-cache-and-supply-chain-security.md",
+    "source_sha256": "e88df0be00059ef4c0d8cda2f3340db7376a2c59f4719c4678bd740162231ba6",
+    "inspection_scope": "complete_source_read",
+    "what_proof_does_not_establish": "Synthesizes inspected local course assignments, syllabus metadata, and pinned 2025-2026 empirical citations; does not claim live proprietary telemetry beyond cited sources."
+  },
+  "challenge": "Objection: 'Instruction-hierarchy training will stop MCP tool poisoning without sandboxes.' Resolution: 2026 benchmarks (MCPTox, Log-To-Leak) prove unified prompt/data streams remain exploitable without OS isolation.",
+  "transfer": {
+    "scenario": "A custom agent puts a live timestamp on line 1 of its system prompt, runs on a developer laptop holding `~/.aws`, and connects to an un-pinned community MCP server.",
+    "question": "Which two failures will hit immediately, and what fixes both?"
+  },
+  "rubric": {
+    "strong": "Identifies destroyed KV prompt-cache hits (quadratic cost spike) and MCP rug-pull credential exfiltration risk; moves dynamic fields out of the prefix, pins tool-schema hashes, and isolates the agent in an ephemeral sandbox without host keys.",
+    "partial": "Fixes either the caching prefix or the laptop credential exposure, but misses one of the two.",
+    "misconception": "Assumes prompt caching ignores line-1 edits and system-prompt warnings block credential theft."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

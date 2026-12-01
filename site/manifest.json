@@ -1,5 +1,5 @@
 {
-  "file_count": 52,
+  "file_count": 53,
   "files": {
     "index.html": "26d25840908b30b6d0d3435230b0ac4ed1a10ff93a19c4018ce3e0af2693b2d0",
     "kit/boards.css": "cefe46512885cddfd3bb049aec9f23bfe0d741fc4da15bde0b4821373e6d47b8",
@@ -28,6 +28,7 @@
     "kit/site.css": "983829bb41a9eb876bd6530f0d0cee3cfbf684a5bff9ce1bc6a60649f5d072ab",
     "kit/tokens.css": "0322c791baed59df5d85b74dbdde8f2c8467f02b9aa60356ebf53df987c1ce35",
     "labs.html": "9627321810c7a5c255c3ca53a74babd612b16c6dad124ef044d7251d97532a1e",
+    "learn.html": "55bbe6b8a1a2858b9d761d1aa05b967a0a5dada7d5c049eef9979c20bfeb10a2",
     "packets/agent-skills-vs-mcp-progressive-disclosure.html": "b948f1d7213cac70759a1091fbf0ec55572b9146e1be1c832aafe3b58ba51155",
     "packets/agentic-code-review-faros-paradox.html": "c7f190966e6620c225123b72aaf31fad511c5d14075da6471c1363c22e92359d",
     "packets/agentic-supply-chain-sandboxing-governance.html": "fba85551aa520567c321ebc64c95dad2acaa919be9bb29b5af43cb083849f6c9",

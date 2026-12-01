@@ -1,0 +1,80 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:07-eval-contamination-and-formal-vericoding",
+  "kind": "domain_synthesis",
+  "domain_id": "stanford-cs146s-modern-software-dev-concepts-research",
+  "title": "Why do contaminated leaderboards mislead teams while formal verifiers give zero false alarms?",
+  "question_and_purpose": "Why can an agent top a public coding test yet fail real merges, and how do strict proof checkers fix the grading gap?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "leaked",
+    "ruler",
+    "strict",
+    "proof",
+    "fresh"
+  ],
+  "layer_1_plain_answer": "Public coding tests get leaked into training data and often use a loose ruler that accepts patches teams would never merge. Fresh private tests measure real work, while strict proof checkers reject every invalid step with zero false alarms and shift humans to checking the rules.",
+  "why_ladder": {
+    "what_changed": "Evaluation and verification split toward history-sanitized private regression suites (SWE-bench Pro V2 / internal PR evals) and neuro-symbolic formal verifiers (Dafny, Verus/Rust, Lean 4) paired with LLM retry loops.",
+    "why_it_helps": "Sanitized private tests eliminate memorization and git-history leakage, while formal SMT/proof verifiers mathematically reject invalid code over all inputs with zero false-positive alert fatigue.",
+    "why_that_matters": "It enforces a hard boundary_constraint against both leaderboard proxy illusions and sampled-test blind spots in critical code.",
+    "fundamental_limit": "boundary_constraint",
+    "simple_picture": "Replacing a leaked multiple-choice driving sheet with a closed-course road test—and checking bridge blueprints with a physics solver that refuses sign-off until every load equation balances.",
+    "disproof_test": "If static public leaderboards predicted private maintainer merge rates cleanly and sampled unit tests caught 100% of edge-case bugs without formal invariants, private evals and vericoding would be unnecessary."
+  },
+  "familiar_situation": {
+    "example": "A strict accounting ledger that refuses to close unless debits and credits balance to the exact cent, paired with surprise fresh audits instead of reused sample exams.",
+    "what_analogy_does_not_preserve": "Accounting sums are automatic, whereas writing non-vacuous formal software specifications still requires skilled human review—explaining 82% LLM success in auto-active Dafny vs. 27% in interactive Lean 4."
+  },
+  "concepts": [
+    {
+      "word": "ruler",
+      "meaning": "The evaluation harness or verifier grading whether a generated patch is truly valid."
+    },
+    {
+      "word": "proof",
+      "meaning": "A machine-checked certificate that code obeys its specification across all inputs."
+    }
+  ],
+  "relationships": [
+    "Contaminated public benchmarks and flawed verifiers create a massive illusion gap vs. real maintainer merges.",
+    "Formal verifiers shift human review from hunting bugs line by line to auditing specifications."
+  ],
+  "mechanism": [
+    "Build private, offline, history-sanitized regression suites from real internal PRs.",
+    "Encode critical invariants (billing, auth, state machines) in Dafny, Verus, or property oracles.",
+    "Audit formal specs and forbid sorry placeholders so valid proofs certify real requirements."
+  ],
+  "boundary": "Whole-program formal proofs remain expensive outside core invariants, and a weak specification can still be proved vacuously.",
+  "precise_terms": [
+    {
+      "term": "Benchmark Contamination & Maintainer Mergeability Gap",
+      "plain_anchor": "leaked public tests and loose rulers failing real team merges"
+    },
+    {
+      "term": "Vericoding (Dafny / Verus / Lean 4)",
+      "plain_anchor": "generating code together with a strict machine-checked proof"
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/07-eval-contamination-and-formal-vericoding.md",
+    "source_sha256": "ddda287982bef9417c72922fa6774874e182f418c5d55104ac51c833fb9401a2",
+    "inspection_scope": "complete_source_read",
+    "what_proof_does_not_establish": "Synthesizes inspected local course assignments, syllabus metadata, and pinned 2025-2026 empirical citations; does not claim live proprietary telemetry beyond cited sources."
+  },
+  "challenge": "Objection: 'Formal verification is too slow for real software.' Resolution: Targeted invariants on the 5% highest-risk modules eliminate 85%-FP security noise while LLMs discharge 44–82% of proof obligations.",
+  "transfer": {
+    "scenario": "A fintech picks the #1 public-leaderboard agent to rewrite its settlement ledger; unit tests pass, yet 55% of PRs are rejected and reviewers worry about integer-overflow corner cases.",
+    "question": "How should they fix both agent evaluation and ledger verification?"
+  },
+  "rubric": {
+    "strong": "Builds a private history-sanitized internal PR eval suite to replace the leaky public leaderboard, and adds machine-checked invariants (Verus/Dafny/property oracle) with human spec auditing on the settlement ledger.",
+    "partial": "Suggests internal evals or formal types, but misses spec-auditing or git-history sanitization.",
+    "misconception": "Assumes picking the top public leaderboard model and adding more unit tests solves both issues."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

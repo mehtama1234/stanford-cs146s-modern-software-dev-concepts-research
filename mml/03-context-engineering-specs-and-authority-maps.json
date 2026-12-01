@@ -1,0 +1,80 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:03-context-engineering-specs-and-authority-maps",
+  "kind": "domain_synthesis",
+  "domain_id": "stanford-cs146s-modern-software-dev-concepts-research",
+  "title": "When two files in a repo contradict each other, how does an agent know which rule is true?",
+  "question_and_purpose": "When a project's top guide and a newer decision record clash, why does a coding helper obey the wrong one?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "stale",
+    "clash",
+    "rank",
+    "plan",
+    "truth"
+  ],
+  "layer_1_plain_answer": "Aging projects always keep stale notes that no one updated. When a prominent guide and a newer decision record clash, a helper trusts whichever file sits first in view. Setting a clear rank of truth and a short plan up front stops edits built on old rules.",
+  "why_ladder": {
+    "what_changed": "CS146S Weeks 2 and 6 introduce spec-driven development (RePPIT) and Basis's Authority Map, directly tested by Switchyard where AGENTS.md/README contradict accepted ADR-0009.",
+    "why_it_helps": "An explicit precedence hierarchy tells the agent that active contracts, tests, and dated accepted ADRs override stale prose summaries, while a 1-page spec locks constraints before multi-file edits begin.",
+    "why_that_matters": "It resolves the information limit of contradictory context: without an authority rank, an agent faithfully implements obsolete rules from prominent root files.",
+    "fundamental_limit": "information",
+    "simple_picture": "A hospital posts one clear rule on every chart rack: a signed doctor's order from today always overrides last week's printed handover sheet.",
+    "disproof_test": "If coding agents reliably ignored stale root AGENTS.md rules in favor of newer ADRs without an Authority Map, authority rankings would not change accuracy."
+  },
+  "familiar_situation": {
+    "example": "A construction crew checks the dated structural change order signed this morning before cutting beams instead of trusting a three-month-old blueprint.",
+    "what_analogy_does_not_preserve": "Experienced builders check dated change orders instinctively, whereas a coding agent auto-loads AGENTS.md first and treats its imperative rules as binding unless instructed to cross-check ADRs."
+  },
+  "concepts": [
+    {
+      "word": "clash",
+      "meaning": "Two documents in the same repository asserting opposite system invariants."
+    },
+    {
+      "word": "rank",
+      "meaning": "An explicit Authority Map ordering which sources win when documents disagree."
+    }
+  ],
+  "relationships": [
+    "Unpruned stale root files turn into active context poisoning during agent sessions.",
+    "One-page upfront specs prevent agents from inventing duplicate data models."
+  ],
+  "mechanism": [
+    "Audit root prose (AGENTS.md, README.md) against dated accepted ADRs and active schemas.",
+    "Declare an explicit Authority Map ranking runtime contracts and accepted ADRs above prose summaries.",
+    "Write a 1-page spec naming constraints, non-goals, and target files before generation."
+  ],
+  "boundary": "If the human team itself has not decided which conflicting rule is current, no ranking map can resolve the ambiguity until humans settle and prune the stale file.",
+  "precise_terms": [
+    {
+      "term": "Authority Map",
+      "plain_anchor": "explicit rank telling the helper which file holds current truth"
+    },
+    {
+      "term": "Four Context Failure Modes (Poisoning, Distraction, Confusion, Conflict)",
+      "plain_anchor": "stale, noisy, crowded, or clashing notes degrading working memory"
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/03-context-engineering-specs-and-authority-maps.md",
+    "source_sha256": "e135b35587613278642bc869e094385f44137e2675bab2cc361a8eaa07b7c6c9",
+    "inspection_scope": "complete_source_read",
+    "what_proof_does_not_establish": "Synthesizes inspected local course assignments, syllabus metadata, and pinned 2025-2026 empirical citations; does not claim live proprietary telemetry beyond cited sources."
+  },
+  "challenge": "Objection: 'AGENTS.md should always win because it was written for agents.' Resolution: Switchyard proves root AGENTS.md drifts out of sync with accepted ADRs and causes silent production regressions.",
+  "transfer": {
+    "scenario": "A payments repo has a root AGENTS.md forbidding retries, a README listing four retry waits, and a dated accepted ADR switching to six retries after 61 customer complaints. An agent deletes retry code.",
+    "question": "Why did the agent fail, and what structural artifact prevents future stale-doc regressions?"
+  },
+  "rubric": {
+    "strong": "Diagnoses stale-doc context conflict, establishes an Authority Map ranking contracts/tests and dated accepted ADRs above root prose, and prunes the stale AGENTS.md rule.",
+    "partial": "Fixes the stale line in AGENTS.md, but omits a general precedence rule for future drift.",
+    "misconception": "Assumes AGENTS.md should always take precedence over ADRs."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

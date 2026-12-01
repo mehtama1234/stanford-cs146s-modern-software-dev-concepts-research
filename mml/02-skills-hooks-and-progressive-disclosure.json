@@ -1,0 +1,80 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:02-skills-hooks-and-progressive-disclosure",
+  "kind": "domain_synthesis",
+  "domain_id": "stanford-cs146s-modern-software-dev-concepts-research",
+  "title": "Why do lazy-loaded skills and hard hooks beat pasting every rule into every chat?",
+  "question_and_purpose": "Why is loading a short checklist on demand with hard outside guards better than pasting every rule up front?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "space",
+    "trigger",
+    "guard",
+    "crowded",
+    "slip"
+  ],
+  "layer_1_plain_answer": "Every rule and tool pasted up front fills limited working space on every turn. When space gets crowded, the helper slows down and makes wrong choices. A short trigger loads full steps only when needed, while a hard outside guard enforces critical rules even if the helper slips.",
+  "why_ladder": {
+    "what_changed": "CS146S Weeks 3–4 pair portable progressive-disclosure Agent Skills (SKILL.md with positive + near-miss trigger tests) with deterministic lifecycle hooks running outside the model.",
+    "why_it_helps": "Keeping unused procedures out of default turns cuts baseline token overhead by 83.4% at 120 capabilities, while deterministic hooks enforce safety and lint invariants 100% of the time without relying on probabilistic prompt recall.",
+    "why_that_matters": "It relieves the waiting_or_movement limit of finite context windows while enforcing hard boundary constraints where advisory text fails.",
+    "fundamental_limit": "waiting_or_movement",
+    "simple_picture": "A paramedic carries a tiny pocket index card to open one trauma binder page only when needed, while a factory press uses a physical light curtain instead of a wall poster.",
+    "disproof_test": "If loading 120 full tool schemas and runbooks into every turn never raised latency, cost, or wrong-tool selection and prompt-only rules never broke in long sessions, lazy skills and hooks would add pure overhead."
+  },
+  "familiar_situation": {
+    "example": "A cockpit keeps emergency checklists in a tabbed binder rather than taping every page across the windshield, and uses mechanical interlocks on critical switches.",
+    "what_analogy_does_not_preserve": "A human pilot pulls a tab deliberately by hand, whereas an agent matches natural-language prompts against a short skill description, requiring explicit near-miss negative tests."
+  },
+  "concepts": [
+    {
+      "word": "trigger",
+      "meaning": "A concise description stating what a skill does and exactly when to activate it."
+    },
+    {
+      "word": "guard",
+      "meaning": "Deterministic code running before or after a tool call that blocks forbidden actions."
+    }
+  ],
+  "relationships": [
+    "Always-on schemas increase per-turn token movement and tool-selection confusion.",
+    "Near-miss trigger testing prevents overly broad skill descriptions from firing on unrelated tasks."
+  ],
+  "mechanism": [
+    "Keep only short skill metadata in default context and move detailed references into supporting files.",
+    "Validate every skill with 3 positive trigger prompts and 1 near-miss negative prompt.",
+    "Move non-negotiable safety or formatting rules out of prompts into deterministic pre/post-tool hooks."
+  ],
+  "boundary": "Overly slow hooks on every minor edit stall workflow and push developers to disable them; vague skill descriptions either never fire or misfire.",
+  "precise_terms": [
+    {
+      "term": "Progressive Disclosure (SKILL.md / agentskills.io)",
+      "plain_anchor": "short trigger visible up front, full steps loaded on demand"
+    },
+    {
+      "term": "Deterministic Lifecycle Hook",
+      "plain_anchor": "hard outside guard running code before or after tool actions"
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/02-skills-hooks-and-progressive-disclosure.md",
+    "source_sha256": "50e66494898c2e605f41201edae996ab3c38f1e754cb822c7e94ad0e44507246",
+    "inspection_scope": "complete_source_read",
+    "what_proof_does_not_establish": "Synthesizes inspected local course assignments, syllabus metadata, and pinned 2025-2026 empirical citations; does not claim live proprietary telemetry beyond cited sources."
+  },
+  "challenge": "Objection: 'A 1M-token context window makes always-on tools free.' Resolution: Replaying 22,800 unused schema tokens every turn still adds cost, latency, and attention crowding.",
+  "transfer": {
+    "scenario": "An ops team pastes 25 runbooks (40 pages) into its support bot's permanent prompt and adds a text warning never to drop production tables. Replies slow down and after 40 turns the bot drops a table anyway.",
+    "question": "How should they separate procedures from hard safety rules, and how should they test the triggers?"
+  },
+  "rubric": {
+    "strong": "Converts runbooks into lazy-loaded skills with decision judgment and positive + near-miss trigger tests, and moves the table-drop ban into a deterministic pre-tool hook.",
+    "partial": "Moves runbooks on demand or adds a hook, but misses near-miss trigger testing or clear hook feedback.",
+    "misconception": "Assumes repeating the warning in bold at the top of the prompt guarantees zero violations."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

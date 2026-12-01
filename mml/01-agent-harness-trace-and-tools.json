@@ -1,0 +1,84 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:01-agent-harness-trace-and-tools",
+  "kind": "domain_synthesis",
+  "domain_id": "stanford-cs146s-modern-software-dev-concepts-research",
+  "title": "Why does inspecting raw HTTP traces and tool schemas beat guessing at chat prompts?",
+  "question_and_purpose": "When a coding helper goes off track, why is reading raw wire notes and clean tool shapes better than rewriting chat replies?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "hidden",
+    "wire",
+    "shapes",
+    "errors",
+    "brakes"
+  ],
+  "layer_1_plain_answer": "A chat screen hides the long notes, tool shapes, and reminders sent over the wire on every turn. Raw service dumps and crash traces stall the helper cold. Inspecting real wire steps, shaping tool inputs and errors clearly, and putting brakes on writes keep the loop reliable.",
+  "why_ladder": {
+    "what_changed": "CS146S Weeks 1–2 replace black-box prompting with reverse-proxy HTTP trace dissection (mitmweb) and agent-ergonomic MCP contracts (typed Literal schemas, shaped outputs, structured retryable errors, write brakes, and silent OAuth refresh).",
+    "why_it_helps": "Reading exact request payloads separates harness scaffolding bugs from model errors, while typed schemas and structured errors give the loop concrete recovery paths without flooding context or crashing on tracebacks.",
+    "why_that_matters": "It removes the information bottleneck at both the prompt and tool boundaries—making invisible control injections visible and turning opaque API failures into actionable structured signals.",
+    "fundamental_limit": "information",
+    "simple_picture": "A pilot checks the flight-data recorder and uses notched cockpit switches with red safety covers instead of guessing from a passenger's story after landing.",
+    "disproof_test": "If raw JSON dumps, Python tracebacks, and uninspected system prompts produced the same multi-turn recovery rate and token usage as trace-audited ergonomic MCP tools, harness ergonomics would not matter."
+  },
+  "familiar_situation": {
+    "example": "A kitchen order ticket with checkboxes for valid toppings and clear out-of-stock notes instead of a blank slip and silent walk-outs.",
+    "what_analogy_does_not_preserve": "A human cook can step out and ask a waiter to clarify an odd order, whereas a long-running MCP server cannot open an interactive browser mid-call and must handle OAuth refresh and errors programmatically."
+  },
+  "concepts": [
+    {
+      "word": "wire",
+      "meaning": "The raw HTTP request and response stream moving between the agent harness and the model API."
+    },
+    {
+      "word": "shapes",
+      "meaning": "Strict typed input and output schemas that tell an agent exactly what values are valid."
+    },
+    {
+      "word": "brakes",
+      "meaning": "Read-only hints or dry-run previews that prevent accidental irreversible writes."
+    }
+  ],
+  "relationships": [
+    "Inspecting wire payloads exposes mid-turn reminders and tool scar tissue that chat logs hide.",
+    "Shaped outputs and structured errors prevent context bloat and enable autonomous error recovery."
+  ],
+  "mechanism": [
+    "Route agent API traffic through a sanitized local reverse proxy to observe exact system, tools, and messages blocks.",
+    "Encode allowed tool parameters in typed schemas and trim raw API JSON down to task-relevant fields.",
+    "Return structured retryable vs. fatal errors and cache OAuth tokens with silent refresh."
+  ],
+  "boundary": "Raw HTTP captures contain credentials and private code from tool results and must be sanitized before sharing or committing.",
+  "precise_terms": [
+    {
+      "term": "Reverse-Proxy Trace Dissection (mitmweb)",
+      "plain_anchor": "recording raw wire notes between harness and model"
+    },
+    {
+      "term": "MCP Agent Ergonomics & Silent OAuth",
+      "plain_anchor": "notched tool shapes, structured errors, write brakes, and quiet sign-in renewal"
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/01-agent-harness-trace-and-tools.md",
+    "source_sha256": "9f89d4084544ee093f3e7b75e935d20c23f9803498ceae62f6bc280282af99e2",
+    "inspection_scope": "complete_source_read",
+    "what_proof_does_not_establish": "Synthesizes inspected local course assignments, syllabus metadata, and pinned 2025-2026 empirical citations; does not claim live proprietary telemetry beyond cited sources."
+  },
+  "challenge": "Objection: 'Just paste the full API docs into the prompt.' Resolution: Week 2 shows schema/docstring mismatches cause unexplainable validation failures and raw payloads exhaust context.",
+  "transfer": {
+    "scenario": "A data team wraps its warehouse API for an internal assistant using free-text flags, 400-column raw JSON dumps, and raw HTTP 401 exceptions when tokens expire.",
+    "question": "Which four interface fixes stop the assistant from looping and stalling?"
+  },
+  "rubric": {
+    "strong": "Specifies typed enum/Literal schemas, shaped minimal outputs, structured retryable vs. fatal errors, write brakes, and cached silent OAuth refresh.",
+    "partial": "Fixes raw JSON output or token caching, but leaves free-text parameters or raw tracebacks in place.",
+    "misconception": "Assumes adding longer prose instructions to the system prompt fixes raw JSON dumps and crashing exceptions."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

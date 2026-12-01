@@ -2,7 +2,9 @@
   "domain_id": "stanford-cs146s-modern-software-dev-concepts-research",
   "source_type": "course",
   "drive_subfolder": "stanford-cs146s-modern-software-dev-concepts-research",
-  "watch_urls": [],
+  "watch_urls": [
+    "https://themodernsoftware.dev/"
+  ],
   "include_roots": [
     "analysis",
     "raw-material",
