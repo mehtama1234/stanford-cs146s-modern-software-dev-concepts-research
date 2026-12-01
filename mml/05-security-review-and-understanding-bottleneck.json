@@ -58,7 +58,7 @@
   ],
   "evidence": {
     "source": "research/deep-surveys/05-security-review-and-understanding-bottleneck.md",
-    "source_sha256": "ead6754e838b66a9457533fbce73211893aa2155bacf9292bb4d1c6f6319cfb7",
+    "source_sha256": "6cd3a943032fe2a1def2832188f09bf564c3131b8ec42ba219dbeecf5850d189",
     "inspection_scope": "complete_source_read",
     "what_proof_does_not_establish": "Synthesizes inspected local course assignments, syllabus metadata, and pinned 2025-2026 empirical citations; does not claim live proprietary telemetry beyond cited sources."
   },

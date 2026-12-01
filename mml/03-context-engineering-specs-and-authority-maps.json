@@ -58,7 +58,7 @@
   ],
   "evidence": {
     "source": "research/deep-surveys/03-context-engineering-specs-and-authority-maps.md",
-    "source_sha256": "e135b35587613278642bc869e094385f44137e2675bab2cc361a8eaa07b7c6c9",
+    "source_sha256": "60ae2c76b2416e5b1b368893afbd449e17d20a66dc083ab77fc834df28a4eaba",
     "inspection_scope": "complete_source_read",
     "what_proof_does_not_establish": "Synthesizes inspected local course assignments, syllabus metadata, and pinned 2025-2026 empirical citations; does not claim live proprietary telemetry beyond cited sources."
   },

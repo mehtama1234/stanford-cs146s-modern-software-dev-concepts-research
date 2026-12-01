@@ -5,124 +5,124 @@
     "01-agent-harness-trace-and-tools-clean-writeup.md": {
       "id": "1yGbG4GGsaB23MeLWi5Wph3rHuaedOcM5ziCX5iOIauw",
       "as_gdoc": true,
-      "updated_at": "2026-12-01T01:09:46+00:00"
+      "updated_at": "2026-12-01T01:37:53+00:00"
     },
     "01-agent-harness-trace-and-tools-notebooklm-source.md": {
       "id": "1eU56BNH01F6pa6StlxZBJJdDKUuEQPvT1L4a18GProM",
       "as_gdoc": true,
-      "updated_at": "2026-12-01T01:09:48+00:00"
+      "updated_at": "2026-12-01T01:37:55+00:00"
     },
     "02-skills-hooks-and-progressive-disclosure-clean-writeup.md": {
       "id": "1CC4lwRMHRcma0qLDEudSHGg0hqGYfvDgWwpFOFEqzNs",
       "as_gdoc": true,
-      "updated_at": "2026-12-01T01:09:52+00:00"
+      "updated_at": "2026-12-01T01:37:57+00:00"
     },
     "02-skills-hooks-and-progressive-disclosure-notebooklm-source.md": {
       "id": "1YBxdvBwvVHWi9WIBIfqZYt52tj6MWqm_rjCIvczA84Y",
       "as_gdoc": true,
-      "updated_at": "2026-12-01T01:09:54+00:00"
+      "updated_at": "2026-12-01T01:38:00+00:00"
     },
     "03-context-engineering-specs-and-authority-maps-clean-writeup.md": {
       "id": "1l8fyf6ytSmxGLY9P5Uq2keH4Alh6qFWMFDxKuE5SHsU",
       "as_gdoc": true,
-      "updated_at": "2026-12-01T01:09:57+00:00"
+      "updated_at": "2026-12-01T01:38:01+00:00"
     },
     "03-context-engineering-specs-and-authority-maps-notebooklm-source.md": {
       "id": "1XUBNd79xlsN3kHpJaodX8jxqlY1hRzwPVEvqpcDVANU",
       "as_gdoc": true,
-      "updated_at": "2026-12-01T01:10:00+00:00"
+      "updated_at": "2026-12-01T01:38:03+00:00"
     },
     "04-agent-ready-repos-and-loop-engineering-clean-writeup.md": {
       "id": "1D6eF8zVAV5CZfcm3C-1l7CjIG0IafWQcXMuLesg1gD4",
       "as_gdoc": true,
-      "updated_at": "2026-12-01T01:10:02+00:00"
+      "updated_at": "2026-12-01T01:38:05+00:00"
     },
     "04-agent-ready-repos-and-loop-engineering-notebooklm-source.md": {
       "id": "1XWJ295m3wMa8ebLn9w2VR_wfRpmGKyzncS5jQdBv7C0",
       "as_gdoc": true,
-      "updated_at": "2026-12-01T01:10:05+00:00"
+      "updated_at": "2026-12-01T01:38:07+00:00"
     },
     "05-security-review-and-understanding-bottleneck-clean-writeup.md": {
       "id": "1TjtJHPOGly632modTve2UXZ-5n4ysyooKSGuYq4FWuA",
       "as_gdoc": true,
-      "updated_at": "2026-12-01T01:10:07+00:00"
+      "updated_at": "2026-12-01T01:38:09+00:00"
     },
     "05-security-review-and-understanding-bottleneck-notebooklm-source.md": {
       "id": "1raRDbbY0Jt8SO0Chugy6-AHgRqEiEHZuGh6RnLHnj-w",
       "as_gdoc": true,
-      "updated_at": "2026-12-01T01:10:09+00:00"
+      "updated_at": "2026-12-01T01:38:12+00:00"
     },
     "06-background-agents-and-software-factories-clean-writeup.md": {
       "id": "1xxFowUS8_EkwhwljmtezLClAR0w_50As9-GC_Fjnlfk",
       "as_gdoc": true,
-      "updated_at": "2026-12-01T01:10:12+00:00"
+      "updated_at": "2026-12-01T01:38:14+00:00"
     },
     "06-background-agents-and-software-factories-notebooklm-source.md": {
       "id": "1rA9OsF9QlTHyobqmvNGEx-SUmV56ZqPuRlgRadmwYag",
       "as_gdoc": true,
-      "updated_at": "2026-12-01T01:10:15+00:00"
+      "updated_at": "2026-12-01T01:38:16+00:00"
     },
     "07-eval-contamination-and-formal-vericoding-clean-writeup.md": {
       "id": "14pVMooYmKyT7s0wf7Gnh1933lj5Nv7WrSclqGzrAI1E",
       "as_gdoc": true,
-      "updated_at": "2026-12-01T01:10:17+00:00"
+      "updated_at": "2026-12-01T01:38:18+00:00"
     },
     "07-eval-contamination-and-formal-vericoding-notebooklm-source.md": {
       "id": "1XWDLOYEpEj3bz7WPyTFBy2Gaz4h0r7cqwAFICPpxAj4",
       "as_gdoc": true,
-      "updated_at": "2026-12-01T01:10:20+00:00"
+      "updated_at": "2026-12-01T01:38:20+00:00"
     },
     "08-migrations-ai-sre-cache-and-supply-chain-security-clean-writeup.md": {
       "id": "1TPdxUUU9zf48yOkjMeJ6aRxP5HdReICl8B_YBGiVz0c",
       "as_gdoc": true,
-      "updated_at": "2026-12-01T01:10:23+00:00"
+      "updated_at": "2026-12-01T01:38:21+00:00"
     },
     "08-migrations-ai-sre-cache-and-supply-chain-security-notebooklm-source.md": {
       "id": "1JMMIrzbSkYDA8Ea3IdqnNWYoX7K08ykvlTD3X-fR7ag",
       "as_gdoc": true,
-      "updated_at": "2026-12-01T01:10:26+00:00"
+      "updated_at": "2026-12-01T01:38:23+00:00"
     },
     "01-agent-harness-trace-and-tools-podcast-prompt.txt": {
       "id": "1LorF_EGQMNtkGqTDHVt4ZzMuP0f6KPya",
       "as_gdoc": false,
-      "updated_at": "2026-12-01T01:10:26+00:00"
+      "updated_at": "2026-12-01T01:38:24+00:00"
     },
     "02-skills-hooks-and-progressive-disclosure-podcast-prompt.txt": {
       "id": "1Vx6cbd6U4pookNK-uJuWeAKjf67nWUJ1",
       "as_gdoc": false,
-      "updated_at": "2026-12-01T01:10:27+00:00"
+      "updated_at": "2026-12-01T01:38:25+00:00"
     },
     "03-context-engineering-specs-and-authority-maps-podcast-prompt.txt": {
       "id": "1Fw5JXaqtYLjKK4Y5nlkWu1GOJw1VZGR8",
       "as_gdoc": false,
-      "updated_at": "2026-12-01T01:10:28+00:00"
+      "updated_at": "2026-12-01T01:38:26+00:00"
     },
     "04-agent-ready-repos-and-loop-engineering-podcast-prompt.txt": {
       "id": "1p0TgJN3UZuBYNroB2Gi8SeKBCEp0OjwX",
       "as_gdoc": false,
-      "updated_at": "2026-12-01T01:10:29+00:00"
+      "updated_at": "2026-12-01T01:38:27+00:00"
     },
     "05-security-review-and-understanding-bottleneck-podcast-prompt.txt": {
       "id": "1FCM5DybGZxBT52fLKgvelMpaPMdEH4rI",
       "as_gdoc": false,
-      "updated_at": "2026-12-01T01:10:30+00:00"
+      "updated_at": "2026-12-01T01:38:28+00:00"
     },
     "06-background-agents-and-software-factories-podcast-prompt.txt": {
       "id": "1jqwDDLuhcGLfq4JFB7B_ImFJ0MjWdyo0",
       "as_gdoc": false,
-      "updated_at": "2026-12-01T01:10:31+00:00"
+      "updated_at": "2026-12-01T01:38:29+00:00"
     },
     "07-eval-contamination-and-formal-vericoding-podcast-prompt.txt": {
       "id": "1ZN87WQC-IvO7BNMnhARVWqY0fLK9LcB1",
       "as_gdoc": false,
-      "updated_at": "2026-12-01T01:10:31+00:00"
+      "updated_at": "2026-12-01T01:38:30+00:00"
     },
     "08-migrations-ai-sre-cache-and-supply-chain-security-podcast-prompt.txt": {
       "id": "1LPXm939HSuqDbnZ7tBI2MB1T_KDlTG4B",
       "as_gdoc": false,
-      "updated_at": "2026-12-01T01:10:32+00:00"
+      "updated_at": "2026-12-01T01:38:30+00:00"
     }
   },
   "subfolder_url": "https://drive.google.com/drive/folders/1BN9Y3Ix4Wltr5SDhNFFf1bCv3JFjsEv-",
-  "updated_at": "2026-12-01T01:10:32+00:00"
+  "updated_at": "2026-12-01T01:38:30+00:00"
 }

@@ -24,5 +24,5 @@ Each helper needs its own isolated room to boot the app and run tests without co
 
 ## Layer 3 — Technical Names & Provenance
 - **Technical names:** **Human-on-the-Loop Software Factory** (human owner setting goals and quality gates while a fleet runs routine loops), **Agent-Developer Workspace (Stripe Minions / Monaco)** (isolated cloud room where an agent boots and tests the app)
-- **Source:** `research/deep-surveys/06-background-agents-and-software-factories.md` (SHA-256: `d4651ee28e841f1f…`)
+- **Source:** `research/deep-surveys/06-background-agents-and-software-factories.md` (SHA-256: `fba1b59d571fb4f0…`)
 - **What proof does not establish:** Synthesizes inspected local course assignments, syllabus metadata, and pinned 2025-2026 empirical citations; does not claim live proprietary telemetry beyond cited sources.

@@ -24,5 +24,5 @@ Sending twice as many diffs into the same human review queue makes work pile up.
 
 ## Layer 3 — Technical Names & Provenance
 - **Technical names:** **Faros Review-Time Paradox (+98% PRs / +91% Review Time)** (doubled diff volume jamming a fixed human review queue), **Semgrep 82–86% AI False-Positive Floor & Explain-Diff** (noisy security alarms vs. steady rule checks and proof quizzes)
-- **Source:** `research/deep-surveys/05-security-review-and-understanding-bottleneck.md` (SHA-256: `ead6754e838b66a9…`)
+- **Source:** `research/deep-surveys/05-security-review-and-understanding-bottleneck.md` (SHA-256: `6cd3a943032fe2a1…`)
 - **What proof does not establish:** Synthesizes inspected local course assignments, syllabus metadata, and pinned 2025-2026 empirical citations; does not claim live proprietary telemetry beyond cited sources.

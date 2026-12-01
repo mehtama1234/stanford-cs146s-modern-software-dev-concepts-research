@@ -1,16 +1,77 @@
-# Deep Survey 06: Sandboxed Background Agents, Software Factories & OSS Maintainer Gates
+# Deep Survey 06: Background Agents, Software Factories, and CS146S Curriculum Evolution
 
-## Verified Local Sources
-- `raw-material/syllabus/cs146s-syllabus-2025-2026.json` (Fall 2026 Weeks 8–10 & 15 OSS Partner Repos)
-- `raw-material/readings/curated-studies-and-readings.md` (Section 6: Stripe Minions, Monaco, 30% OSS PR grade)
-- `analysis/survey/syllabus-evolution-2025-vs-2026.md`
-- `analysis/why-ladder/sandboxed-background-agents-issue-to-pr.json`
-- `analysis/why-ladder/human-on-the-loop-software-factories.json`
+- **Pillar:** 06 of 08 (`06-background-agents-and-software-factories`)
+- **Fundamental Limit:** `feedback_or_delay`
+- **Primary Pinned Local Sources:**
+  - `analysis/survey/syllabus-evolution-2025-vs-2026.md` (CS146S Fall 2025 → Fall 2026 Curriculum Shift)
+  - `raw-material/syllabus/cs146s-syllabus-2025-2026.json`
+  - `raw-material/readings/curated-studies-and-readings.md` (Stripe Minions, Monaco workspaces, partner OSS PRs)
+  - `analysis/why-ladder/sandboxed-background-agents-issue-to-pr.md`
+  - `analysis/why-ladder/human-on-the-loop-software-factories.md`
+  - `labs/lab06_background_agents_and_software_factories.py` & `data/exports/lab-verification-results.json`
 
-## Evidence-Pinned Findings
-1. **From Toy Apps to Background Fleets (`syllabus-evolution-2025-vs-2026.md`):** Fall 2026 replaced Fall 2025's one-prompt demo app week (v0) with **Background Agents & Fleets** (Week 8: Stripe Minions, Monaco agent-developer workspaces) and **The Software Factory** (Week 9: human-on-the-loop orchestration).
-2. **Real External Acceptance Gate (`curated-studies-and-readings.md`):** Fall 2026 allocates **30% of grading** to real PRs merged into **15 open-source partner repos** (OpenHands, Marimo, CrewAI, Semgrep, Milvus, Unsloth, cmux, Pi, Phoenix, Browserbase, CopilotKit, HeyGen, Vercel, Warp, Anyscale)—testing maintainer intent, regression risk, and codebase fit rather than toy laptop demos.
-3. **Team Governance (`cs146s-syllabus-2025-2026.json`, Week 10):** Scaling fleets across organizations requires MCP portals, LLM gateways, and explicit human ownership of intent and high-risk boundaries.
+---
 
-## Evidence Boundaries
-Synthesized from Fall 2026 Weeks 8–10 syllabus, 15 partner list, and public practitioner interviews; internal Stripe/Monaco production merge metrics are not publicly disclosed.
+## 1. Executive Synthesis: From Synchronous Chat Copilot to Asynchronous Software Factory
+
+In less than twelve months, the center of gravity in AI software development shifted from **synchronous, human-in-the-loop chat** (one developer pair-programming with an IDE autocomplete or chat pane) to **asynchronous, human-on-the-loop background agents** (fleets of isolated agents pulling issues, editing in ephemeral sandboxes, running CI gates, and opening reviewable pull requests).
+
+Stanford CS146S's own evolution between Fall 2025 and Fall 2026 is a high-signal historical record of this transition (`analysis/survey/syllabus-evolution-2025-vs-2026.md`): **60%–85% of the 10-week syllabus was replaced in a single year**. Introductory prompting exercises, AI-wrapped terminals (Warp), and one-shot UI app builders (Vercel v0) were retired. In their place, the curriculum elevated harness internals, progressive-disclosure skills, repository readiness, sandboxed background agents, enterprise MCP portals & LLM gateways (Week 10), and a **30% course grade tied to real merged pull requests across 15 partner open-source repositories**.
+
+---
+
+## 2. The Fall 2025 → Fall 2026 Syllabus Inflection
+
+Tracking what Stanford retired versus what it promoted reveals which practices proved durable and which were transient hype:
+
+| Dimension | CS146S Fall 2025 | CS146S Fall 2026 | Underlying Engineering Shift |
+| :--- | :--- | :--- | :--- |
+| **Opening Mental Model** | Intro prompting tricks & LLM basics | Wire-level `mitmweb` harness trace dissection (Week 1) | The harness loop, not magic phrasing, governs reliability |
+| **Developer Surface** | Warp terminal, Vercel v0 one-shot app builders | Production FastMCP + OAuth, `SKILL.md`, 8-pillar repo readiness | From disposable prototypes to maintainable production repos |
+| **Execution Mode** | Interactive IDE pair-programming | Background agents, ephemeral sandboxes, software factories | From human-in-the-loop typing to human-on-the-loop orchestration |
+| **Capstone Reality Check** | Toy standalone projects | **30% grade** from real OSS PRs across **15 partner repos** | Real maintainer review exposes spec drift and messy diffs immediately |
+| **Enterprise Ops (Week 10)** | Ad-hoc individual API keys | Centralized **MCP portals** and **LLM gateways** | Governance, cost attribution, and tool access control at org scale |
+
+This curriculum evolution also aligns with a broader academic cluster of companion courses documented in our pinned survey: **Stanford CS329A** (Self-Improving AI Agents), **Stanford CS329Z**, and **CMU 11-768**—collectively establishing "agentic systems engineering" as a formal discipline rather than an informal prompting hobby.
+
+---
+
+## 3. How Production Software Factories Work (Stripe Minions & Monaco)
+
+Running 10 background agents concurrently is trivial to launch and hard to make useful. If 10 agents share a mutable dev environment or work from vague tickets, they collide on file locks, pollute shared databases, and flood maintainers with unmergeable PRs. Production architectures highlighted in CS146S—such as **Stripe Minions** and **Monaco** agent-developer workspaces—solve `feedback_or_delay` through four architectural invariants:
+
+1. **Ephemeral, Isolated Sandboxes per Task:** Each background agent boots in a clean, disposable workspace (container or microVM) with pre-warmed dependencies and isolated ports/state. Parallel runs cannot step on each other's files, caches, or test databases.
+2. **Pre-Aligned, Bounded Specifications:** Background agents cannot pause every 30 seconds to ask clarifying questions. High-merge-rate factories invest upfront in crisp ticket specs, acceptance criteria, and narrow scope boundaries *before* dispatching the run.
+3. **Deterministic Local Verification Before PR Creation:** Like Switchyard's `bin/evaluate`, the background runner executes linters, typecheckers, and targeted tests *inside* the sandbox and only opens a PR once all deterministic gates pass—filtering out broken drafts before they ever consume human attention.
+4. **Enterprise Control Plane (Week 10 MCP Portals & LLM Gateways):** At organizational scale, individual agents cannot hold raw personal credentials or bypass audit logs. Centralized **LLM gateways** enforce routing, rate limits, and spend attribution, while **MCP portals** broker scoped, auditable tool permissions across teams.
+
+---
+
+## 4. Three-Lens Triangulation
+
+| Lens | Verified Signal | Concrete Anchor |
+| :--- | :--- | :--- |
+| **Academia** | Top engineering curricula replaced 60%–85% of 2025 prompting content with harness dissection, repo readiness, and real OSS maintainer PR grading (`30%` across `15` partner repos), flanked by CS329A, CS329Z, and CMU 11-768. | `analysis/survey/syllabus-evolution-2025-vs-2026.md` |
+| **Industrial Lab** | Research labs build asynchronous issue-to-PR agents and cloud workspaces (Monaco) optimized for long-horizon unattended execution and parallel rollouts. | `raw-material/readings/curated-studies-and-readings.md` |
+| **Industry** | Engineering orgs like Stripe (Minions) run production background agents in ephemeral devboxes with strict pre-merge verification and centralized MCP portals / LLM gateways. | `analysis/why-ladder/human-on-the-loop-software-factories.md` |
+| **Gap Diagnosis** | Teams copy the *parallelism* of software factories (spawning 10 background agents at once) without copying the *isolation* (ephemeral sandboxes) or *spec discipline*, causing maintainer merge rates to collapse. | `analysis/why-ladder/sandboxed-background-agents-issue-to-pr.md` |
+
+---
+
+## 5. Deterministic Zero-GPU Lab Verification
+
+In `labs/lab06_background_agents_and_software_factories.py`, we simulate `10` parallel background agents dispatching issue-to-PR tasks under two infrastructure designs (`data/exports/lab-verification-results.json`):
+
+| Factory Configuration (10 Parallel Agents) | Maintainer PR Merge Rate | Dominant Failure / Success Driver |
+| :--- | :---: | :--- |
+| **Shared Environment + Vague Ticket Specs** | `16.8%` | Cross-agent state collisions + unaligned PRs rejected by maintainers |
+| **Ephemeral Sandboxes + Pre-Aligned Specs** | **`78.2%`** | **`+61.4` percentage points** — zero state collisions + review-ready PRs |
+
+**Causal Mechanism:** Isolating each agent in an ephemeral sandbox eliminates cross-run nondeterminism and dependency contamination, while pre-aligned specs prevent the agent from spending 20 unattended minutes implementing the wrong behavior.
+
+---
+
+## 6. Disproof Condition & Evidence Boundaries
+
+- **Disproof Test:** If 10 parallel background agents operating on a single shared mutable workspace from one-sentence vague tickets achieve the same ~78% maintainer merge rate as isolated ephemeral sandboxes with pre-aligned specs and local pre-PR verification, then sandbox isolation and spec alignment are unnecessary overhead.
+- **Evidence Boundaries:** The 60%–85% Fall 2025→Fall 2026 syllabus turnover, retired tools (Warp, Vercel v0), 30% grade across 15 partner OSS repos, Week 10 MCP portals & LLM gateways, Stripe Minions, Monaco, and companion courses (CS329A, CS329Z, CMU 11-768) are pinned directly to `analysis/survey/syllabus-evolution-2025-vs-2026.md` and `raw-material/syllabus/cs146s-syllabus-2025-2026.json`. The `16.8% -> 78.2%` merge-rate delta is a deterministic output of `labs/lab06_background_agents_and_software_factories.py`.

@@ -58,7 +58,7 @@
   ],
   "evidence": {
     "source": "research/deep-surveys/06-background-agents-and-software-factories.md",
-    "source_sha256": "d4651ee28e841f1f4576c6d3a0d135065c7f52a366d05777c92cfeaf8e5f41ff",
+    "source_sha256": "fba1b59d571fb4f0dfa139727ef19bbe181c0148ab34323a93915f4a6bbf4c72",
     "inspection_scope": "complete_source_read",
     "what_proof_does_not_establish": "Synthesizes inspected local course assignments, syllabus metadata, and pinned 2025-2026 empirical citations; does not claim live proprietary telemetry beyond cited sources."
   },

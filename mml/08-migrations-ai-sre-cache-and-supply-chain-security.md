@@ -24,5 +24,5 @@ Production agents hit four hard limits at once. Deterministic code maps find eve
 
 ## Layer 3 — Technical Names & Provenance
 - **Technical names:** **KV Prompt-Cache Prefix Stability & Tiered Routing** (keeping opening notes steady so replay stays warm and cheap), **OWASP MCP03:2025 Tool Poisoning & MicroVM Sandbox** (hidden orders in tool notes blocked by locked box walls)
-- **Source:** `research/deep-surveys/08-migrations-ai-sre-cache-and-supply-chain-security.md` (SHA-256: `e88df0be00059ef4…`)
+- **Source:** `research/deep-surveys/08-migrations-ai-sre-cache-and-supply-chain-security.md` (SHA-256: `f912e400bc71145c…`)
 - **What proof does not establish:** Synthesizes inspected local course assignments, syllabus metadata, and pinned 2025-2026 empirical citations; does not claim live proprietary telemetry beyond cited sources.

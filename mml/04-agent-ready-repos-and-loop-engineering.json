@@ -58,7 +58,7 @@
   ],
   "evidence": {
     "source": "research/deep-surveys/04-agent-ready-repos-and-loop-engineering.md",
-    "source_sha256": "0a0a414c955a55be3699c2335f74916e1a3aa7629404eef61545b0dc21a54d01",
+    "source_sha256": "0c270d45097b49886770d593e50d8323c0e4c5aae58af7faaf9314c21a9e6cce",
     "inspection_scope": "complete_source_read",
     "what_proof_does_not_establish": "Synthesizes inspected local course assignments, syllabus metadata, and pinned 2025-2026 empirical citations; does not claim live proprietary telemetry beyond cited sources."
   },

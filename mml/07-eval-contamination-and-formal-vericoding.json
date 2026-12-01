@@ -58,7 +58,7 @@
   ],
   "evidence": {
     "source": "research/deep-surveys/07-eval-contamination-and-formal-vericoding.md",
-    "source_sha256": "ddda287982bef9417c72922fa6774874e182f418c5d55104ac51c833fb9401a2",
+    "source_sha256": "d6aad3c279f413b5cd40d705488ce08128fbf6c847655ea3503629fda58fe322",
     "inspection_scope": "complete_source_read",
     "what_proof_does_not_establish": "Synthesizes inspected local course assignments, syllabus metadata, and pinned 2025-2026 empirical citations; does not claim live proprietary telemetry beyond cited sources."
   },

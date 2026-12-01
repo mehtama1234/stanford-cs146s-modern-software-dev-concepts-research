@@ -24,5 +24,5 @@ Public coding tests get leaked into training data and often use a loose ruler th
 
 ## Layer 3 — Technical Names & Provenance
 - **Technical names:** **Benchmark Contamination & Maintainer Mergeability Gap** (leaked public tests and loose rulers failing real team merges), **Vericoding (Dafny / Verus / Lean 4)** (generating code together with a strict machine-checked proof)
-- **Source:** `research/deep-surveys/07-eval-contamination-and-formal-vericoding.md` (SHA-256: `ddda287982bef941…`)
+- **Source:** `research/deep-surveys/07-eval-contamination-and-formal-vericoding.md` (SHA-256: `d6aad3c279f413b5…`)
 - **What proof does not establish:** Synthesizes inspected local course assignments, syllabus metadata, and pinned 2025-2026 empirical citations; does not claim live proprietary telemetry beyond cited sources.

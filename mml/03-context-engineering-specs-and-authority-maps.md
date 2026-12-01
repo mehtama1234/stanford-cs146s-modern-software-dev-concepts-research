@@ -24,5 +24,5 @@ Aging projects always keep stale notes that no one updated. When a prominent gui
 
 ## Layer 3 — Technical Names & Provenance
 - **Technical names:** **Authority Map** (explicit rank telling the helper which file holds current truth), **Four Context Failure Modes (Poisoning, Distraction, Confusion, Conflict)** (stale, noisy, crowded, or clashing notes degrading working memory)
-- **Source:** `research/deep-surveys/03-context-engineering-specs-and-authority-maps.md` (SHA-256: `e135b35587613278…`)
+- **Source:** `research/deep-surveys/03-context-engineering-specs-and-authority-maps.md` (SHA-256: `60ae2c76b2416e5b…`)
 - **What proof does not establish:** Synthesizes inspected local course assignments, syllabus metadata, and pinned 2025-2026 empirical citations; does not claim live proprietary telemetry beyond cited sources.

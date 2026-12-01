@@ -62,7 +62,7 @@
   ],
   "evidence": {
     "source": "research/deep-surveys/01-agent-harness-trace-and-tools.md",
-    "source_sha256": "9f89d4084544ee093f3e7b75e935d20c23f9803498ceae62f6bc280282af99e2",
+    "source_sha256": "5f89dd3053b492db4cc8c759bc14739ae213e223c4d49a942870a85bfa188351",
     "inspection_scope": "complete_source_read",
     "what_proof_does_not_establish": "Synthesizes inspected local course assignments, syllabus metadata, and pinned 2025-2026 empirical citations; does not claim live proprietary telemetry beyond cited sources."
   },

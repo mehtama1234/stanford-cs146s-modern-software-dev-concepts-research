@@ -24,5 +24,5 @@ Small mistakes stack up fast when a helper edits blind. Giving the project a sho
 
 ## Layer 3 — Technical Names & Provenance
 - **Technical names:** **Loop Engineering (Immutable Feedback Cage)** (fast locked check loop that catches drift early), **Eight-Pillar Agent Readiness** (auditing repo build, test, style, and dev-env infrastructure)
-- **Source:** `research/deep-surveys/04-agent-ready-repos-and-loop-engineering.md` (SHA-256: `0a0a414c955a55be…`)
+- **Source:** `research/deep-surveys/04-agent-ready-repos-and-loop-engineering.md` (SHA-256: `0c270d45097b4988…`)
 - **What proof does not establish:** Synthesizes inspected local course assignments, syllabus metadata, and pinned 2025-2026 empirical citations; does not claim live proprietary telemetry beyond cited sources.

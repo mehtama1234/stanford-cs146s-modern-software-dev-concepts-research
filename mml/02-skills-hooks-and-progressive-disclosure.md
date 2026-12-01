@@ -24,5 +24,5 @@ Every rule and tool pasted up front fills limited working space on every turn. W
 
 ## Layer 3 — Technical Names & Provenance
 - **Technical names:** **Progressive Disclosure (SKILL.md / agentskills.io)** (short trigger visible up front, full steps loaded on demand), **Deterministic Lifecycle Hook** (hard outside guard running code before or after tool actions)
-- **Source:** `research/deep-surveys/02-skills-hooks-and-progressive-disclosure.md` (SHA-256: `50e66494898c2e60…`)
+- **Source:** `research/deep-surveys/02-skills-hooks-and-progressive-disclosure.md` (SHA-256: `cbd9b1e02e55d337…`)
 - **What proof does not establish:** Synthesizes inspected local course assignments, syllabus metadata, and pinned 2025-2026 empirical citations; does not claim live proprietary telemetry beyond cited sources.

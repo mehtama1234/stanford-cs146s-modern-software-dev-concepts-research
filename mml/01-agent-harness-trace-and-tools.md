@@ -24,5 +24,5 @@ A chat screen hides the long notes, tool shapes, and reminders sent over the wir
 
 ## Layer 3 — Technical Names & Provenance
 - **Technical names:** **Reverse-Proxy Trace Dissection (mitmweb)** (recording raw wire notes between harness and model), **MCP Agent Ergonomics & Silent OAuth** (notched tool shapes, structured errors, write brakes, and quiet sign-in renewal)
-- **Source:** `research/deep-surveys/01-agent-harness-trace-and-tools.md` (SHA-256: `9f89d4084544ee09…`)
+- **Source:** `research/deep-surveys/01-agent-harness-trace-and-tools.md` (SHA-256: `5f89dd3053b492db…`)
 - **What proof does not establish:** Synthesizes inspected local course assignments, syllabus metadata, and pinned 2025-2026 empirical citations; does not claim live proprietary telemetry beyond cited sources.
