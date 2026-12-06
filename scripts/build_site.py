@@ -169,7 +169,7 @@ def main() -> int:
   <div class="grid">{"".join(theme_cards)}</div>
 </section>
 """
-    (SITE / "index.html").write_text(shell("Overview", "start", index_body), encoding="utf-8")
+    (SITE / "earlier-index.html").write_text(shell("Overview", "start", index_body), encoding="utf-8")
 
     # 2. Themes page
     theme_sections = []
