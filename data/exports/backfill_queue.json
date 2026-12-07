@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-01T01:37:27+00:00",
+  "generated_at": "2026-12-07T21:22:01+00:00",
   "domain_id": "stanford-cs146s-modern-software-dev-concepts-research",
   "source_type": "course",
   "drive_subfolder": "stanford-cs146s-modern-software-dev-concepts-research",
-  "files_scanned": 61,
-  "new_files": 0,
-  "changed_files": 8,
-  "unchanged_files": 53,
+  "files_scanned": 62,
+  "new_files": 1,
+  "changed_files": 0,
+  "unchanged_files": 61,
   "existing_mml_packets": 8,
   "cluster_count": 3,
   "wave_size": 4,
@@ -14,43 +14,18 @@
     {
       "wave": 1,
       "clusters": [
-        "research-deep-surveys",
         "raw-material",
-        "analysis"
+        "analysis",
+        "research-deep-surveys"
       ]
     }
   ],
   "clusters": [
     {
-      "cluster": "research-deep-surveys",
-      "file_count": 8,
-      "new_or_changed": 8,
-      "total_kb": 74.5,
-      "has_mml_packet": false,
-      "needs_action": true,
-      "sample_files": [
-        "research/deep-surveys/01-agent-harness-trace-and-tools.md",
-        "research/deep-surveys/02-skills-hooks-and-progressive-disclosure.md",
-        "research/deep-surveys/03-context-engineering-specs-and-authority-maps.md",
-        "research/deep-surveys/04-agent-ready-repos-and-loop-engineering.md",
-        "research/deep-surveys/05-security-review-and-understanding-bottleneck.md"
-      ],
-      "all_files": [
-        "research/deep-surveys/01-agent-harness-trace-and-tools.md",
-        "research/deep-surveys/02-skills-hooks-and-progressive-disclosure.md",
-        "research/deep-surveys/03-context-engineering-specs-and-authority-maps.md",
-        "research/deep-surveys/04-agent-ready-repos-and-loop-engineering.md",
-        "research/deep-surveys/05-security-review-and-understanding-bottleneck.md",
-        "research/deep-surveys/06-background-agents-and-software-factories.md",
-        "research/deep-surveys/07-eval-contamination-and-formal-vericoding.md",
-        "research/deep-surveys/08-migrations-ai-sre-cache-and-supply-chain-security.md"
-      ]
-    },
-    {
       "cluster": "raw-material",
-      "file_count": 30,
-      "new_or_changed": 0,
-      "total_kb": 83.5,
+      "file_count": 31,
+      "new_or_changed": 1,
+      "total_kb": 85.9,
       "has_mml_packet": false,
       "needs_action": true,
       "sample_files": [
@@ -89,6 +64,7 @@
         "raw-material/assignments/fall2026/week6/app/docs/adr/0013-idempotency-keys-in-memory.md",
         "raw-material/assignments/fall2026/week6/app/docs/postmortems/2026-03-INC-1907-missing-deliveries-after-restart.md",
         "raw-material/assignments/fall2026/week6/app/docs/postmortems/2026-08-INC-2188-duplicate-deliveries-after-endpoint-change.md",
+        "raw-material/auto-ingested/https-themodernsoftware-dev.txt",
         "raw-material/readings/curated-studies-and-readings.md",
         "raw-material/readings/end-to-end-sdlc-multi-lens-survey.md"
       ]
@@ -131,6 +107,31 @@
         "analysis/why-ladder/sandboxed-background-agents-issue-to-pr.md",
         "analysis/why-ladder/spec-driven-development-reppit.md",
         "analysis/why-ladder/understanding-bottleneck-explain-diff.md"
+      ]
+    },
+    {
+      "cluster": "research-deep-surveys",
+      "file_count": 8,
+      "new_or_changed": 0,
+      "total_kb": 74.5,
+      "has_mml_packet": false,
+      "needs_action": true,
+      "sample_files": [
+        "research/deep-surveys/01-agent-harness-trace-and-tools.md",
+        "research/deep-surveys/02-skills-hooks-and-progressive-disclosure.md",
+        "research/deep-surveys/03-context-engineering-specs-and-authority-maps.md",
+        "research/deep-surveys/04-agent-ready-repos-and-loop-engineering.md",
+        "research/deep-surveys/05-security-review-and-understanding-bottleneck.md"
+      ],
+      "all_files": [
+        "research/deep-surveys/01-agent-harness-trace-and-tools.md",
+        "research/deep-surveys/02-skills-hooks-and-progressive-disclosure.md",
+        "research/deep-surveys/03-context-engineering-specs-and-authority-maps.md",
+        "research/deep-surveys/04-agent-ready-repos-and-loop-engineering.md",
+        "research/deep-surveys/05-security-review-and-understanding-bottleneck.md",
+        "research/deep-surveys/06-background-agents-and-software-factories.md",
+        "research/deep-surveys/07-eval-contamination-and-formal-vericoding.md",
+        "research/deep-surveys/08-migrations-ai-sre-cache-and-supply-chain-security.md"
       ]
     }
   ]
