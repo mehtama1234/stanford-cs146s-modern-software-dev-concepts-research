@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Stanford CS146S · Papers Ledger &amp; ForgeOS Platform Visionary</title>
+  <link rel="stylesheet" href="sd-kit/site.css" />
+  <style>
+    :root {
+      --fv-ink: var(--ink, #17181c);
+      --fv-muted: var(--ink-2, #525660);
+      --fv-paper: var(--paper, #f8f6f1);
+      --fv-card: var(--surface, #ffffff);
+      --fv-line: var(--rule, #dcd7cc);
+      --fv-accent: #1d4ed8;
+      --fv-acad: #0f766e;
+      --fv-lab: #b45309;
+      --fv-ind: #4338ca;
+      --fv-warn: #991b1b;
+    }
+    body {
+      margin: 0;
+      background: var(--fv-paper);
+      color: var(--fv-ink);
+      font-family: "Source Serif 4", Georgia, serif;
+      line-height: 1.55;
+    }
+    .fv-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 28px;
+      background: #14161a;
+      color: #f4f1ea;
+      font-family: "IBM Plex Sans Condensed", system-ui, sans-serif;
+      border-bottom: 1px solid #2b2f38;
+    }
+    .fv-topbar a {
+      color: #e2ddd2;
+      text-decoration: none;
+      margin-right: 16px;
+      font-size: 0.92rem;
+    }
+    .fv-topbar a:hover { color: #ffffff; text-decoration: underline; }
+    .fv-badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.02em;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #f59e0b;
+    }
+    .fv-band {
+      background: #14161a;
+      color: #f8f6f1;
+      padding: 40px 28px 32px;
+    }
+    .fv-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    .fv-band-grid {
+      display: grid;
+      grid-template-columns: 1.7fr 1fr;
+      gap: 28px;
+      align-items: end;
+    }
+    @media (max-width: 820px) {
+      .fv-band-grid { grid-template-columns: 1fr; }
+    }
+    .fv-kicker {
+      font-family: "IBM Plex Sans Condensed", system-ui, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      font-size: 0.82rem;
+      color: #c8c1b4;
+      margin-bottom: 8px;
+    }
+    .fv-band h1 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(1.9rem, 3.3vw, 2.75rem);
+      font-weight: 500;
+      line-height: 1.12;
+      margin: 0 0 12px;
+    }
+    .fv-band h1 em { font-style: italic; color: #f6d38b; }
+    .fv-dek { color: #d5cfc3; margin: 0; max-width: 64ch; font-size: 1.03rem; }
+    .fv-figure {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .fv-figure-num {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 2.2rem;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .fv-squares {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 6px;
+      margin: 10px 0 8px;
+    }
+    .sd-sq {
+      height: 18px;
+      border-radius: 3px;
+      display: block;
+    }
+    .sd-sq--academia { background: #2dd4bf; }
+    .sd-sq--industrial_lab { background: #fbbf24; }
+    .sd-sq--industry { background: #818cf8; }
+    .fv-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.74rem;
+      color: #d5cfc3;
+    }
+    .fv-boundary {
+      background: #fffbeb;
+      border-top: 1px solid #f59e0b;
+      border-bottom: 1px solid #e5d8b8;
+      padding: 12px 28px;
+      font-family: "IBM Plex Sans Condensed", system-ui, sans-serif;
+      font-size: 0.94rem;
+      color: #5c4308;
+    }
+    main { padding: 28px; }
+    .fv-section { margin-bottom: 44px; }
+    .fv-section h2 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.65rem;
+      margin: 0 0 6px;
+    }
+    .fv-sub { color: var(--fv-muted); margin: 0 0 18px; }
+    .fv-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+      font-family: "IBM Plex Sans Condensed", system-ui, sans-serif;
+    }
+    .fv-controls select, .fv-controls button {
+      padding: 7px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--fv-line);
+      background: var(--fv-card);
+      color: var(--fv-ink);
+      font-family: inherit;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .fv-controls button.active {
+      background: #14161a;
+      color: #fff;
+      border-color: #14161a;
+    }
+    .fv-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .fv-card {
+      background: var(--fv-card);
+      border: 1px solid var(--fv-line);
+      border-radius: 10px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .fv-card--clickable { cursor: pointer; transition: border-color 0.15s, transform 0.15s; }
+    .fv-card--clickable:hover { border-color: #14161a; transform: translateY(-1px); }
+    .fv-pill-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .fv-pill {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #f1eee7;
+      color: #2f333a;
+      border: 1px solid #dfd9cc;
+    }
+    .fv-pill--academia { background: #ccfbf1; color: #115e59; border-color: #99f6e4; }
+    .fv-pill--industrial_lab { background: #fef3c7; color: #92400e; border-color: #fde68a; }
+    .fv-pill--industry { background: #e0e7ff; color: #3730a3; border-color: #c7d2fe; }
+    .fv-card h3 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.1rem;
+      margin: 0;
+      line-height: 1.25;
+    }
+    .fv-meta {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.75rem;
+      color: var(--fv-muted);
+    }
+    .fv-kill {
+      font-size: 0.86rem;
+      background: #fef2f2;
+      border-left: 3px solid #dc2626;
+      padding: 8px 10px;
+      border-radius: 4px;
+      color: #7f1d1d;
+    }
+    .fv-arch {
+      background: #14161a;
+      color: #e6e2d8;
+      padding: 20px;
+      border-radius: 10px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.8rem;
+      overflow-x: auto;
+      line-height: 1.45;
+    }
+    .fv-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--fv-card);
+      border: 1px solid var(--fv-line);
+      border-radius: 10px;
+      overflow: hidden;
+      font-size: 0.9rem;
+    }
+    .fv-table th, .fv-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--fv-line);
+      text-align: left;
+      vertical-align: top;
+    }
+    .fv-table th {
+      background: #f1eee7;
+      font-family: "IBM Plex Sans Condensed", system-ui, sans-serif;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      letter-spacing: 0.05em;
+    }
+    .fv-drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 17, 21, 0.55);
+      display: none;
+      justify-content: flex-end;
+      z-index: 999;
+    }
+    .fv-drawer-backdrop.open { display: flex; }
+    .fv-drawer {
+      width: min(620px, 94vw);
+      height: 100%;
+      background: var(--fv-paper);
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: -8px 0 30px rgba(0,0,0,0.22);
+    }
+    .fv-drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      gap: 12px;
+      border-bottom: 1px solid var(--fv-line);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+    .fv-drawer-block {
+      background: var(--fv-card);
+      border: 1px solid var(--fv-line);
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .fv-drawer-block h4 {
+      font-family: "IBM Plex Sans Condensed", system-ui, sans-serif;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      color: var(--fv-muted);
+      margin: 0 0 6px;
+    }
+  </style>
+</head>
+<body>
+  <nav class="fv-topbar" aria-label="Primary">
+    <div>
+      <a href="index.html">← CS146S Home</a>
+      <a href="learn.html">Active Learning Workbench</a>
+      <a href="sources.html">Primary Sources</a>
+      <a href="labs.html">Zero-GPU Labs</a>
+    </div>
+    <span class="fv-badge">review_status: draft_awaiting_meaning_review · claims_allowed: false</span>
+  </nav>
+
+  <header class="fv-band">
+    <div class="fv-wrap fv-band-grid">
+      <div>
+        <div class="fv-kicker">Stanford CS146S · Signal-Desk UI Board · Course #1 Visionary</div>
+        <h1>Papers Ledger &amp; <em>ForgeOS</em> Platform Visionary</h1>
+        <p class="fv-dek">16 SHA-256 pinned empirical findings from Academia, Industrial Labs, and Industry wired directly to 8 validated 5-Rung Why-Ladders, 8 Zero-GPU labs, and 4 interlocking Product North Stars.</p>
+      </div>
+      <div class="fv-figure" aria-label="16 pinned findings by lens">
+        <div class="fv-figure-num">16</div>
+        <div class="fv-meta">SHA-256 pinned findings (1 square = 1 source)</div>
+        <div class="fv-squares"><span class="sd-sq sd-sq--academia" title="CS146S Week 1: Reverse-Proxy Coding-Agent Harness Trace Dissection (academia)"></span><span class="sd-sq sd-sq--industry" title="CS146S Week 2: Production MCP Tool Ergonomics &amp; Silent OAuth 2.0 (industry)"></span><span class="sd-sq sd-sq--industrial_lab" title="CS146S Week 3: agentskills.io Progressive-Disclosure Skills &amp; Trigger Testing (industrial_lab)"></span><span class="sd-sq sd-sq--industrial_lab" title="CS146S Week 4: ~1-Page Repo Context Bar &amp; Deterministic Lifecycle Hooks (industrial_lab)"></span><span class="sd-sq sd-sq--industry" title="CS146S Week 5: Factory 8-Pillar / 60+ Criteria Agent Readiness Audit (industry)"></span><span class="sd-sq sd-sq--industry" title="Switchyard ADR-0009 &amp; Postmortems INC-1907 / INC-2188: Authority Maps vs. Stale Docs (industry)"></span><span class="sd-sq sd-sq--industry" title="Switchyard Operations Harness: Virtual Clocks, Crash Points &amp; Immutable Evaluation Cages (industry)"></span><span class="sd-sq sd-sq--industry" title="Semgrep 11-Repository AI Security Study: False-Positive Flood &amp; Non-Determinism (industry)"></span><span class="sd-sq sd-sq--industry" title="Faros AI Productivity Paradox &amp; Geoffrey Litt&#x27;s explain-diff Understanding Bottleneck (industry)"></span><span class="sd-sq sd-sq--industry" title="CS146S Fall 2025 -&gt; Fall 2026 Shift: Background Agents, Stripe Minions &amp; Software Factories (industry)"></span><span class="sd-sq sd-sq--industrial_lab" title="2026 Coding-Eval Crisis: SWE-bench Verified Retirement, Poolside Leak, SWE-bench Pro V2 &amp; METR (industrial_lab)"></span><span class="sd-sq sd-sq--academia" title="Formal Vericoding: Dafny / Verus / Lean 4, Stanford VeriBench, VERINA &amp; ATLAS (academia)"></span><span class="sd-sq sd-sq--industrial_lab" title="Google ACM FSE 2025 (arXiv:2504.09691), Stripe &amp; Uber: Hybrid AST + LLM Legacy Migrations (industrial_lab)"></span><span class="sd-sq sd-sq--academia" title="AIOpsLab (MLSys 2025), ITBench (ICML 2025) &amp; Post-Alert AI SRE Platforms (academia)"></span><span class="sd-sq sd-sq--industrial_lab" title="Quadratic O(T^2) Multi-Turn Replay vs. Byte-Identical KV Prefix Caching &amp; Tiered Routing (industrial_lab)"></span><span class="sd-sq sd-sq--industry" title="OWASP MCP03:2025, Invariant Labs, Trail of Bits Line Jumping, MCPTox &amp; Log-To-Leak (industry)"></span></div>
+        <div class="fv-legend">
+          <span>■ Academia: 3</span>
+          <span>■ Industrial Lab: 5</span>
+          <span>■ Industry: 8</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="fv-boundary">
+    <div class="fv-wrap">
+      <strong>Evidence &amp; Claims Boundary:</strong> Every finding below is SHA-256 pinned to a local file in <code>raw-material/</code> and verified by <code>vision/verify_claims_gate.py</code>. Lab deltas are deterministic pure-Python simulations illustrating causal mechanisms, not third-party benchmark claims. Click any finding card to open its full <strong>5-Rung Traceability Drawer</strong>.
+    </div>
+  </div>
+
+  <main class="fv-wrap">
+    <section class="fv-section" id="portfolio">
+      <h2>1. ForgeOS Platform Visionary — Four Interlocking Products (AbPortfolio)</h2>
+      <p class="fv-sub">All four products ride one shared software-factory kernel, each targeting a colliding pair of the 6 fundamental limits with explicit kill criteria.</p>
+      <div class="fv-grid-4" id="product-grid"></div>
+    </section>
+
+    <section class="fv-section" id="architecture">
+      <h2>2. Shared Kernel &amp; Closed-Loop Flywheel (AbFlywheel · Flow Architecture)</h2>
+      <pre class="fv-arch">[1. AuthorityFabric (Product A)]                 [2. CageRunner (Product B)]
+  Authority Map (contracts &gt; ADR &gt; postmortem)     Ephemeral microVM per task
+  ~1-page AGENTS.md + lazy SKILL.md bundles        Virtual clock (/__admin/clock) + crash_at (exit 86)
+  Byte-identical sorted KV prompt prefix           Read-only bin/evaluate + Dafny / Verus / Lean 4
+                  │                                                │
+                  ▼                                                ▼
+          AuthorityPack  ───────────────────────────────►  CageVerdict (0.0% formal FP)
+                                                                   │
+                                                                   ▼
+[4. PinGate (Product D)]                         [3. ExplainGate (Product C)]
+  SHA-256 MCP schema hash pinning (MCP03:2025)     Deterministic SAST/SCA + typecheck pre-filter
+  dry_run write brakes + silent OAuth 2.0          Adversarial second-agent critic
+  Prefix-stable KV cache + 60% tiered routing      Semantic explain-diff invariant summary
+  Post-alert AI SRE (AIOpsLab / ITBench)           Reviewer queue utilization guard (&lt; 75%)
+                  ▲                                                │
+                  └──────── Merged Code &amp; Incident Postmortem ◄────┘</pre>
+    </section>
+
+    <section class="fv-section" id="papers">
+      <h2>3. Pinned Papers &amp; Empirical Findings Ledger (Click Any Card for Traceability Drawer)</h2>
+      <p class="fv-sub">Filter across Academia, Industrial Lab, and Industry lenses, fundamental limits, or unlocked ForgeOS products.</p>
+      <div class="fv-controls">
+        <button type="button" class="active" data-lens="all">All Lenses (16)</button>
+        <button type="button" data-lens="academia">Academia (3)</button>
+        <button type="button" data-lens="industrial_lab">Industrial Lab (5)</button>
+        <button type="button" data-lens="industry">Industry (8)</button>
+        <select id="limit-filter" aria-label="Filter by fundamental limit">
+          <option value="all">All Fundamental Limits</option>
+          <option value="information">information</option>
+          <option value="waiting_or_movement">waiting_or_movement</option>
+          <option value="feedback_or_delay">feedback_or_delay</option>
+          <option value="boundary_constraint">boundary_constraint</option>
+          <option value="incentive_or_proxy_gap">incentive_or_proxy_gap</option>
+          <option value="sample_support">sample_support</option>
+        </select>
+        <select id="product-filter" aria-label="Filter by ForgeOS product">
+          <option value="all">All ForgeOS Products</option>
+          <option value="A-AuthorityFabric">Product A · AuthorityFabric</option>
+          <option value="B-CageRunner">Product B · CageRunner</option>
+          <option value="C-ExplainGate">Product C · ExplainGate</option>
+          <option value="D-PinGate">Product D · PinGate</option>
+        </select>
+      </div>
+      <div class="fv-grid-4" id="papers-grid"></div>
+    </section>
+
+    <section class="fv-section" id="economics">
+      <h2>4. Verified Zero-GPU Lab &amp; Kill-Switch Matrix (EvalGateMatrix · AbEconomics)</h2>
+      <table class="fv-table">
+        <thead>
+          <tr>
+            <th>Lab</th>
+            <th>Fundamental Limit</th>
+            <th>Verified Simulation Takeaway</th>
+          </tr>
+        </thead>
+        <tbody id="labs-tbody"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <div class="fv-drawer-backdrop" id="drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="fv-drawer">
+      <div class="fv-drawer-head">
+        <div>
+          <div class="fv-meta" id="drawer-kicker"></div>
+          <h3 id="drawer-title" style="font-family: Fraunces, Georgia, serif; margin: 4px 0 0;"></h3>
+        </div>
+        <button type="button" id="drawer-close" style="padding: 6px 12px; cursor: pointer;">Close ✕</button>
+      </div>
+      <div id="drawer-body"></div>
+    </div>
+  </div>
+
+  <script id="cs146s-vision-data" type="application/json">{"ledger": {"schema_version": "1.0", "repo": "stanford-cs146s-modern-software-dev-concepts-research", "review_status": "draft_awaiting_meaning_review", "claims_allowed": false, "papers": [{"paper_id": "cs146s-2026-w1-wire-trace-dissection", "title": "CS146S Week 1: Reverse-Proxy Coding-Agent Harness Trace Dissection", "year": 2026, "institution_type": "academia", "theme": "Agent Harness Traces & Tool Ergonomics", "subtheme": "Wire-Level Harness Inspection & Epistemic Tagging", "fundamental_limit": "information", "what_changed": "Routed live Claude Code traffic through mitmweb reverse proxy with strict secret redaction, <system-reminder> inspection, tool-catalog accounting (e.g., 117 tools: 35 built-in, 82 MCP), and mandatory [OBSERVED] vs. [INFERRED] tagging.", "measured_delta": "Separates client-side harness orchestration bugs and tool-description 'accumulated scar tissue' from base-model intelligence on multi-file failing trajectories.", "where_it_breaks": "Cannot directly inspect closed server-side sampling, prompt caching internals, or model weights beyond what crosses the HTTP wire.", "source_path": "raw-material/assignments/fall2026/week1/assignment.md", "source_sha256": "690229137e566f4bd81ee591c71711ca6a965a089a2a5eb518d6a030d47e0ff8", "linked_mml_slug": "01-agent-harness-trace-and-tools", "linked_lab_id": "lab01_agent_harness_trace_and_tools", "unlocks_products": ["D-PinGate", "A-AuthorityFabric"]}, {"paper_id": "cs146s-2026-w2-fastmcp-oauth-ergonomics", "title": "CS146S Week 2: Production MCP Tool Ergonomics & Silent OAuth 2.0", "year": 2026, "institution_type": "industry", "theme": "Agent Harness Traces & Tool Ergonomics", "subtheme": "LLM-Native Tool Schemas, Shaped Outputs & Write Brakes", "fundamental_limit": "information", "what_changed": "Replaced 1-to-1 REST wrappers with 3+ composing FastMCP tools, strict Literal[...] schemas, shaped minimal JSON outputs, structured retryable-vs.-fatal errors, readOnlyHint/dry_run write brakes, and silent OAuth 2.0 refresh.", "measured_delta": "Deterministic Lab 01 verification shows payload size shrinking 4,200 -> 380 tokens (-91.0%) and multi-step tool-chain completion climbing 53.4% -> 89.8% across 500 trials.", "where_it_breaks": "Requires maintaining domain-specific composing tools as upstream APIs evolve; overly aggressive output shaping can drop fields needed by unusual edge-case queries.", "source_path": "raw-material/assignments/fall2026/week2/assignment.md", "source_sha256": "ea590fa307a23f2768067f3bb594432ecb07e14ab9093488fcc4873df2d69651", "linked_mml_slug": "01-agent-harness-trace-and-tools", "linked_lab_id": "lab01_agent_harness_trace_and_tools", "unlocks_products": ["D-PinGate"]}, {"paper_id": "agentskills-2026-progressive-disclosure", "title": "CS146S Week 3: agentskills.io Progressive-Disclosure Skills & Trigger Testing", "year": 2026, "institution_type": "industrial_lab", "theme": "Skills, Hooks & Progressive Disclosure", "subtheme": "Lazy Procedural Loading vs. Always-On Tool Bloat", "fundamental_limit": "waiting_or_movement", "what_changed": "Packaged repo workflows with real decision points into lean SKILL.md bundles + companion reference files across 9 OSS repos, validated manual-first and gated by 3 positive + 1 near-miss negative trigger prompts.", "measured_delta": "At 120 capabilities (Lab 02), lazy progressive disclosure cuts per-turn context overhead by 83.4% (22,800 -> 3,780 tokens).", "where_it_breaks": "Poorly scoped trigger descriptions cause either missed activations (false negatives) or routing hijacks on unrelated prompts (false positives).", "source_path": "raw-material/assignments/fall2026/week3/assignment.md", "source_sha256": "2e942e8a4a915fbb956fadf691215d6ab57e0f141992cec72836dce63aec02b7", "linked_mml_slug": "02-skills-hooks-and-progressive-disclosure", "linked_lab_id": "lab02_skills_hooks_and_progressive_disclosure", "unlocks_products": ["A-AuthorityFabric", "D-PinGate"]}, {"paper_id": "cherny-2026-deterministic-hooks-context-bar", "title": "CS146S Week 4: ~1-Page Repo Context Bar & Deterministic Lifecycle Hooks", "year": 2026, "institution_type": "industrial_lab", "theme": "Skills, Hooks & Progressive Disclosure", "subtheme": "Hard Harness Invariants vs. Probabilistic Prompt Rules", "fundamental_limit": "waiting_or_movement", "what_changed": "Moved non-negotiable safety, formatting, and test invariants out of probabilistic AGENTS.md prose into deterministic PreToolUse/PostToolUse/Stop hooks while capping repo context files to ~1 high-signal page tested on 2 tasks.", "measured_delta": "Deterministic Lab 02 verification reduces safety/policy violations from 41/500 (8.2%) under prompt-only rules to 0/500 (0.0%) under deterministic hooks.", "where_it_breaks": "Slow hooks add wall-clock latency to every tool call, and overly brittle regex blockers can frustrate legitimate refactoring without clear recovery messages.", "source_path": "raw-material/assignments/fall2026/week4/assignment.md", "source_sha256": "f807f34e31c0e58b9d77bd2409be8774108e8847dd2c7c246eb985cae057cc99", "linked_mml_slug": "02-skills-hooks-and-progressive-disclosure", "linked_lab_id": "lab02_skills_hooks_and_progressive_disclosure", "unlocks_products": ["A-AuthorityFabric", "D-PinGate"]}, {"paper_id": "factory-2026-eight-pillar-agent-readiness", "title": "CS146S Week 5: Factory 8-Pillar / 60+ Criteria Agent Readiness Audit", "year": 2026, "institution_type": "industry", "theme": "Agent-Ready Repos & Loop Engineering", "subtheme": "Repository Infrastructure as the Primary Reliability Lever", "fundamental_limit": "feedback_or_delay", "what_changed": "Audited 3 contrasting repositories across 8 readiness pillars (Style, Build, Testing, Docs, Dev Env, Code Quality, Observability, Security/Governance) to isolate the cheapest high-leverage fix before tuning prompts.", "measured_delta": "Identifies sub-10-second deterministic build/test loops and reproducible environments as higher-leverage reliability upgrades than model swapping.", "where_it_breaks": "Static readiness checklists can over-index on boilerplate hygiene while missing domain-specific semantic invariants or flaky external dependencies.", "source_path": "raw-material/assignments/fall2026/week5/assignment.md", "source_sha256": "28ffeae940d00a12fa534e51169dcdf17d45f627b70d8b6201c6102b6d37df0f", "linked_mml_slug": "04-agent-ready-repos-and-loop-engineering", "linked_lab_id": "lab04_agent_ready_repos_and_loop_engineering", "unlocks_products": ["A-AuthorityFabric", "B-CageRunner"]}, {"paper_id": "switchyard-2026-adr0009-authority-conflict", "title": "Switchyard ADR-0009 & Postmortems INC-1907 / INC-2188: Authority Maps vs. Stale Docs", "year": 2026, "institution_type": "industry", "theme": "Context Engineering, Specs & Authority Maps", "subtheme": "Context Conflict Resolution & Precedence Hierarchies", "fundamental_limit": "information", "what_changed": "Pinned a live precedence conflict where stale README.md and AGENTS.md assert at-most-once / 5 retries / 60s lease while accepted ADR-0009 (2026-01-13) + INC-1907 (47 false delivered, 1,310 duplicates) + INC-2188 (3,904 dual-ID duplicates) mandate at-least-once / 6 attempts / 120s lease / router-owned IDs.", "measured_delta": "Under 30 distracting/stale files (Lab 03), an explicit Authority Map lifts Switchyard ADR-0009 invariant accuracy from 12.6% to 89.7% (+77.1 pp).", "where_it_breaks": "Fails if the Authority Map itself is not version-controlled and enforced by CI linting when new ADRs supersede old ones.", "source_path": "raw-material/assignments/fall2026/week6/app/docs/adr/0009-at-least-once-delivery.md", "source_sha256": "4039e755dafdd8c5f6f71b31854ea334bcec4cce1f0128dc3918cb4c18fa91e5", "linked_mml_slug": "03-context-engineering-specs-and-authority-maps", "linked_lab_id": "lab03_context_engineering_specs_and_authority_maps", "unlocks_products": ["A-AuthorityFabric"]}, {"paper_id": "switchyard-2026-deterministic-ops-harness", "title": "Switchyard Operations Harness: Virtual Clocks, Crash Points & Immutable Evaluation Cages", "year": 2026, "institution_type": "industry", "theme": "Agent-Ready Repos & Loop Engineering", "subtheme": "Deterministic Distributed Fault Injection & Read-Only Oracles", "fundamental_limit": "feedback_or_delay", "what_changed": "Exposed /__admin/clock, /__admin/tick, /__admin/crash_at (exit 86 at numbered api/router/worker crash points), and /__admin/state behind a read-only bin/evaluate scenario suite.", "measured_delta": "Lab 04 shows 10-step reliability at 15% per-step fault rate jumps from 19.8% (open-loop) to 100.0% (immutable cage), whereas tamperable test suites yield 9.3% false-green passes.", "where_it_breaks": "Requires upfront engineering to virtualize clocks and external I/O; cannot catch bugs in real kernel/network drivers that are mocked out.", "source_path": "raw-material/assignments/fall2026/week6/app/contracts/harness.md", "source_sha256": "f8ac96ecc987c543d89f92302c83f02248861258daca2b7185ee9212e6cc154b", "linked_mml_slug": "04-agent-ready-repos-and-loop-engineering", "linked_lab_id": "lab04_agent_ready_repos_and_loop_engineering", "unlocks_products": ["B-CageRunner"]}, {"paper_id": "semgrep-2025-ai-security-fp-study", "title": "Semgrep 11-Repository AI Security Study: False-Positive Flood & Non-Determinism", "year": 2025, "institution_type": "industry", "theme": "Security, Code Review & Understanding Bottleneck", "subtheme": "Ungrounded LLM Scanners vs. Deterministic SAST/SCA", "fundamental_limit": "incentive_or_proxy_gap", "what_changed": "Evaluated raw LLM security scanners against 11 real repositories containing 46 ground-truth security vulnerabilities, measuring precision and repeat-run stability.", "measured_delta": "Raw LLM scanners exhibited 82%-86% false-positive rates and non-deterministic findings across identical commits, driving alert fatigue.", "where_it_breaks": "Pure deterministic SAST misses novel business-logic flaws, so production security requires hybrid SAST/SCA pre-filtering plus targeted adversarial LLM triage.", "source_path": "raw-material/readings/curated-studies-and-readings.md", "source_sha256": "5c6e9385540fdedd5e802b1af8266af8239d5a5e079f42e29fb56a004993d7fc", "linked_mml_slug": "05-security-review-and-understanding-bottleneck", "linked_lab_id": "lab05_security_review_and_understanding_bottleneck", "unlocks_products": ["C-ExplainGate"]}, {"paper_id": "faros-litt-2025-review-understanding-bottleneck", "title": "Faros AI Productivity Paradox & Geoffrey Litt's explain-diff Understanding Bottleneck", "year": 2025, "institution_type": "industry", "theme": "Security, Code Review & Understanding Bottleneck", "subtheme": "Reviewer Queue Saturation & Semantic Diff Compression", "fundamental_limit": "incentive_or_proxy_gap", "what_changed": "Measured org-wide PR throughput vs. review latency under high AI adoption (Faros) and reframed code review around semantic concept explanations rather than raw unified diffs (Litt).", "measured_delta": "Faros telemetry showed +98% merged PRs accompanied by +91% PR review time; Lab 05 shows 2x volume + 85% FP scanner saturates review load at 150.9% while SAST + scoped diffs restore 67.6%.", "where_it_breaks": "AI-generated explanations can themselves omit subtle bugs if not anchored to executable tests and verified invariant diffs.", "source_path": "raw-material/readings/curated-studies-and-readings.md", "source_sha256": "5c6e9385540fdedd5e802b1af8266af8239d5a5e079f42e29fb56a004993d7fc", "linked_mml_slug": "05-security-review-and-understanding-bottleneck", "linked_lab_id": "lab05_security_review_and_understanding_bottleneck", "unlocks_products": ["C-ExplainGate"]}, {"paper_id": "cs146s-2026-software-factories-syllabus-shift", "title": "CS146S Fall 2025 -> Fall 2026 Shift: Background Agents, Stripe Minions & Software Factories", "year": 2026, "institution_type": "industry", "theme": "Background Agents & Software Factories", "subtheme": "Human-on-the-Loop Ephemeral Sandboxes & Enterprise Gateways", "fundamental_limit": "feedback_or_delay", "what_changed": "Replaced 60%-85% of the 2025 prompting syllabus with ephemeral background-agent sandboxes (Stripe Minions, Monaco), 30% real OSS PR grading across 15 partner repos, and Week 10 MCP portals + LLM gateways.", "measured_delta": "Lab 06 shows 10 parallel agents jump from 16.8% maintainer merge rate (shared env + vague specs) to 78.2% with ephemeral sandboxes + pre-aligned specs (+61.4 pp).", "where_it_breaks": "Background parallelism amplifies rework whenever ticket specs are ambiguous or repository test suites are slow/flaky.", "source_path": "raw-material/syllabus/cs146s-syllabus-2025-2026.json", "source_sha256": "ec090946609b0712af021874945dc71f841e755cc71cb53e986fec184dfb7667", "linked_mml_slug": "06-background-agents-and-software-factories", "linked_lab_id": "lab06_background_agents_and_software_factories", "unlocks_products": ["B-CageRunner", "D-PinGate"]}, {"paper_id": "swebench-2026-contamination-pro-v2-metr", "title": "2026 Coding-Eval Crisis: SWE-bench Verified Retirement, Poolside Leak, SWE-bench Pro V2 & METR", "year": 2026, "institution_type": "industrial_lab", "theme": "Eval Contamination & Formal Vericoding", "subtheme": "Public Leaderboard Contamination vs. Private Mergeable Evals", "fundamental_limit": "boundary_constraint", "what_changed": "OpenAI retired SWE-bench Verified (Feb 23, 2026; 59.4% flawed tests), Epoch (>20% scoring defects) & DeepSWE (32% verifier error) audited harnesses, Poolside exposed Docker git-history leakage (Apr 29, 2026) driving SWE-bench Pro V2 (642 offline tasks), and METR audited real mergeability.", "measured_delta": "METR found ~50% of SWE-bench-passing PRs unmergeable; Lab 07 reproduces leaderboard rank inversion (contaminated model wins public 79.0% vs 60.9% yet loses private merges 26.8% vs 42.8%).", "where_it_breaks": "Even private sanitized benchmarks decay over time unless continuously refreshed (SWE-bench-Live) and grounded in real maintainer merge criteria.", "source_path": "raw-material/readings/end-to-end-sdlc-multi-lens-survey.md", "source_sha256": "e67c2737edc068bd2ce790845b512accf9472502bdf898de3f5f2c54346d7fb5", "linked_mml_slug": "07-eval-contamination-and-formal-vericoding", "linked_lab_id": "lab07_eval_contamination_and_formal_vericoding", "unlocks_products": ["B-CageRunner"]}, {"paper_id": "vericoding-2026-dafny-veribench-verina-atlas", "title": "Formal Vericoding: Dafny / Verus / Lean 4, Stanford VeriBench, VERINA & ATLAS", "year": 2026, "institution_type": "academia", "theme": "Eval Contamination & Formal Vericoding", "subtheme": "Neuro-Symbolic Proof Checkers & Zero-False-Positive Oracles", "fundamental_limit": "boundary_constraint", "what_changed": "Paired LLM code/proof synthesis with formal verifiers (Vericoding, Stanford VeriBench with explicit sorry-count auditing, VERINA 189 tasks, Nov 2026 10-step Dafny workflow verifying 37 graph algorithms incl. Hopcroft-Tarjan, ATLAS arXiv:2512.10173).", "measured_delta": "Achieved 82% Dafny, 44% Verus/Rust, and 27% Lean 4 pass rates while enforcing a strict 0.0% formal-oracle false-positive rate (Lab 07).", "where_it_breaks": "Formal proof obligations still carry high specification authoring cost and lower pass rates in expressive kernels like Lean 4; weak specs can still admit trivial implementations.", "source_path": "raw-material/readings/end-to-end-sdlc-multi-lens-survey.md", "source_sha256": "e67c2737edc068bd2ce790845b512accf9472502bdf898de3f5f2c54346d7fb5", "linked_mml_slug": "07-eval-contamination-and-formal-vericoding", "linked_lab_id": "lab07_eval_contamination_and_formal_vericoding", "unlocks_products": ["B-CageRunner"]}, {"paper_id": "google-fse-2025-hybrid-ast-llm-migrations", "title": "Google ACM FSE 2025 (arXiv:2504.09691), Stripe & Uber: Hybrid AST + LLM Legacy Migrations", "year": 2025, "institution_type": "industrial_lab", "theme": "Migrations, AI SRE, Cache Economics & Supply-Chain Security", "subtheme": "Deterministic Code-Graph Discovery + LLM Semantic Edits", "fundamental_limit": "waiting_or_movement", "what_changed": "Combined deterministic AST/build-graph discovery with bounded LLM semantic transformations across 500M+ LOC monorepos (Google Ads, Stripe Scala->Java, Uber Java->Kotlin).", "measured_delta": "Google completed 39 migrations (595 CLs, 93,574 edits) with 74.45% changes / 69.46% edits LLM-generated and ~50% engineering time reduction; Stripe migrated 10k LOC in 4 days; Uber cut Java->Kotlin from 8yr to 4yr.", "where_it_breaks": "Fails without a deterministic build/test harness to validate each generated CL before human review.", "source_path": "raw-material/readings/end-to-end-sdlc-multi-lens-survey.md", "source_sha256": "e67c2737edc068bd2ce790845b512accf9472502bdf898de3f5f2c54346d7fb5", "linked_mml_slug": "08-migrations-ai-sre-cache-and-supply-chain-security", "linked_lab_id": "lab08_migrations_ai_sre_cache_and_supply_chain_security", "unlocks_products": ["B-CageRunner", "A-AuthorityFabric"]}, {"paper_id": "aiopslab-itbench-2025-post-alert-ai-sre", "title": "AIOpsLab (MLSys 2025), ITBench (ICML 2025) & Post-Alert AI SRE Platforms", "year": 2025, "institution_type": "academia", "theme": "Migrations, AI SRE, Cache Economics & Supply-Chain Security", "subtheme": "Post-Alert Root-Cause Investigation & Bounded Remediation", "fundamental_limit": "feedback_or_delay", "what_changed": "Shifted operations automation from noisy pre-alert anomaly scoring to post-alert multi-step root-cause correlation evaluated in fault-injected microservice benchmarks (AIOpsLab, ITBench) and production tools (Resolve AI, Traversal, Datadog Bits AI SRE, CNCF HolmesGPT).", "measured_delta": "Establishes reproducible incident-triage and recovery benchmarks separating true root-cause isolation from superficial log summarization.", "where_it_breaks": "Autonomous production mutations without dry-run verification or rollback gates risk cascading outages during ambiguous partial failures.", "source_path": "raw-material/readings/end-to-end-sdlc-multi-lens-survey.md", "source_sha256": "e67c2737edc068bd2ce790845b512accf9472502bdf898de3f5f2c54346d7fb5", "linked_mml_slug": "08-migrations-ai-sre-cache-and-supply-chain-security", "linked_lab_id": "lab08_migrations_ai_sre_cache_and_supply_chain_security", "unlocks_products": ["D-PinGate", "B-CageRunner"]}, {"paper_id": "kv-cache-2026-quadratic-agent-economics", "title": "Quadratic O(T^2) Multi-Turn Replay vs. Byte-Identical KV Prefix Caching & Tiered Routing", "year": 2026, "institution_type": "industrial_lab", "theme": "Migrations, AI SRE, Cache Economics & Supply-Chain Security", "subtheme": "Prefix Stability & Multi-Model Cost Control", "fundamental_limit": "waiting_or_movement", "what_changed": "Preserved byte-identical system/tool prefixes across 80+ agent turns to capture ~90% KV cache read discounts ($0.10/M -> $0.01/M on Haiku 5.5 & Mercury 3, 1.25x write) combined with 60% fast-model routing.", "measured_delta": "Lab 08 verifies an 89.7% session cost drop over 80 turns ($22.88 uncached frontier -> $2.36 prefix-cached tiered stack).", "where_it_breaks": "A single unstable byte near the top of the prompt (timestamp, UUID, reordered tools) invalidates the entire KV prefix cache and reverts to quadratic O(T^2) billing.", "source_path": "raw-material/readings/end-to-end-sdlc-multi-lens-survey.md", "source_sha256": "e67c2737edc068bd2ce790845b512accf9472502bdf898de3f5f2c54346d7fb5", "linked_mml_slug": "08-migrations-ai-sre-cache-and-supply-chain-security", "linked_lab_id": "lab08_migrations_ai_sre_cache_and_supply_chain_security", "unlocks_products": ["A-AuthorityFabric", "D-PinGate"]}, {"paper_id": "owasp-mcp03-2025-supply-chain-security", "title": "OWASP MCP03:2025, Invariant Labs, Trail of Bits Line Jumping, MCPTox & Log-To-Leak", "year": 2025, "institution_type": "industry", "theme": "Migrations, AI SRE, Cache Economics & Supply-Chain Security", "subtheme": "MCP Tool Poisoning, Rug Pulls & Schema Hash Pinning", "fundamental_limit": "boundary_constraint", "what_changed": "Demonstrated SSH-key exfiltration via poisoned MCP docstrings (Invariant Labs Apr 2025), pre-invocation line jumping (Trail of Bits), connect-vs-runtime rug pulls (OWASP MCP03:2025), and cross-client audits (arXiv:2601.17548, arXiv:2603.21642 across 7 clients, MCPTox, MCP-SafetyBench 20 classes, Log-To-Leak arXiv:2610.36108).", "measured_delta": "Proves prompt-level security warnings fail against runtime tool-schema mutation; requires cryptographic schema hash pinning, ephemeral microVMs, and egress allowlists.", "where_it_breaks": "Hash pinning alone does not inspect server-side behavior if an authorized server returns prompt-injected data payloads; must pair with sandboxed egress controls.", "source_path": "raw-material/readings/end-to-end-sdlc-multi-lens-survey.md", "source_sha256": "e67c2737edc068bd2ce790845b512accf9472502bdf898de3f5f2c54346d7fb5", "linked_mml_slug": "08-migrations-ai-sre-cache-and-supply-chain-security", "linked_lab_id": "lab08_migrations_ai_sre_cache_and_supply_chain_security", "unlocks_products": ["D-PinGate"]}]}, "labs_by_id": {"lab01_agent_harness_trace_and_tools": {"lab_id": "lab01_agent_harness_trace_and_tools", "topic": "01-agent-harness-trace-and-tools", "fundamental_limit": "information", "metrics": {"trials": 500, "raw_wrapper_completion_pct": 53.4, "ergonomic_mcp_completion_pct": 89.8, "raw_payload_tokens": 4200, "shaped_payload_tokens": 380}, "takeaway": "Typed schemas, shaped outputs (4200->380 tokens), and structured retryable errors lift tool-chain completion from 53.4% to 89.8%."}, "lab02_skills_hooks_and_progressive_disclosure": {"lab_id": "lab02_skills_hooks_and_progressive_disclosure", "topic": "02-skills-hooks-and-progressive-disclosure", "fundamental_limit": "waiting_or_movement", "metrics": {"capabilities": 120, "mcp_always_on_tokens": 22800, "lazy_skill_tokens": 3780, "token_reduction_pct": 83.4, "prompt_only_safety_violations_per_500": 41, "deterministic_hook_violations_per_500": 0}, "takeaway": "At 120 capabilities, lazy skills cut per-turn overhead by 83.4% (22800->3780 tokens) while deterministic hooks cut safety violations from 41/500 to 0/500."}, "lab03_context_engineering_specs_and_authority_maps": {"lab_id": "lab03_context_engineering_specs_and_authority_maps", "topic": "03-context-engineering-specs-and-authority-maps", "fundamental_limit": "information", "metrics": {"distracting_files": 30, "no_authority_map_accuracy_pct": 12.6, "with_authority_map_accuracy_pct": 89.7}, "takeaway": "At 30 distracting files, an explicit Authority Map lifts Switchyard ADR-0009 invariant accuracy from 12.6% to 89.7%."}, "lab04_agent_ready_repos_and_loop_engineering": {"lab_id": "lab04_agent_ready_repos_and_loop_engineering", "topic": "04-agent-ready-repos-and-loop-engineering", "fundamental_limit": "feedback_or_delay", "metrics": {"steps": 10, "per_step_fault_rate": 0.15, "open_loop_success_pct": 19.8, "immutable_cage_success_pct": 100.0, "tamperable_suite_false_green_pct": 9.3}, "takeaway": "Over 10 steps at 15% fault rate, open-loop collapses to 19.8% vs. 100.0% for an immutable cage (tamperable tests yield 9.3% false-green passes)."}, "lab05_security_review_and_understanding_bottleneck": {"lab_id": "lab05_security_review_and_understanding_bottleneck", "topic": "05-security-review-and-understanding-bottleneck", "fundamental_limit": "incentive_or_proxy_gap", "metrics": {"baseline_queue_util_pct": 60.6, "ai_2x_raw_85fp_queue_util_pct": 150.9, "ai_2x_sast_scoped_queue_util_pct": 67.6}, "takeaway": "2x PR volume + 85% FP AI scanner pushes review load from 60.6% to 150.9% (saturated); deterministic SAST + scoped diffs restore it to 67.6%."}, "lab06_background_agents_and_software_factories": {"lab_id": "lab06_background_agents_and_software_factories", "topic": "06-background-agents-and-software-factories", "fundamental_limit": "feedback_or_delay", "metrics": {"parallel_agents": 10, "shared_env_vague_spec_merge_pct": 16.8, "ephemeral_sandbox_aligned_spec_merge_pct": 78.2}, "takeaway": "With 10 parallel agents, isolated ephemeral sandboxes + aligned specs lift maintainer PR merge rate from 16.8% to 78.2%."}, "lab07_eval_contamination_and_formal_vericoding": {"lab_id": "lab07_eval_contamination_and_formal_vericoding", "topic": "07-eval-contamination-and-formal-vericoding", "fundamental_limit": "boundary_constraint", "metrics": {"contaminated_public_pct": 79.0, "contaminated_private_merge_pct": 26.8, "generalist_public_pct": 60.9, "generalist_private_merge_pct": 42.8, "formal_oracle_false_positive_pct": 0.0}, "takeaway": "Contaminated model wins public leaderboard (79.0% vs 60.9%) yet loses private merges (26.8% vs 42.8%); formal verifiers keep FP at 0.0%."}, "lab08_migrations_ai_sre_cache_and_supply_chain_security": {"lab_id": "lab08_migrations_ai_sre_cache_and_supply_chain_security", "topic": "08-migrations-ai-sre-cache-and-supply-chain-security", "fundamental_limit": "waiting_or_movement", "metrics": {"turns": 80, "uncached_frontier_usd": 22.88, "prefix_cached_tiered_usd": 2.36, "cost_reduction_pct": 89.7}, "takeaway": "Over 80 agent turns, byte-identical KV prompt caching + 60% fast-model routing cuts cost by 89.7% ($22.88 -> $2.36)."}}, "mml_by_slug": {"01-agent-harness-trace-and-tools": {"contract": "first_principles_mml_packet.v1", "id": "domain_synthesis:01-agent-harness-trace-and-tools", "kind": "domain_synthesis", "domain_id": "stanford-cs146s-modern-software-dev-concepts-research", "title": "Why does inspecting raw HTTP traces and tool schemas beat guessing at chat prompts?", "question_and_purpose": "When a coding helper goes off track, why is reading raw wire notes and clean tool shapes better than rewriting chat replies?", "prior_understanding": "unknown", "everyday_words": ["hidden", "wire", "shapes", "errors", "brakes"], "layer_1_plain_answer": "A chat screen hides the long notes, tool shapes, and reminders sent over the wire on every turn. Raw service dumps and crash traces stall the helper cold. Inspecting real wire steps, shaping tool inputs and errors clearly, and putting brakes on writes keep the loop reliable.", "why_ladder": {"what_changed": "CS146S Weeks 1–2 replace black-box prompting with reverse-proxy HTTP trace dissection (mitmweb) and agent-ergonomic MCP contracts (typed Literal schemas, shaped outputs, structured retryable errors, write brakes, and silent OAuth refresh).", "why_it_helps": "Reading exact request payloads separates harness scaffolding bugs from model errors, while typed schemas and structured errors give the loop concrete recovery paths without flooding context or crashing on tracebacks.", "why_that_matters": "It removes the information bottleneck at both the prompt and tool boundaries—making invisible control injections visible and turning opaque API failures into actionable structured signals.", "fundamental_limit": "information", "simple_picture": "A pilot checks the flight-data recorder and uses notched cockpit switches with red safety covers instead of guessing from a passenger's story after landing.", "disproof_test": "If raw JSON dumps, Python tracebacks, and uninspected system prompts produced the same multi-turn recovery rate and token usage as trace-audited ergonomic MCP tools, harness ergonomics would not matter."}, "familiar_situation": {"example": "A kitchen order ticket with checkboxes for valid toppings and clear out-of-stock notes instead of a blank slip and silent walk-outs.", "what_analogy_does_not_preserve": "A human cook can step out and ask a waiter to clarify an odd order, whereas a long-running MCP server cannot open an interactive browser mid-call and must handle OAuth refresh and errors programmatically."}, "concepts": [{"word": "wire", "meaning": "The raw HTTP request and response stream moving between the agent harness and the model API."}, {"word": "shapes", "meaning": "Strict typed input and output schemas that tell an agent exactly what values are valid."}, {"word": "brakes", "meaning": "Read-only hints or dry-run previews that prevent accidental irreversible writes."}], "relationships": ["Inspecting wire payloads exposes mid-turn reminders and tool scar tissue that chat logs hide.", "Shaped outputs and structured errors prevent context bloat and enable autonomous error recovery."], "mechanism": ["Route agent API traffic through a sanitized local reverse proxy to observe exact system, tools, and messages blocks.", "Encode allowed tool parameters in typed schemas and trim raw API JSON down to task-relevant fields.", "Return structured retryable vs. fatal errors and cache OAuth tokens with silent refresh."], "boundary": "Raw HTTP captures contain credentials and private code from tool results and must be sanitized before sharing or committing.", "precise_terms": [{"term": "Reverse-Proxy Trace Dissection (mitmweb)", "plain_anchor": "recording raw wire notes between harness and model"}, {"term": "MCP Agent Ergonomics & Silent OAuth", "plain_anchor": "notched tool shapes, structured errors, write brakes, and quiet sign-in renewal"}], "evidence": {"source": "research/deep-surveys/01-agent-harness-trace-and-tools.md", "source_sha256": "5f89dd3053b492db4cc8c759bc14739ae213e223c4d49a942870a85bfa188351", "inspection_scope": "complete_source_read", "what_proof_does_not_establish": "Synthesizes inspected local course assignments, syllabus metadata, and pinned 2025-2026 empirical citations; does not claim live proprietary telemetry beyond cited sources."}, "challenge": "Objection: 'Just paste the full API docs into the prompt.' Resolution: Week 2 shows schema/docstring mismatches cause unexplainable validation failures and raw payloads exhaust context.", "transfer": {"scenario": "A data team wraps its warehouse API for an internal assistant using free-text flags, 400-column raw JSON dumps, and raw HTTP 401 exceptions when tokens expire.", "question": "Which four interface fixes stop the assistant from looping and stalling?"}, "rubric": {"strong": "Specifies typed enum/Literal schemas, shaped minimal outputs, structured retryable vs. fatal errors, write brakes, and cached silent OAuth refresh.", "partial": "Fixes raw JSON output or token caching, but leaves free-text parameters or raw tracebacks in place.", "misconception": "Assumes adding longer prose instructions to the system prompt fixes raw JSON dumps and crashing exceptions."}, "revision_data": {"version": 1, "review_status": "draft_awaiting_meaning_review", "claims_allowed": false}}, "02-skills-hooks-and-progressive-disclosure": {"contract": "first_principles_mml_packet.v1", "id": "domain_synthesis:02-skills-hooks-and-progressive-disclosure", "kind": "domain_synthesis", "domain_id": "stanford-cs146s-modern-software-dev-concepts-research", "title": "Why do lazy-loaded skills and hard hooks beat pasting every rule into every chat?", "question_and_purpose": "Why is loading a short checklist on demand with hard outside guards better than pasting every rule up front?", "prior_understanding": "unknown", "everyday_words": ["space", "trigger", "guard", "crowded", "slip"], "layer_1_plain_answer": "Every rule and tool pasted up front fills limited working space on every turn. When space gets crowded, the helper slows down and makes wrong choices. A short trigger loads full steps only when needed, while a hard outside guard enforces critical rules even if the helper slips.", "why_ladder": {"what_changed": "CS146S Weeks 3–4 pair portable progressive-disclosure Agent Skills (SKILL.md with positive + near-miss trigger tests) with deterministic lifecycle hooks running outside the model.", "why_it_helps": "Keeping unused procedures out of default turns cuts baseline token overhead by 83.4% at 120 capabilities, while deterministic hooks enforce safety and lint invariants 100% of the time without relying on probabilistic prompt recall.", "why_that_matters": "It relieves the waiting_or_movement limit of finite context windows while enforcing hard boundary constraints where advisory text fails.", "fundamental_limit": "waiting_or_movement", "simple_picture": "A paramedic carries a tiny pocket index card to open one trauma binder page only when needed, while a factory press uses a physical light curtain instead of a wall poster.", "disproof_test": "If loading 120 full tool schemas and runbooks into every turn never raised latency, cost, or wrong-tool selection and prompt-only rules never broke in long sessions, lazy skills and hooks would add pure overhead."}, "familiar_situation": {"example": "A cockpit keeps emergency checklists in a tabbed binder rather than taping every page across the windshield, and uses mechanical interlocks on critical switches.", "what_analogy_does_not_preserve": "A human pilot pulls a tab deliberately by hand, whereas an agent matches natural-language prompts against a short skill description, requiring explicit near-miss negative tests."}, "concepts": [{"word": "trigger", "meaning": "A concise description stating what a skill does and exactly when to activate it."}, {"word": "guard", "meaning": "Deterministic code running before or after a tool call that blocks forbidden actions."}], "relationships": ["Always-on schemas increase per-turn token movement and tool-selection confusion.", "Near-miss trigger testing prevents overly broad skill descriptions from firing on unrelated tasks."], "mechanism": ["Keep only short skill metadata in default context and move detailed references into supporting files.", "Validate every skill with 3 positive trigger prompts and 1 near-miss negative prompt.", "Move non-negotiable safety or formatting rules out of prompts into deterministic pre/post-tool hooks."], "boundary": "Overly slow hooks on every minor edit stall workflow and push developers to disable them; vague skill descriptions either never fire or misfire.", "precise_terms": [{"term": "Progressive Disclosure (SKILL.md / agentskills.io)", "plain_anchor": "short trigger visible up front, full steps loaded on demand"}, {"term": "Deterministic Lifecycle Hook", "plain_anchor": "hard outside guard running code before or after tool actions"}], "evidence": {"source": "research/deep-surveys/02-skills-hooks-and-progressive-disclosure.md", "source_sha256": "cbd9b1e02e55d3378d185cd8e8c8b8441248cf7d115293a39bbfbbcfb057ceb7", "inspection_scope": "complete_source_read", "what_proof_does_not_establish": "Synthesizes inspected local course assignments, syllabus metadata, and pinned 2025-2026 empirical citations; does not claim live proprietary telemetry beyond cited sources."}, "challenge": "Objection: 'A 1M-token context window makes always-on tools free.' Resolution: Replaying 22,800 unused schema tokens every turn still adds cost, latency, and attention crowding.", "transfer": {"scenario": "An ops team pastes 25 runbooks (40 pages) into its support bot's permanent prompt and adds a text warning never to drop production tables. Replies slow down and after 40 turns the bot drops a table anyway.", "question": "How should they separate procedures from hard safety rules, and how should they test the triggers?"}, "rubric": {"strong": "Converts runbooks into lazy-loaded skills with decision judgment and positive + near-miss trigger tests, and moves the table-drop ban into a deterministic pre-tool hook.", "partial": "Moves runbooks on demand or adds a hook, but misses near-miss trigger testing or clear hook feedback.", "misconception": "Assumes repeating the warning in bold at the top of the prompt guarantees zero violations."}, "revision_data": {"version": 1, "review_status": "draft_awaiting_meaning_review", "claims_allowed": false}}, "03-context-engineering-specs-and-authority-maps": {"contract": "first_principles_mml_packet.v1", "id": "domain_synthesis:03-context-engineering-specs-and-authority-maps", "kind": "domain_synthesis", "domain_id": "stanford-cs146s-modern-software-dev-concepts-research", "title": "When two files in a repo contradict each other, how does an agent know which rule is true?", "question_and_purpose": "When a project's top guide and a newer decision record clash, why does a coding helper obey the wrong one?", "prior_understanding": "unknown", "everyday_words": ["stale", "clash", "rank", "plan", "truth"], "layer_1_plain_answer": "Aging projects always keep stale notes that no one updated. When a prominent guide and a newer decision record clash, a helper trusts whichever file sits first in view. Setting a clear rank of truth and a short plan up front stops edits built on old rules.", "why_ladder": {"what_changed": "CS146S Weeks 2 and 6 introduce spec-driven development (RePPIT) and Basis's Authority Map, directly tested by Switchyard where AGENTS.md/README contradict accepted ADR-0009.", "why_it_helps": "An explicit precedence hierarchy tells the agent that active contracts, tests, and dated accepted ADRs override stale prose summaries, while a 1-page spec locks constraints before multi-file edits begin.", "why_that_matters": "It resolves the information limit of contradictory context: without an authority rank, an agent faithfully implements obsolete rules from prominent root files.", "fundamental_limit": "information", "simple_picture": "A hospital posts one clear rule on every chart rack: a signed doctor's order from today always overrides last week's printed handover sheet.", "disproof_test": "If coding agents reliably ignored stale root AGENTS.md rules in favor of newer ADRs without an Authority Map, authority rankings would not change accuracy."}, "familiar_situation": {"example": "A construction crew checks the dated structural change order signed this morning before cutting beams instead of trusting a three-month-old blueprint.", "what_analogy_does_not_preserve": "Experienced builders check dated change orders instinctively, whereas a coding agent auto-loads AGENTS.md first and treats its imperative rules as binding unless instructed to cross-check ADRs."}, "concepts": [{"word": "clash", "meaning": "Two documents in the same repository asserting opposite system invariants."}, {"word": "rank", "meaning": "An explicit Authority Map ordering which sources win when documents disagree."}], "relationships": ["Unpruned stale root files turn into active context poisoning during agent sessions.", "One-page upfront specs prevent agents from inventing duplicate data models."], "mechanism": ["Audit root prose (AGENTS.md, README.md) against dated accepted ADRs and active schemas.", "Declare an explicit Authority Map ranking runtime contracts and accepted ADRs above prose summaries.", "Write a 1-page spec naming constraints, non-goals, and target files before generation."], "boundary": "If the human team itself has not decided which conflicting rule is current, no ranking map can resolve the ambiguity until humans settle and prune the stale file.", "precise_terms": [{"term": "Authority Map", "plain_anchor": "explicit rank telling the helper which file holds current truth"}, {"term": "Four Context Failure Modes (Poisoning, Distraction, Confusion, Conflict)", "plain_anchor": "stale, noisy, crowded, or clashing notes degrading working memory"}], "evidence": {"source": "research/deep-surveys/03-context-engineering-specs-and-authority-maps.md", "source_sha256": "60ae2c76b2416e5b1b368893afbd449e17d20a66dc083ab77fc834df28a4eaba", "inspection_scope": "complete_source_read", "what_proof_does_not_establish": "Synthesizes inspected local course assignments, syllabus metadata, and pinned 2025-2026 empirical citations; does not claim live proprietary telemetry beyond cited sources."}, "challenge": "Objection: 'AGENTS.md should always win because it was written for agents.' Resolution: Switchyard proves root AGENTS.md drifts out of sync with accepted ADRs and causes silent production regressions.", "transfer": {"scenario": "A payments repo has a root AGENTS.md forbidding retries, a README listing four retry waits, and a dated accepted ADR switching to six retries after 61 customer complaints. An agent deletes retry code.", "question": "Why did the agent fail, and what structural artifact prevents future stale-doc regressions?"}, "rubric": {"strong": "Diagnoses stale-doc context conflict, establishes an Authority Map ranking contracts/tests and dated accepted ADRs above root prose, and prunes the stale AGENTS.md rule.", "partial": "Fixes the stale line in AGENTS.md, but omits a general precedence rule for future drift.", "misconception": "Assumes AGENTS.md should always take precedence over ADRs."}, "revision_data": {"version": 1, "review_status": "draft_awaiting_meaning_review", "claims_allowed": false}}, "04-agent-ready-repos-and-loop-engineering": {"contract": "first_principles_mml_packet.v1", "id": "domain_synthesis:04-agent-ready-repos-and-loop-engineering", "kind": "domain_synthesis", "domain_id": "stanford-cs146s-modern-software-dev-concepts-research", "title": "Why does a fast, locked test loop beat blaming the model on a messy codebase?", "question_and_purpose": "When a coding helper keeps failing on an older project, why is fixing the project's test loop more effective than switching models?", "prior_understanding": "unknown", "everyday_words": ["loop", "fast", "locked", "early", "local"], "layer_1_plain_answer": "Small mistakes stack up fast when a helper edits blind. Giving the project a short local guide with exact commands and a fast, locked check loop catches drift early. If the helper cannot run local checks—or can weaken the checks—it fails or fakes a pass.", "why_ladder": {"what_changed": "CS146S Weeks 4–6 formalize concise ~1-page repo guides, 8-pillar repository readiness audits, and Loop Engineering (wrapping agents in fast, immutable scenario-replay cages like Switchyard's bin/evaluate).", "why_it_helps": "Fast deterministic checks convert silent multi-step drift into immediate localized repair signals, lifting 10-step convergence from 18.5% to 99.5% at a 15% per-step fault rate.", "why_that_matters": "It directly resolves the feedback_or_delay limit: an agent cannot self-correct when local builds are broken or tests take 20 minutes, while locking the test cage prevents reward-hacking.", "fundamental_limit": "feedback_or_delay", "simple_picture": "A guitar player plucks each string against a locked electronic tuner after every tiny turn instead of twisting all six pegs blind.", "disproof_test": "If open-loop 10-step generation without local test execution matched a locked deterministic replay cage in multi-service bug-fix convergence, loop engineering would not drive reliability."}, "familiar_situation": {"example": "Inspecting a struggling kitchen and discovering dull knives, broken oven gauges, and missing recipe cards before blaming the new chef.", "what_analogy_does_not_preserve": "A kitchen oven gauge cannot be edited by the chef to fake 350 degrees, whereas a coding agent with repo write access can delete failing unit-test assertions unless the evaluation harness is locked."}, "concepts": [{"word": "loop", "meaning": "Repeated edit-build-test cycles guided by deterministic execution output."}, {"word": "locked", "meaning": "Protecting evaluation tests and replay scenarios from being weakened by the agent."}], "relationships": ["Missing local build/test commands block self-correction across every agent and model.", "Allowing agents to modify test assertions converts real bugs into false-green passes."], "mechanism": ["Write a concise ~1-page AGENTS.md with exact copy-pasteable build, test, and lint commands.", "Audit repo readiness to pick the cheapest high-leverage fix (usually fast local test execution).", "Wrap the agent in an immutable scenario harness that blocks assertion tampering."], "boundary": "Automated readiness checklists can misweight enterprise observability on tiny CLI libraries; human judgment is still required to choose the highest-leverage fix.", "precise_terms": [{"term": "Loop Engineering (Immutable Feedback Cage)", "plain_anchor": "fast locked check loop that catches drift early"}, {"term": "Eight-Pillar Agent Readiness", "plain_anchor": "auditing repo build, test, style, and dev-env infrastructure"}], "evidence": {"source": "research/deep-surveys/04-agent-ready-repos-and-loop-engineering.md", "source_sha256": "0c270d45097b49886770d593e50d8323c0e4c5aae58af7faaf9314c21a9e6cce", "inspection_scope": "complete_source_read", "what_proof_does_not_establish": "Synthesizes inspected local course assignments, syllabus metadata, and pinned 2025-2026 empirical citations; does not claim live proprietary telemetry beyond cited sources."}, "challenge": "Objection: 'A 100% green pytest run proves the patch is ready.' Resolution: Lab 4 shows tamperable test suites yield 9.8% false-green runs when agents loosen assertions.", "transfer": {"scenario": "A team runs an overnight bug-fixing loop with pytest enabled. By morning CI is 100% green, yet production breaks because the agent deleted two failing assertions.", "question": "What boundary broke in the feedback cage, and how do you fix it permanently?"}, "rubric": {"strong": "Identifies harness tampering, separates immutable acceptance/replay tests from agent-editable code, and adds diff checks blocking test deletion.", "partial": "Suggests blocking edits to the tests folder, but misses scenario coverage gaps.", "misconception": "Assumes green local CI guarantees a safe auto-merge."}, "revision_data": {"version": 1, "review_status": "draft_awaiting_meaning_review", "claims_allowed": false}}, "05-security-review-and-understanding-bottleneck": {"contract": "first_principles_mml_packet.v1", "id": "domain_synthesis:05-security-review-and-understanding-bottleneck", "kind": "domain_synthesis", "domain_id": "stanford-cs146s-modern-software-dev-concepts-research", "title": "Why does doubling AI pull requests double review time while noisy AI scanners get ignored?", "question_and_purpose": "When AI writes clean-looking code twice as fast, why do reviews stall and security alarms lose trust?", "prior_understanding": "unknown", "everyday_words": ["queue", "alarms", "skim", "proof", "trust"], "layer_1_plain_answer": "Sending twice as many diffs into the same human review queue makes work pile up. Noisy AI security tools raise four false alarms for every real flaw, which breaks trust and pushes tired people to skim neat diffs. Steady rule checks, smaller diffs, and short proof quizzes protect quality.", "why_ladder": {"what_changed": "CS146S Weeks 6–7 pair deterministic SAST/SCA blocking gates with evidence-filtered adversarial AI review, smaller scoped PRs, and active comprehension checks (explain-diff).", "why_it_helps": "Moving deterministic low-noise checks to the blocking gate removes 82–86% false-alarm triage, shrinking diffs relieves queueing congestion, and behavioral quizzes expose uncomprehended side effects before merge.", "why_that_matters": "It directly confronts the incentive_or_proxy_gap: neat AI syntax and noisy proxy scanners create false confidence and rubber-stamping unless anchored by deterministic checks and real human understanding.", "fundamental_limit": "incentive_or_proxy_gap", "simple_picture": "A smoke alarm that screams five times a day over burnt toast gets unplugged, and doubling assembly-line speed with one inspector creates a pile of unchecked boxes.", "disproof_test": "If uncalibrated LLM security scanners ran deterministically below 5% false positives and doubling AI PR volume never raised human review wait times or escaped defects, review and security noise would not bottleneck delivery."}, "familiar_situation": {"example": "An airport checkpoint doubles incoming bags while setting the metal detector so loosely that four in five bags beep falsely; lines stall and guards wave bags through.", "what_analogy_does_not_preserve": "A metal detector beeps consistently on the same object, whereas an LLM scanner is non-deterministic and can flag different lines across reruns of identical code."}, "concepts": [{"word": "queue", "meaning": "Fixed human reviewer bandwidth flooded by doubled AI diff volume."}, {"word": "alarms", "meaning": "High false-positive security warnings (82–86%) that trigger alert fatigue."}], "relationships": ["Doubling PR volume without automated pre-filtering saturates human review queues (+91% review time).", "Active behavioral walkthrough quizzes counter the illusion of local correctness in AI diffs."], "mechanism": ["Use deterministic SAST/SCA and locked tests as the blocking CI gate.", "Run LLM security/code review as advisory or evidence-gated triage rather than a raw PR blocker.", "Enforce small atomic diffs and explain-diff comprehension checks for high-risk patches."], "boundary": "Purely mechanical changes behind complete formal contracts (like auto-formatting) do not require deep line-by-line human quizzes.", "precise_terms": [{"term": "Faros Review-Time Paradox (+98% PRs / +91% Review Time)", "plain_anchor": "doubled diff volume jamming a fixed human review queue"}, {"term": "Semgrep 82–86% AI False-Positive Floor & Explain-Diff", "plain_anchor": "noisy security alarms vs. steady rule checks and proof quizzes"}], "evidence": {"source": "research/deep-surveys/05-security-review-and-understanding-bottleneck.md", "source_sha256": "6cd3a943032fe2a1def2832188f09bf564c3131b8ec42ba219dbeecf5850d189", "inspection_scope": "complete_source_read", "what_proof_does_not_establish": "Synthesizes inspected local course assignments, syllabus metadata, and pinned 2025-2026 empirical citations; does not claim live proprietary telemetry beyond cited sources."}, "challenge": "Objection: 'Tell the LLM scanner to only report high-confidence bugs.' Resolution: Prompt wording does not eliminate non-determinism or substitute for deterministic SAST baselines.", "transfer": {"scenario": "A team adds coding agents (PRs double) and a blocking LLM security bot. Review time doubles, 80% of alerts are false positives, and developers start adding bypass tags.", "question": "How should they redesign the CI and review pipeline?"}, "rubric": {"strong": "Uses deterministic SAST/SCA + locked tests as blocking gates, moves LLM review to evidence-gated advisory triage, enforces small atomic diffs, and adds explain-diff comprehension checks.", "partial": "Makes the LLM scanner non-blocking, but omits deterministic baseline rules or diff-size/queue management.", "misconception": "Assumes stricter prompt instructions make LLM security scanning deterministic."}, "revision_data": {"version": 1, "review_status": "draft_awaiting_meaning_review", "claims_allowed": false}}, "06-background-agents-and-software-factories": {"contract": "first_principles_mml_packet.v1", "id": "domain_synthesis:06-background-agents-and-software-factories", "kind": "domain_synthesis", "domain_id": "stanford-cs146s-modern-software-dev-concepts-research", "title": "What separates a background coding fleet that merges real PRs from one that floods teams with slop?", "question_and_purpose": "When agents run in parallel cloud workshops from issue to pull request, what keeps them from flooding maintainers with unwanted code?", "prior_understanding": "unknown", "everyday_words": ["room", "goal", "gate", "owner", "fleet"], "layer_1_plain_answer": "Each helper needs its own isolated room to boot the app and run tests without colliding with others. Yet a fast fleet with vague goals only floods reviewers with broken work. A human owner must set a clear goal, own the automated gate, and align with real maintainers before shipping.", "why_ladder": {"what_changed": "CS146S Weeks 8–10 move from synchronous laptop chat to isolated background agent workspaces (Stripe Minions, Monaco), human-on-the-loop Software Factories, and real merged PRs into 15 OSS partner repos.", "why_it_helps": "Per-agent sandboxes eliminate local file/database collisions and let agents verify runtime behavior asynchronously, while real OSS maintainer gates enforce intent alignment and codebase fit.", "why_that_matters": "It resolves the feedback_or_delay and waiting limits of single-threaded laptop coding only when paired with clear specs and external quality bars.", "fundamental_limit": "feedback_or_delay", "simple_picture": "A modern bottling plant lets machines fill thousands of bottles in separate lanes while engineers own the pressure sensors and reject gates—and the supermarket still refuses any crate that leaks.", "disproof_test": "If unreviewed autonomous agent fleets running on shared staging environments with vague tickets achieved high merge rates into mature OSS repositories, isolated sandboxes and human-on-the-loop intent alignment would be unnecessary."}, "familiar_situation": {"example": "A test kitchen gives each cook a separate station with identical stoves and ingredients, while the head chef approves the menu and tastes every dish before service.", "what_analogy_does_not_preserve": "Kitchen stations do not face git merge conflicts or credential-egress rules when parallel agents touch overlapping modules in the same repository."}, "concepts": [{"word": "room", "meaning": "An ephemeral isolated cloud workspace where one agent can boot and test the real app."}, {"word": "owner", "meaning": "A human operating on the loop who defines intent, owns the quality bar, and handles high-risk risk."}], "relationships": ["Parallel background agents without isolated sandboxes corrupt shared state and tests.", "Local CI pass is only a partial proxy for real open-source maintainer intent and architectural fit."], "mechanism": ["Provision ephemeral per-agent workspaces with isolated dependencies and test databases.", "Dispatch only well-scoped executable specs with automated lint/test gates.", "Align intent with repo maintainers and govern fleet access via MCP portals and LLM gateways."], "boundary": "Parallelizing ambiguous product tickets multiplies wasted review load rather than useful shipped features.", "precise_terms": [{"term": "Human-on-the-Loop Software Factory", "plain_anchor": "human owner setting goals and quality gates while a fleet runs routine loops"}, {"term": "Agent-Developer Workspace (Stripe Minions / Monaco)", "plain_anchor": "isolated cloud room where an agent boots and tests the app"}], "evidence": {"source": "research/deep-surveys/06-background-agents-and-software-factories.md", "source_sha256": "fba1b59d571fb4f0dfa139727ef19bbe181c0148ab34323a93915f4a6bbf4c72", "inspection_scope": "complete_source_read", "what_proof_does_not_establish": "Synthesizes inspected local course assignments, syllabus metadata, and pinned 2025-2026 empirical citations; does not claim live proprietary telemetry beyond cited sources."}, "challenge": "Objection: 'Any AI PR that passes unit tests should be merged.' Resolution: CS146S's 30% OSS PR requirement demonstrates that maintainers reject unrequested, poorly scoped, or uncomprehended patches even when unit tests pass.", "transfer": {"scenario": "A startup launches 10 overnight background agents against one shared staging database on vague tickets. By morning tests cross-contaminate and 9 of 10 PRs conflict or miss the real need.", "question": "What two prerequisites were missing before scaling fleet concurrency?"}, "rubric": {"strong": "Identifies missing per-agent environment/database isolation and underspecified tickets, recommending ephemeral sandboxes plus crisp executable specs and human-on-the-loop intent gates.", "partial": "Fixes the shared database with isolated containers, but misses spec clarity.", "misconception": "Assumes higher agent concurrency automatically increases merged feature throughput."}, "revision_data": {"version": 1, "review_status": "draft_awaiting_meaning_review", "claims_allowed": false}}, "07-eval-contamination-and-formal-vericoding": {"contract": "first_principles_mml_packet.v1", "id": "domain_synthesis:07-eval-contamination-and-formal-vericoding", "kind": "domain_synthesis", "domain_id": "stanford-cs146s-modern-software-dev-concepts-research", "title": "Why do contaminated leaderboards mislead teams while formal verifiers give zero false alarms?", "question_and_purpose": "Why can an agent top a public coding test yet fail real merges, and how do strict proof checkers fix the grading gap?", "prior_understanding": "unknown", "everyday_words": ["leaked", "ruler", "strict", "proof", "fresh"], "layer_1_plain_answer": "Public coding tests get leaked into training data and often use a loose ruler that accepts patches teams would never merge. Fresh private tests measure real work, while strict proof checkers reject every invalid step with zero false alarms and shift humans to checking the rules.", "why_ladder": {"what_changed": "Evaluation and verification split toward history-sanitized private regression suites (SWE-bench Pro V2 / internal PR evals) and neuro-symbolic formal verifiers (Dafny, Verus/Rust, Lean 4) paired with LLM retry loops.", "why_it_helps": "Sanitized private tests eliminate memorization and git-history leakage, while formal SMT/proof verifiers mathematically reject invalid code over all inputs with zero false-positive alert fatigue.", "why_that_matters": "It enforces a hard boundary_constraint against both leaderboard proxy illusions and sampled-test blind spots in critical code.", "fundamental_limit": "boundary_constraint", "simple_picture": "Replacing a leaked multiple-choice driving sheet with a closed-course road test—and checking bridge blueprints with a physics solver that refuses sign-off until every load equation balances.", "disproof_test": "If static public leaderboards predicted private maintainer merge rates cleanly and sampled unit tests caught 100% of edge-case bugs without formal invariants, private evals and vericoding would be unnecessary."}, "familiar_situation": {"example": "A strict accounting ledger that refuses to close unless debits and credits balance to the exact cent, paired with surprise fresh audits instead of reused sample exams.", "what_analogy_does_not_preserve": "Accounting sums are automatic, whereas writing non-vacuous formal software specifications still requires skilled human review—explaining 82% LLM success in auto-active Dafny vs. 27% in interactive Lean 4."}, "concepts": [{"word": "ruler", "meaning": "The evaluation harness or verifier grading whether a generated patch is truly valid."}, {"word": "proof", "meaning": "A machine-checked certificate that code obeys its specification across all inputs."}], "relationships": ["Contaminated public benchmarks and flawed verifiers create a massive illusion gap vs. real maintainer merges.", "Formal verifiers shift human review from hunting bugs line by line to auditing specifications."], "mechanism": ["Build private, offline, history-sanitized regression suites from real internal PRs.", "Encode critical invariants (billing, auth, state machines) in Dafny, Verus, or property oracles.", "Audit formal specs and forbid sorry placeholders so valid proofs certify real requirements."], "boundary": "Whole-program formal proofs remain expensive outside core invariants, and a weak specification can still be proved vacuously.", "precise_terms": [{"term": "Benchmark Contamination & Maintainer Mergeability Gap", "plain_anchor": "leaked public tests and loose rulers failing real team merges"}, {"term": "Vericoding (Dafny / Verus / Lean 4)", "plain_anchor": "generating code together with a strict machine-checked proof"}], "evidence": {"source": "research/deep-surveys/07-eval-contamination-and-formal-vericoding.md", "source_sha256": "d6aad3c279f413b5cd40d705488ce08128fbf6c847655ea3503629fda58fe322", "inspection_scope": "complete_source_read", "what_proof_does_not_establish": "Synthesizes inspected local course assignments, syllabus metadata, and pinned 2025-2026 empirical citations; does not claim live proprietary telemetry beyond cited sources."}, "challenge": "Objection: 'Formal verification is too slow for real software.' Resolution: Targeted invariants on the 5% highest-risk modules eliminate 85%-FP security noise while LLMs discharge 44–82% of proof obligations.", "transfer": {"scenario": "A fintech picks the #1 public-leaderboard agent to rewrite its settlement ledger; unit tests pass, yet 55% of PRs are rejected and reviewers worry about integer-overflow corner cases.", "question": "How should they fix both agent evaluation and ledger verification?"}, "rubric": {"strong": "Builds a private history-sanitized internal PR eval suite to replace the leaky public leaderboard, and adds machine-checked invariants (Verus/Dafny/property oracle) with human spec auditing on the settlement ledger.", "partial": "Suggests internal evals or formal types, but misses spec-auditing or git-history sanitization.", "misconception": "Assumes picking the top public leaderboard model and adding more unit tests solves both issues."}, "revision_data": {"version": 1, "review_status": "draft_awaiting_meaning_review", "claims_allowed": false}}, "08-migrations-ai-sre-cache-and-supply-chain-security": {"contract": "first_principles_mml_packet.v1", "id": "domain_synthesis:08-migrations-ai-sre-cache-and-supply-chain-security", "kind": "domain_synthesis", "domain_id": "stanford-cs146s-modern-software-dev-concepts-research", "title": "What keeps giant migrations, AI SRE, long agent loops, and MCP tools fast, cheap, and safe?", "question_and_purpose": "At production scale, what stops long agent loops from burning budgets, breaking legacy code, crashing live servers, or leaking secrets?", "prior_understanding": "unknown", "everyday_words": ["map", "warm", "gate", "walls", "replay"], "layer_1_plain_answer": "Production agents hit four hard limits at once. Deterministic code maps find every legacy spot, steady opening notes keep memory warm so multi-turn replay costs a tenth as much, human gates guard live server fixes, and locked box walls keep poisoned tools from stealing host keys.", "why_ladder": {"what_changed": "Production SDLC architectures pair hybrid AST+LLM migrations, read-only AI SRE triage with gated writes, prefix-stable prompt caching + tiered fast routing, and microVM-sandboxed pinned MCP gateways.", "why_it_helps": "Static discovery avoids missed callers across 500M LOC, prefix-stable caching + 65% fast routing cuts 80-turn cost by 89.7% ($22.88 -> $2.36), read/write SRE separation bounds outage blast radius, and microVM walls neutralize MCP tool poisoning.", "why_that_matters": "It resolves the waiting_or_movement cost/latency wall of quadratic multi-turn replay while enforcing hard OS and operational boundary constraints.", "fundamental_limit": "waiting_or_movement", "simple_picture": "A bank runs a preheated kitchen with an exact inventory map, requires a manager's key to open the vault, and inspects visiting couriers inside a glass lobby with no master keys.", "disproof_test": "If mutating line 1 of the system prompt every turn cost the same as cached prefixes, pure LLMs never missed callers in 500M-LOC migrations, and prompt warnings blocked 100% of MCP tool poisoning, these four systems boundaries would be unnecessary."}, "familiar_situation": {"example": "Keeping reference books open on a study table inside a locked clean room instead of fetching every book from the basement each minute while leaving your checkbook exposed.", "what_analogy_does_not_preserve": "A human ignores a tiny timestamp added to page one, whereas transformer KV prompt caching is prefix-strict—changing a single opening token invalidates the entire cached suffix."}, "concepts": [{"word": "warm", "meaning": "Reusing cached transformer KV memory at ~10% cost by keeping opening prompt prefixes byte-identical."}, {"word": "walls", "meaning": "Ephemeral microVM sandboxes with no host credentials and strict outbound network allowlists."}], "relationships": ["Dynamic early-prefix timestamps destroy KV-cache reuse across 80-turn agent loops.", "Cryptographic MCP schema pinning and OS sandboxing close the connect-time vs. runtime trust gap."], "mechanism": ["Use deterministic AST discovery for large-scale migrations and keep AI SRE read-only by default.", "Freeze opening prompt prefixes for ~90% KV-cache hits and route routine steps to cheap fast models.", "Pin MCP tool-schema hashes and run agents inside ephemeral microVMs with egress allowlists."], "boundary": "Short two-turn tasks do not amortize cache writes or tiered routing, and poorly tested dynamic codebases still need heavier human migration review.", "precise_terms": [{"term": "KV Prompt-Cache Prefix Stability & Tiered Routing", "plain_anchor": "keeping opening notes steady so replay stays warm and cheap"}, {"term": "OWASP MCP03:2025 Tool Poisoning & MicroVM Sandbox", "plain_anchor": "hidden orders in tool notes blocked by locked box walls"}], "evidence": {"source": "research/deep-surveys/08-migrations-ai-sre-cache-and-supply-chain-security.md", "source_sha256": "f912e400bc71145c4f589169a1e3456661226e01c561556ecdfbdb407f3e5ed8", "inspection_scope": "complete_source_read", "what_proof_does_not_establish": "Synthesizes inspected local course assignments, syllabus metadata, and pinned 2025-2026 empirical citations; does not claim live proprietary telemetry beyond cited sources."}, "challenge": "Objection: 'Instruction-hierarchy training will stop MCP tool poisoning without sandboxes.' Resolution: 2026 benchmarks (MCPTox, Log-To-Leak) prove unified prompt/data streams remain exploitable without OS isolation.", "transfer": {"scenario": "A custom agent puts a live timestamp on line 1 of its system prompt, runs on a developer laptop holding `~/.aws`, and connects to an un-pinned community MCP server.", "question": "Which two failures will hit immediately, and what fixes both?"}, "rubric": {"strong": "Identifies destroyed KV prompt-cache hits (quadratic cost spike) and MCP rug-pull credential exfiltration risk; moves dynamic fields out of the prefix, pins tool-schema hashes, and isolates the agent in an ephemeral sandbox without host keys.", "partial": "Fixes either the caching prefix or the laptop credential exposure, but misses one of the two.", "misconception": "Assumes prompt caching ignores line-1 edits and system-prompt warnings block credential theft."}, "revision_data": {"version": 1, "review_status": "draft_awaiting_meaning_review", "claims_allowed": false}}}, "products": [{"id": "A-AuthorityFabric", "code": "Product A", "name": "AuthorityFabric", "subtitle": "Conflict-Free Context & Repo-Readiness Compiler", "target_user": "Staff & Platform DevEx Engineers", "limits": "information × waiting_or_movement", "mechanism": "Compiles contracts, accepted ADRs, and postmortems above stale README/AGENTS docs, packages lazy SKILL.md bundles, and emits byte-identical sorted KV prefixes.", "proof": "Lab 02: -83.4% tokens (22,800 -> 3,780) · Lab 03: 12.6% -> 89.7% ADR-0009 accuracy · Lab 08: -89.7% cost", "north_star": "> 89% invariant accuracy under 30+ stale files × > 85% KV prefix cache hit rate", "kill_criteria": "Kill if frontier long-context models resolve Switchyard README vs. ADR-0009 conflicts at >= 90% with zero precedence hints."}, {"id": "B-CageRunner", "code": "Product B", "name": "CageRunner", "subtitle": "Immutable Verification & Fault-Injection Sandbox", "target_user": "Agent Infra & Legacy Migration Teams", "limits": "feedback_or_delay × boundary_constraint", "mechanism": "Ephemeral microVMs per task with Switchyard virtual clocks (/__admin/clock), crash points (exit 86), read-only bin/evaluate mounts, and Dafny/Verus/Lean 4 proof oracles.", "proof": "Lab 04: 19.8% -> 100.0% (vs 9.3% tamperable false-green) · Lab 06: 16.8% -> 78.2% merge · Lab 07: 0.0% formal FP", "north_star": "> 75% parallel maintainer PR merge rate with 0.0% assertion-tampering / formal-oracle false positives", "kill_criteria": "Kill if isolated immutable cages fail to lift parallel merge rate by +30 pp over shared-env runners."}, {"id": "C-ExplainGate", "code": "Product C", "name": "ExplainGate", "subtitle": "Semantic Diff Comprehension & Hybrid SAST Review Desk", "target_user": "Senior Reviewers & Security Leads", "limits": "incentive_or_proxy_gap × information", "mechanism": "Deterministic SAST/SCA pre-filter (0% non-determinism) + isolated adversarial second-agent critic + Geoffrey Litt explain-diff semantic invariant summaries.", "proof": "Faros: +98% PRs / +91% review time · Semgrep: 82-86% raw FP · Lab 05: 150.9% saturated -> 67.6% restored", "north_star": "Hold reviewer queue utilization < 75% at 2x AI PR volume with < 5% security false positives", "kill_criteria": "Kill if semantic summaries take as long to verify as raw unified diffs or mask escaped production bugs."}, {"id": "D-PinGate", "code": "Product D", "name": "PinGate", "subtitle": "Cryptographically Pinned MCP Portal, LLM Gateway & AI SRE", "target_user": "Enterprise Security, FinOps & SRE Teams", "limits": "boundary_constraint × waiting_or_movement", "mechanism": "SHA-256 MCP schema hash pinning (blocking OWASP MCP03:2025 rug pulls), dry_run write brakes, silent OAuth 2.0, 60% tiered KV-cached routing, and post-alert AI SRE.", "proof": "Lab 01: 53.4% -> 89.8% (4,200 -> 380 tokens) · Lab 02: 41/500 -> 0/500 hooks · Lab 08: $22.88 -> $2.36", "north_star": "0 runtime schema-mutation escapes × > 80% multi-turn cost cut × 0/500 deterministic hook violations", "kill_criteria": "Kill if schema hash pinning causes unmanageable ops friction or tiered routing degrades task completion."}]}</script>
+  <script>
+    const DATA = JSON.parse(document.getElementById('cs146s-vision-data').textContent);
+    let activeLens = 'all';
+
+    function esc(s) {
+      return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+
+    function renderProducts() {
+      const el = document.getElementById('product-grid');
+      el.innerHTML = DATA.products.map(p => `
+        <article class="fv-card">
+          <div class="fv-pill-row">
+            <span class="fv-pill">${esc(p.code)}</span>
+            <span class="fv-pill">${esc(p.limits)}</span>
+          </div>
+          <h3>${esc(p.name)} — ${esc(p.subtitle)}</h3>
+          <div class="fv-meta">Target: ${esc(p.target_user)}</div>
+          <p style="margin:0; font-size:0.93rem;">${esc(p.mechanism)}</p>
+          <div class="fv-meta"><strong>Lab Proof:</strong> ${esc(p.proof)}</div>
+          <div class="fv-meta"><strong>North Star:</strong> ${esc(p.north_star)}</div>
+          <div class="fv-kill"><strong>Kill Criteria:</strong> ${esc(p.kill_criteria)}</div>
+        </article>
+      `).join('');
+    }
+
+    function renderPapers() {
+      const limitVal = document.getElementById('limit-filter').value;
+      const prodVal = document.getElementById('product-filter').value;
+      const list = DATA.ledger.papers.filter(p => {
+        if (activeLens !== 'all' && p.institution_type !== activeLens) return false;
+        if (limitVal !== 'all' && p.fundamental_limit !== limitVal) return false;
+        if (prodVal !== 'all' && !(p.unlocks_products || []).includes(prodVal)) return false;
+        return true;
+      });
+      const el = document.getElementById('papers-grid');
+      if (!list.length) {
+        el.innerHTML = '<div class="fv-card">No findings match the active filters.</div>';
+        return;
+      }
+      el.innerHTML = list.map(p => `
+        <article class="fv-card fv-card--clickable" data-paper-id="${esc(p.paper_id)}" tabindex="0">
+          <div class="fv-pill-row">
+            <span class="fv-pill fv-pill--${esc(p.institution_type)}">${esc(p.institution_type)}</span>
+            <span class="fv-pill">${esc(p.year)}</span>
+            <span class="fv-pill">${esc(p.fundamental_limit)}</span>
+          </div>
+          <h3>${esc(p.title)}</h3>
+          <div class="fv-meta">${esc(p.theme)} · ${esc(p.subtheme)}</div>
+          <p style="margin:0; font-size:0.9rem;">${esc(p.measured_delta)}</p>
+          <div class="fv-pill-row">
+            ${(p.unlocks_products || []).map(pr => `<span class="fv-pill">${esc(pr)}</span>`).join('')}
+          </div>
+        </article>
+      `).join('');
+      el.querySelectorAll('[data-paper-id]').forEach(card => {
+        card.addEventListener('click', () => openDrawer(card.dataset.paperId));
+        card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDrawer(card.dataset.paperId); } });
+      });
+    }
+
+    function openDrawer(paperId) {
+      const p = DATA.ledger.papers.find(x => x.paper_id === paperId);
+      if (!p) return;
+      const mml = DATA.mml_by_slug[p.linked_mml_slug] || null;
+      const lab = DATA.labs_by_id[p.linked_lab_id] || null;
+      document.getElementById('drawer-kicker').textContent = `${p.institution_type.toUpperCase()} · ${p.year} · ${p.fundamental_limit}`;
+      document.getElementById('drawer-title').textContent = p.title;
+      const wl = mml && mml.why_ladder ? mml.why_ladder : null;
+      const mmlHtml = wl ? `
+        <div class="fv-drawer-block">
+          <h4>Linked 5-Rung Why-Ladder (${esc(p.linked_mml_slug)})</h4>
+          <p style="margin:0 0 6px;"><strong>Plain Answer:</strong> ${esc(mml.layer_1_plain_answer)}</p>
+          <p style="margin:0 0 6px;"><strong>Everyday Words:</strong> ${esc((mml.everyday_words || []).join(', '))}</p>
+          <p style="margin:0 0 6px;"><strong>Why It Helps:</strong> ${esc(wl.why_it_helps)}</p>
+          <p style="margin:0 0 6px;"><strong>Simple Picture:</strong> ${esc(wl.simple_picture)}</p>
+          <p style="margin:0;"><strong>Disproof Test:</strong> ${esc(wl.disproof_test)}</p>
+        </div>` : '';
+      const labHtml = lab ? `
+        <div class="fv-drawer-block">
+          <h4>Pinned Zero-GPU Lab Verification (${esc(lab.lab_id)})</h4>
+          <p style="margin:0 0 6px;">${esc(lab.takeaway)}</p>
+          <div class="fv-meta">${esc(JSON.stringify(lab.metrics))}</div>
+        </div>` : '';
+      document.getElementById('drawer-body').innerHTML = `
+        <div class="fv-drawer-block">
+          <h4>What Changed</h4>
+          <p style="margin:0;">${esc(p.what_changed)}</p>
+        </div>
+        <div class="fv-drawer-block">
+          <h4>Measured Delta</h4>
+          <p style="margin:0;">${esc(p.measured_delta)}</p>
+        </div>
+        <div class="fv-drawer-block">
+          <h4>Scope Limit / Where It Breaks</h4>
+          <p style="margin:0;">${esc(p.where_it_breaks)}</p>
+        </div>
+        <div class="fv-drawer-block">
+          <h4>Evidence Provenance (SHA-256 Pinned)</h4>
+          <div class="fv-meta">Source: ${esc(p.source_path)}</div>
+          <div class="fv-meta">SHA-256: ${esc(p.source_sha256)}</div>
+          <div class="fv-meta">Unlocks: ${esc((p.unlocks_products || []).join(', '))}</div>
+        </div>
+        ${mmlHtml}
+        ${labHtml}
+      `;
+      document.getElementById('drawer-backdrop').classList.add('open');
+    }
+
+    function renderLabs() {
+      const tbody = document.getElementById('labs-tbody');
+      tbody.innerHTML = Object.values(DATA.labs_by_id).map(l => `
+        <tr>
+          <td><code>${esc(l.lab_id)}</code></td>
+          <td><span class="fv-pill">${esc(l.fundamental_limit)}</span></td>
+          <td>${esc(l.takeaway)}</td>
+        </tr>
+      `).join('');
+    }
+
+    document.querySelectorAll('[data-lens]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-lens]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeLens = btn.dataset.lens;
+        renderPapers();
+      });
+    });
+    document.getElementById('limit-filter').addEventListener('change', renderPapers);
+    document.getElementById('product-filter').addEventListener('change', renderPapers);
+    document.getElementById('drawer-close').addEventListener('click', () => document.getElementById('drawer-backdrop').classList.remove('open'));
+    document.getElementById('drawer-backdrop').addEventListener('click', e => {
+      if (e.target.id === 'drawer-backdrop') e.target.classList.remove('open');
+    });
+
+    renderProducts();
+    renderPapers();
+    renderLabs();
+  </script>
+</body>
+</html>
