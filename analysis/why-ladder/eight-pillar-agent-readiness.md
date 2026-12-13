@@ -12,7 +12,7 @@
 
 ## 5-Rung Why-Ladder
 
-1. **What changed:** Week 5 (with guest Eno Reyes, CTO of Factory) audits real open-source repos across eight readiness pillars (Style & Validation, Build System, Testing, Documentation, Dev Environment, Code Quality, Observability, Security & Governance) and requires comparing three diverse repos to find the cheapest high-leverage fix and critique where the scoring framework itself falls short.
+1. **What changed:** Week 5 (with guest Eno Reyes, CTO of Factory) audits real open-source repos across eight readiness pillars (Style & Validation, Build System, Testing, Documentation, Dev Environment, Code Quality, Observability, Security & Governance) and requires comparing three diverse repos to find the cheapest high-impact fix and critique where the scoring framework itself falls short.
 2. **Why it helps:** Most coding-agent failures blamed on 'weak models' are actually missing repository feedback loops—broken local builds, missing fast tests, or undocumented environment setup—so auditing repo infrastructure fixes root causes for every agent and human simultaneously.
 3. **Why that matters (`feedback_or_delay` limit):** It attacks the feedback_or_delay limit at the codebase level: an agent cannot self-correct if running a build or unit test takes 20 minutes or fails due to undocumented local dependencies.
 4. **Simple picture:** Before blaming a new chef for slow meals, you inspect the kitchen and find dull knives, unlabeled spice jars, and an oven with no temperature gauge.
@@ -34,7 +34,7 @@
 
 ### Transfer Rubric
 
-- **Strong:** Prioritizes restoring fast local build/test feedback loops on the monolith as the cheapest high-leverage fix, compares patterns across all three repos, and explicitly critiques why the generic checklist misweighted Kubernetes dashboards for a small CLI.
+- **Strong:** Prioritizes restoring fast local build/test feedback loops on the monolith as the cheapest high-impact fix, compares patterns across all three repos, and explicitly critiques why the generic checklist misweighted Kubernetes dashboards for a small CLI.
 - **Partial:** Chooses local tests over dashboards, but does not explain why automated readiness frameworks mis-score different repo archetypes.
 - **Misconception:** Follows the automated readiness tool's top remediation item mechanically to maximize the numerical score.
 
@@ -43,7 +43,7 @@
 | Formal term | Everyday anchor |
 |---|---|
 | **Eight-Pillar Agent Readiness Framework** | Factory's 60+ criterion audit across Style & Validation, Build System, Testing, Documentation, Dev Environment, Code Quality, Observability, and Security & Governance. |
-| **Cheapest High-Leverage Fix** | The smallest repository change (usually fast deterministic tests or reproducible build commands) that unlocks the biggest jump in agent self-correction. |
+| **Cheapest High-Impact Fix** | The smallest repository change (usually fast deterministic tests or reproducible build commands) that allows the biggest jump in agent self-correction. |
 
 ### Evidence Boundaries
 
@@ -51,4 +51,4 @@
 - **Verification script:** `none`
 - **Source spans:**
   - week5/assignment.md lines 15-28: Eight pillars and 60+ criteria evaluated across three contrasting OSS repos via Factory's readiness report.
-  - week5/assignment.md lines 41-48: Explicit requirement to identify the cheapest high-leverage fix, critique where the framework falls short, and scope claims to a 3-repo sample.
+  - week5/assignment.md lines 41-48: Explicit requirement to identify the cheapest high-impact fix, critique where the framework falls short, and scope claims to a 3-repo sample.

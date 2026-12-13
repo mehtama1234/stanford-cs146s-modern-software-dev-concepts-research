@@ -42,10 +42,10 @@
   ],
   "mechanism": [
     "Write a concise ~1-page AGENTS.md with exact copy-pasteable build, test, and lint commands.",
-    "Audit repo readiness to pick the cheapest high-leverage fix (usually fast local test execution).",
+    "Audit repo readiness to pick the cheapest high-impact fix (usually fast local test execution).",
     "Wrap the agent in an immutable scenario harness that blocks assertion tampering."
   ],
-  "boundary": "Automated readiness checklists can misweight enterprise observability on tiny CLI libraries; human judgment is still required to choose the highest-leverage fix.",
+  "boundary": "Automated readiness checklists can misweight enterprise observability on tiny CLI libraries; human judgment is still required to choose the highest-impact fix.",
   "precise_terms": [
     {
       "term": "Loop Engineering (Immutable Feedback Cage)",

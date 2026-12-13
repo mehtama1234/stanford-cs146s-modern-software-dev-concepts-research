@@ -10,7 +10,7 @@
   "review_status": "draft_awaiting_meaning_review",
   "claims_allowed": false,
   "why_ladder": {
-    "what_changed": "Week 5 (with guest Eno Reyes, CTO of Factory) audits real open-source repos across eight readiness pillars (Style & Validation, Build System, Testing, Documentation, Dev Environment, Code Quality, Observability, Security & Governance) and requires comparing three diverse repos to find the cheapest high-leverage fix and critique where the scoring framework itself falls short.",
+    "what_changed": "Week 5 (with guest Eno Reyes, CTO of Factory) audits real open-source repos across eight readiness pillars (Style & Validation, Build System, Testing, Documentation, Dev Environment, Code Quality, Observability, Security & Governance) and requires comparing three diverse repos to find the cheapest high-impact fix and critique where the scoring framework itself falls short.",
     "why_it_helps": "Most coding-agent failures blamed on 'weak models' are actually missing repository feedback loops—broken local builds, missing fast tests, or undocumented environment setup—so auditing repo infrastructure fixes root causes for every agent and human simultaneously.",
     "why_that_matters": "It attacks the feedback_or_delay limit at the codebase level: an agent cannot self-correct if running a build or unit test takes 20 minutes or fails due to undocumented local dependencies.",
     "fundamental_limit": "feedback_or_delay",
@@ -35,7 +35,7 @@
       "same_mechanism_note": "Both cases hit the feedback_or_delay limit while exposing checklist proxy gaps: restoring fast local test execution gives immediate feedback on every edit, whereas blindly chasing the checklist's top generic item wastes effort."
     },
     "rubric": {
-      "strong": "Prioritizes restoring fast local build/test feedback loops on the monolith as the cheapest high-leverage fix, compares patterns across all three repos, and explicitly critiques why the generic checklist misweighted Kubernetes dashboards for a small CLI.",
+      "strong": "Prioritizes restoring fast local build/test feedback loops on the monolith as the cheapest high-impact fix, compares patterns across all three repos, and explicitly critiques why the generic checklist misweighted Kubernetes dashboards for a small CLI.",
       "partial": "Chooses local tests over dashboards, but does not explain why automated readiness frameworks mis-score different repo archetypes.",
       "misconception": "Follows the automated readiness tool's top remediation item mechanically to maximize the numerical score."
     },
@@ -45,14 +45,14 @@
         "plain_meaning": "Factory's 60+ criterion audit across Style & Validation, Build System, Testing, Documentation, Dev Environment, Code Quality, Observability, and Security & Governance."
       },
       {
-        "term": "Cheapest High-Leverage Fix",
-        "plain_meaning": "The smallest repository change (usually fast deterministic tests or reproducible build commands) that unlocks the biggest jump in agent self-correction."
+        "term": "Cheapest High-Impact Fix",
+        "plain_meaning": "The smallest repository change (usually fast deterministic tests or reproducible build commands) that allows the biggest jump in agent self-correction."
       }
     ],
     "evidence": {
       "source_spans": [
         "week5/assignment.md lines 15-28: Eight pillars and 60+ criteria evaluated across three contrasting OSS repos via Factory's readiness report.",
-        "week5/assignment.md lines 41-48: Explicit requirement to identify the cheapest high-leverage fix, critique where the framework falls short, and scope claims to a 3-repo sample."
+        "week5/assignment.md lines 41-48: Explicit requirement to identify the cheapest high-impact fix, critique where the framework falls short, and scope claims to a 3-repo sample."
       ],
       "evidence_boundaries": "Verified directly from Fall 2026 Week 5 assignment specification; does not assume Factory's weights are optimal for all repository types.",
       "verification_script": "none"
