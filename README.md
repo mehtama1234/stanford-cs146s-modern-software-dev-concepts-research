@@ -4,13 +4,12 @@ Evidence-pinned, plain-language & first-principles concept research for **Stanfo
 
 ## What Is Inside
 
-- **Pinned Primary Sources (`raw-material/`):** 29 upstream files from `mihail911/modern-software-dev-assignments` (`master` Fall 2026 `week1`–`week6` including Switchyard's conflicting-authority codebase, plus `fall2025` `week1`–`week8`) and structured syllabus/reading references, SHA-256 indexed in `raw-material/source-manifest.json`.
-- **Course Survey & Taxonomy (`analysis/survey/`):**
-  - `syllabus-evolution-2025-vs-2026.md`: Week-by-week diff separating durable engineering mechanisms from fast-aging tools, plus companion-course comparison (Stanford CS329A, CS329Z, CMU 11-768).
-  - `theme-subtheme-taxonomy.json`: 5 durable themes × 15 subthemes mapped to the 6 fundamental limits.
-- **15 First-Principles Concept Packets (`analysis/why-ladder/`):** Strict 5-Rung Why-Ladder + 3-Layer MML plain-language packets validated by `scripts/why_ladder.py` (`review_status: "draft_awaiting_meaning_review"`, `claims_allowed: false` until human Meaning Review).
-- **4 Zero-GPU Deterministic Verification Labs (`experiments/run_all.py`):** Pure-Python simulations measuring authority-conflict decay, MCP tool-surface vs. lazy skill token overhead, high-false-positive security/review queues, and loop-engineering verifier cages (`experiments/results/summary.json`).
-- **Signal Desk Editorial Reader (`site/`):** Static HTML site built on the vendored board kit (`kit/`) with automated Playwright desktop + mobile (light & dark) layout checks.
+- **Master SOTA Landscape Map ([`analysis/survey/SOTA-LANDSCAPE-MAP.md`](analysis/survey/SOTA-LANDSCAPE-MAP.md)):** End-to-end map of **6 themes × 21 subtopics → open research problems → 6 fundamental limits → SOTA solution approaches (Academia · Industrial Lab · Industry) → verified lab proofs → ForgeOS Products A–D**.
+- **Pinned Primary Sources (`raw-material/` & `papers/`):** 29 upstream files from `mihail911/modern-software-dev-assignments` (including Switchyard's conflicting-authority codebase) + **16 SHA-256 pinned empirical papers & studies** in [`papers/findings-ledger.json`](papers/findings-ledger.json) and [`papers/CATALOG.md`](papers/CATALOG.md).
+- **8 Expanded Deep Surveys & 21 Why-Ladder Briefs:** `research/deep-surveys/` (9,826 words across 8 canonical pillars), `mml/` (8 validated 5-Rung Why-Ladder + 3-Layer MML packets), and `analysis/why-ladder/` (21 fine-grained briefs, 15,884 words) — all held at `review_status: "draft_awaiting_meaning_review"` and `claims_allowed: false` until human Meaning Review.
+- **8 Deterministic Zero-GPU Verification Labs (`labs/run_all_labs.py`):** Pure-Python simulations verifying tool ergonomics, lazy skills & hooks, Switchyard authority maps, immutable verification cages, review queue saturation, parallel background sandboxes, eval contamination & formal oracles, and `O(T²)` KV cache economics (`data/exports/lab-verification-results.json`, 8/8 PASS).
+- **ForgeOS Platform Visionary (`vision/`):** [`NORTH-STAR-VISION.md`](vision/NORTH-STAR-VISION.md), [`PRODUCTS-A-B-C-D-SPECS.md`](vision/PRODUCTS-A-B-C-D-SPECS.md) (`AuthorityFabric`, `CageRunner`, `ExplainGate`, `PinGate`), [`SYSTEM-DESIGN-ARCHITECTURE.md`](vision/SYSTEM-DESIGN-ARCHITECTURE.md), and fail-closed [`verify_claims_gate.py`](vision/verify_claims_gate.py).
+- **8-Unit Illustrated `signal-desk-ui` Website & 5-Tab Course Studio (`site/`):** Zero-strict-error illustrated editorial reader (`site/index.html`, `site/unit-1.html`..`unit-8.html`, `site/sources.html`) + interactive 5-Tab Course Studio (`site/studio.html` with live browser sliders, `⌘K`, Traceability Drawer, Meaning Review queue, and 6-slide Executive Deck).
 
 ## Repeatable Workflow
 
