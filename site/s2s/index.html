@@ -109,10 +109,13 @@
 </svg>
       <div class="figfoot">
         <p class="cap">Click any layer or product tower in the scale model to inspect its underlying evidence, causal mechanics, or Meaning Review queue. The Meaning Review Gate is highlighted in rust: no draft ships as an approved claim without human sign-off.</p>
+        
         <div class="btn-row">
           <a class="cta rust" href="app.html">Open Review Queue (8)</a>
           <a class="cta ghost" href="evidence.html">Inspect Evidence (16)</a>
           <a class="cta ghost" href="deck.html">Executive Deck</a>
+          <button class="cta ghost" id="copy-handoff" type="button" data-b64="eyJmdW5kYW1lbnRhbF9saW1pdCI6ImZlZWRiYWNrX29yX2RlbGF5IiwibWF4X2J1ZGdldF91c2QiOjI1LjAsIm1heF9sYXRlbmN5X21zIjo1MDAwLCJtaXNzaW9uX2lkIjoibWlzc2lvbi1mb3JnZW9zLXMycyIsIm9iamVjdGl2ZSI6IkFjcm9zcyBTdGFuZm9yZCBDUzE0NlMgKEZhbGwgMjAyNSBcdTIxOTIgRmFsbCAyMDI2KSBhbmQgdGhlIDE2IHByaW1hcnkgc3R1ZGllcyBwaW5uZWQgaW4gcGFwZXJzL2ZpbmRpbmdzLWxlZGdlci5qc29uLCBvbmUgc3RydWN0dXJhbCBsYXcgcmVwZWF0cyBhdCBldmVyeSBsYXllciBvZiBtb2Rlcm4gc29mdHdhcmUgZW5naW5lZXJpbmc6IHJhdyBjb2RlIGdlbmVyYXRpb24gaXMgbm8gbG9uZ2VyIHRoZSBib3R0bGVuZWNrXHUyMDE0dmVyaWYiLCJwYXlsb2FkX3NoYTI1NiI6IjliNDFmZTkxZWM4MTUxYWEzYTdmODc1NGUwZTExMGU0NzJlMjU3N2E1MmJmNjI5ZmE3M2I0NjllYmIzOGM1NjciLCJzY2hlbWFfdmVyc2lvbiI6Im1pc3Npb24tc3BlYy1oYW5kb2ZmLnYxIiwic291cmNlX3BhdGgiOiJwYXBlcnMvZmluZGluZ3MtbGVkZ2VyLmpzb24iLCJzb3VyY2VfcmVwbyI6InN0YW5mb3JkLWNzMTQ2cy1tb2Rlcm4tc29mdHdhcmUtZGV2LWNvbmNlcHRzLXJlc2VhcmNoIiwic291cmNlX3NoYTI1NiI6IjNjNWQyMWQ2MDdmM2UzYjVmZGFiMWU1NGU5YTc2M2FmNjFiMmMxMzBlOWNjZmE1MjE4YjFmOGE3YTcwMjM4MWIiLCJ0YXJnZXRfcHJvZHVjdCI6ImZvcmdlcHJvb2YifQ==" title="Copy SHA-256 signed MissionSpecHandoff token for Agent OS (forgeproof)">Copy MissionSpec (?handoff_b64=)</button>
+          <a class="cta ghost" href="mission-handoff.json">MissionSpec JSON</a>
         </div>
       </div>
     </div>
@@ -140,6 +143,22 @@
   </div>
 </footer>
 <script src="kit/s2s-platform.js" defer></script>
-
+<script>
+(function(){
+  const btn = document.getElementById("copy-handoff");
+  if (!btn) return;
+  btn.addEventListener("click", async () => {
+    const tok = btn.getAttribute("data-b64") || "";
+    try {
+      await navigator.clipboard.writeText("?handoff_b64=" + tok);
+      const prev = btn.textContent;
+      btn.textContent = "Copied ?handoff_b64= ✓";
+      setTimeout(() => { btn.textContent = prev; }, 1800);
+    } catch {
+      window.location.href = "mission-handoff.json";
+    }
+  });
+})();
+</script>
 </body>
 </html>

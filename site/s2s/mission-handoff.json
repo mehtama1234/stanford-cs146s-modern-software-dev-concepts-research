@@ -1,0 +1,18 @@
+{
+  "handoff": {
+    "schema_version": "mission-spec-handoff.v1",
+    "mission_id": "mission-forgeos-s2s",
+    "source_repo": "stanford-cs146s-modern-software-dev-concepts-research",
+    "source_path": "papers/findings-ledger.json",
+    "source_sha256": "3c5d21d607f3e3b5fdab1e54e9a763af61b2c130e9ccfa5218b1f8a7a702381b",
+    "target_product": "forgeproof",
+    "fundamental_limit": "feedback_or_delay",
+    "objective": "Across Stanford CS146S (Fall 2025 \u2192 Fall 2026) and the 16 primary studies pinned in papers/findings-ledger.json, one structural law repeats at every layer of modern software engineering: raw code generation is no longer the bottleneck\u2014verif",
+    "max_budget_usd": 25.0,
+    "max_latency_ms": 5000,
+    "payload_sha256": "9b41fe91ec8151aa3a7f8754e0e110e472e2577a52bf629fa73b469ebb38c567"
+  },
+  "handoff_b64": "eyJmdW5kYW1lbnRhbF9saW1pdCI6ImZlZWRiYWNrX29yX2RlbGF5IiwibWF4X2J1ZGdldF91c2QiOjI1LjAsIm1heF9sYXRlbmN5X21zIjo1MDAwLCJtaXNzaW9uX2lkIjoibWlzc2lvbi1mb3JnZW9zLXMycyIsIm9iamVjdGl2ZSI6IkFjcm9zcyBTdGFuZm9yZCBDUzE0NlMgKEZhbGwgMjAyNSBcdTIxOTIgRmFsbCAyMDI2KSBhbmQgdGhlIDE2IHByaW1hcnkgc3R1ZGllcyBwaW5uZWQgaW4gcGFwZXJzL2ZpbmRpbmdzLWxlZGdlci5qc29uLCBvbmUgc3RydWN0dXJhbCBsYXcgcmVwZWF0cyBhdCBldmVyeSBsYXllciBvZiBtb2Rlcm4gc29mdHdhcmUgZW5naW5lZXJpbmc6IHJhdyBjb2RlIGdlbmVyYXRpb24gaXMgbm8gbG9uZ2VyIHRoZSBib3R0bGVuZWNrXHUyMDE0dmVyaWYiLCJwYXlsb2FkX3NoYTI1NiI6IjliNDFmZTkxZWM4MTUxYWEzYTdmODc1NGUwZTExMGU0NzJlMjU3N2E1MmJmNjI5ZmE3M2I0NjllYmIzOGM1NjciLCJzY2hlbWFfdmVyc2lvbiI6Im1pc3Npb24tc3BlYy1oYW5kb2ZmLnYxIiwic291cmNlX3BhdGgiOiJwYXBlcnMvZmluZGluZ3MtbGVkZ2VyLmpzb24iLCJzb3VyY2VfcmVwbyI6InN0YW5mb3JkLWNzMTQ2cy1tb2Rlcm4tc29mdHdhcmUtZGV2LWNvbmNlcHRzLXJlc2VhcmNoIiwic291cmNlX3NoYTI1NiI6IjNjNWQyMWQ2MDdmM2UzYjVmZGFiMWU1NGU5YTc2M2FmNjFiMmMxMzBlOWNjZmE1MjE4YjFmOGE3YTcwMjM4MWIiLCJ0YXJnZXRfcHJvZHVjdCI6ImZvcmdlcHJvb2YifQ==",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false
+}
