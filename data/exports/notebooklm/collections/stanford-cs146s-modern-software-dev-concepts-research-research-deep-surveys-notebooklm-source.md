@@ -1,6 +1,6 @@
 # stanford-cs146s-modern-software-dev-concepts-research — Collection: research-deep-surveys
 
-> Auto-compiled by Signal-Desk Backfill Engine (`2026-12-07`) | Files: 8
+> Auto-compiled by Signal-Desk Backfill Engine (`2026-12-13`) | Files: 8
 
 ## Source: `research/deep-surveys/01-agent-harness-trace-and-tools.md`
 

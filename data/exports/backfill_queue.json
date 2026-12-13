@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-07T22:09:28+00:00",
+  "generated_at": "2026-12-13T06:44:13+00:00",
   "domain_id": "stanford-cs146s-modern-software-dev-concepts-research",
   "source_type": "course",
   "drive_subfolder": "stanford-cs146s-modern-software-dev-concepts-research",
   "files_scanned": 62,
   "new_files": 0,
-  "changed_files": 0,
-  "unchanged_files": 62,
+  "changed_files": 1,
+  "unchanged_files": 61,
   "existing_mml_packets": 8,
   "cluster_count": 3,
   "wave_size": 4,
@@ -14,13 +14,53 @@
     {
       "wave": 1,
       "clusters": [
-        "raw-material",
         "analysis",
+        "raw-material",
         "research-deep-surveys"
       ]
     }
   ],
   "clusters": [
+    {
+      "cluster": "analysis",
+      "file_count": 23,
+      "new_or_changed": 1,
+      "total_kb": 122.6,
+      "has_mml_packet": false,
+      "needs_action": true,
+      "sample_files": [
+        "analysis/survey/syllabus-evolution-2025-vs-2026.md",
+        "analysis/why-ladder/INDEX.md",
+        "analysis/why-ladder/agent-skills-vs-mcp-progressive-disclosure.md",
+        "analysis/why-ladder/agentic-code-review-faros-paradox.md",
+        "analysis/why-ladder/agentic-supply-chain-sandboxing-governance.md"
+      ],
+      "all_files": [
+        "analysis/survey/syllabus-evolution-2025-vs-2026.md",
+        "analysis/why-ladder/INDEX.md",
+        "analysis/why-ladder/agent-skills-vs-mcp-progressive-disclosure.md",
+        "analysis/why-ladder/agentic-code-review-faros-paradox.md",
+        "analysis/why-ladder/agentic-supply-chain-sandboxing-governance.md",
+        "analysis/why-ladder/ai-security-scanning-false-positive-trap.md",
+        "analysis/why-ladder/authority-maps-and-stale-doc-conflicts.md",
+        "analysis/why-ladder/coding-agent-inference-cache-speculative-economics.md",
+        "analysis/why-ladder/coding-agent-loop-and-trace-dissection.md",
+        "analysis/why-ladder/coding-evals-contamination-private-benchmarks.md",
+        "analysis/why-ladder/deterministic-hooks-and-harness-boundaries.md",
+        "analysis/why-ladder/eight-pillar-agent-readiness.md",
+        "analysis/why-ladder/formal-verification-types-neuro-symbolic-code.md",
+        "analysis/why-ladder/four-context-failure-modes.md",
+        "analysis/why-ladder/human-on-the-loop-software-factories.md",
+        "analysis/why-ladder/large-scale-legacy-migration-codebase-indexing.md",
+        "analysis/why-ladder/loop-engineering-feedback-cages.md",
+        "analysis/why-ladder/mcp-tool-ergonomics-and-oauth.md",
+        "analysis/why-ladder/post-deployment-ai-sre-self-healing-ops.md",
+        "analysis/why-ladder/repo-context-files-signal-vs-noise.md",
+        "analysis/why-ladder/sandboxed-background-agents-issue-to-pr.md",
+        "analysis/why-ladder/spec-driven-development-reppit.md",
+        "analysis/why-ladder/understanding-bottleneck-explain-diff.md"
+      ]
+    },
     {
       "cluster": "raw-material",
       "file_count": 31,
@@ -67,46 +107,6 @@
         "raw-material/auto-ingested/https-themodernsoftware-dev.txt",
         "raw-material/readings/curated-studies-and-readings.md",
         "raw-material/readings/end-to-end-sdlc-multi-lens-survey.md"
-      ]
-    },
-    {
-      "cluster": "analysis",
-      "file_count": 23,
-      "new_or_changed": 0,
-      "total_kb": 122.6,
-      "has_mml_packet": false,
-      "needs_action": true,
-      "sample_files": [
-        "analysis/survey/syllabus-evolution-2025-vs-2026.md",
-        "analysis/why-ladder/INDEX.md",
-        "analysis/why-ladder/agent-skills-vs-mcp-progressive-disclosure.md",
-        "analysis/why-ladder/agentic-code-review-faros-paradox.md",
-        "analysis/why-ladder/agentic-supply-chain-sandboxing-governance.md"
-      ],
-      "all_files": [
-        "analysis/survey/syllabus-evolution-2025-vs-2026.md",
-        "analysis/why-ladder/INDEX.md",
-        "analysis/why-ladder/agent-skills-vs-mcp-progressive-disclosure.md",
-        "analysis/why-ladder/agentic-code-review-faros-paradox.md",
-        "analysis/why-ladder/agentic-supply-chain-sandboxing-governance.md",
-        "analysis/why-ladder/ai-security-scanning-false-positive-trap.md",
-        "analysis/why-ladder/authority-maps-and-stale-doc-conflicts.md",
-        "analysis/why-ladder/coding-agent-inference-cache-speculative-economics.md",
-        "analysis/why-ladder/coding-agent-loop-and-trace-dissection.md",
-        "analysis/why-ladder/coding-evals-contamination-private-benchmarks.md",
-        "analysis/why-ladder/deterministic-hooks-and-harness-boundaries.md",
-        "analysis/why-ladder/eight-pillar-agent-readiness.md",
-        "analysis/why-ladder/formal-verification-types-neuro-symbolic-code.md",
-        "analysis/why-ladder/four-context-failure-modes.md",
-        "analysis/why-ladder/human-on-the-loop-software-factories.md",
-        "analysis/why-ladder/large-scale-legacy-migration-codebase-indexing.md",
-        "analysis/why-ladder/loop-engineering-feedback-cages.md",
-        "analysis/why-ladder/mcp-tool-ergonomics-and-oauth.md",
-        "analysis/why-ladder/post-deployment-ai-sre-self-healing-ops.md",
-        "analysis/why-ladder/repo-context-files-signal-vs-noise.md",
-        "analysis/why-ladder/sandboxed-background-agents-issue-to-pr.md",
-        "analysis/why-ladder/spec-driven-development-reppit.md",
-        "analysis/why-ladder/understanding-bottleneck-explain-diff.md"
       ]
     },
     {

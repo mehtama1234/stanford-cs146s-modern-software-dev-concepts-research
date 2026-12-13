@@ -1,6 +1,6 @@
 # stanford-cs146s-modern-software-dev-concepts-research — Collection: analysis
 
-> Auto-compiled by Signal-Desk Backfill Engine (`2026-12-07`) | Files: 23
+> Auto-compiled by Signal-Desk Backfill Engine (`2026-12-13`) | Files: 23
 
 ## Source: `analysis/survey/syllabus-evolution-2025-vs-2026.md`
 
