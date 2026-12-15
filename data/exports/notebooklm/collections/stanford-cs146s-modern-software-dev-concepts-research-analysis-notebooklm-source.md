@@ -1,6 +1,27 @@
 # stanford-cs146s-modern-software-dev-concepts-research — Collection: analysis
 
-> Auto-compiled by Signal-Desk Backfill Engine (`2026-12-13`) | Files: 23
+> Auto-compiled by Signal-Desk Backfill Engine (`2026-12-15`) | Files: 24
+
+## Source: `analysis/survey/SOTA-LANDSCAPE-MAP.md`
+
+# State-of-the-Art (SOTA) Landscape Map: Modern AI Software Development
+
+review_status: "draft_awaiting_meaning_review"
+claims_allowed: false
+
+This master map lays out the complete **State-of-the-Art (2025–2026)** across **Topics → Subtopics → Open Research Problems → Binding Fundamental Limits → SOTA Solution Approaches (Academia · Industrial Lab · Industry) → Verified Zero-GPU Lab Proofs → ForgeOS Product North Stars**. Every claim and figure is pinned to verified local sources in `raw-material/`, `papers/findings-ledger.json`, `research/deep-surveys/`, and `data/exports/lab-verification-results.json`.
+
+---
+
+## Complete SOTA Matrix (6 Themes · 21 Subtopics · 8 Core Pillars)
+
+| Theme | Subtopics | Core Research Problem | Binding Limit | SOTA Solution Approaches (Academia · Lab · Industry) | Pinned Proof & Product |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **1. Agent Harnesses, Tool Loops & Skill Interfaces** | Wire-trace dissection · MCP tool ergonomics & OAuth · Progressive-disclosure skills · Deterministic lifecycle hooks | Raw 1-to-1 REST wrappers bloat context (`4,200` tokens/call), always-on MCP catalogs (`117+` tools) tax every turn, and prompt-only `NEVER` rules drift probabilistically over long traces. | `information` · `waiting_or_movement` | **Wire auditing:** `mitmweb` reverse proxy + `[OBSERVED]`/`[INFERRED]` tagging (CS146S W1). **Ergonomic MCP:** Composing FastMCP tools, `Literal[...]` schemas, shaped JSON, retryable-vs.-fatal errors, `dry_run` brakes, silent OAuth 2.0 (W2). **Lazy skills + hooks:** `agentskills.io` `SKILL.md` with 3+1 trigger tests (W3) + deterministic `PreToolUse`/`PostToolUse`/`Stop` hooks (W4). | Lab 01 (`53.4% → 89.8%`, `4,200 → 380` tok) · Lab 02 (`-83.4%` tokens, `41/500 → 0/500` violations) · **Product D (`PinGate`)** |
+| **2. Context Engineering, Specs & Authority Maps** | Four context failure modes · Spec-driven dev (RePPIT) · Authority Maps vs. stale docs | Long-context windows fail under **Context Conflict** (e.g., Switchyard stale `README.md` & `AGENTS.md` contradicting accepted `ADR-0009` and postmortems `INC-1907` / `INC-2188`), causing agents to re-introduce fixed production outages. | `information` · `boundary_constraint` | **Explicit Authority Maps:** Versioned precedence (`contracts/` > accepted `ADR` & postmortems > verified code > narrative `README`/`AGENTS.md`). **Spec-Driven Dev (RePPIT):** Lock invariants and non-goals before editing. **Context hygiene:** Isolate poisoning, distraction, confusion, and conflict per turn. | Lab 03 (`12.6% → 89.7%` ADR-0009 accuracy under 30 distracting files) · **Product A (`AuthorityFabric`)** |
+| **3. Agent-Ready Repos & Loop Engineering** | ~1-page repo context bar · Factory 8-pillar / 60+ criteria audit · Immutable verification cages | Open-loop multi-step edits compound faults exponentially (`(1 - 0.15)^10 = 19.7%`), slow/flaky CI stalls iteration, and tamperable test suites let stuck agents weaken assertions into false-green passes. | `feedback_or_delay` · `boundary_constraint` | **~1-page `AGENTS.md` bar:** Copy-pasteable commands + tacit conventions tested on 2 tasks (W4). **8-Pillar Readiness Audit:** Fix cheapest high-leverage repo bottlenecks first (W5). **Deterministic Operations Harness:** Virtual clocks (`/__admin/clock`), crash points (`/__admin/crash_at` exit `86`), and read-only `bin/evaluate` mounts (Switchyard W6). | Lab 04 (`19.8%` open-loop → `100.0%` immutable cage vs. `9.3%` tamperable false-green) · **Product B (`CageRunner`)** |
+| **4. Security, Code Review & Understanding Bottleneck** | AI security scanner FP trap · Faros productivity paradox · Semantic diff comprehension (`explain-diff`) | High AI adoption lifts merged PRs (`+98%`) while driving review time up (`+91%`, Faros), and raw LLM security scanners emit `82%–86%` false positives non-deterministically on identical code (Semgrep 11-repo study, `46` flaws), saturating senior reviewers. | `incentive_or_proxy_gap` · `information` | **Hybrid SAST + Critic:** Deterministic SAST/SCA + typechecks first (`0%` non-determinism), then an isolated adversarial second-agent critic. **Semantic Review:** Geoffrey Litt's `explain-diff` grouping multi-file diffs by invariant impact rather than raw hunks. | Lab 05 (`60.6% → 150.9%` saturated → `67.6%` restored) · **Product C (`ExplainGate`)** |
+| **5. Background Agents & Software Factories** | Sandboxed issue-to-PR fleets · Human-on-the-loop software factories · Enterprise gateways | Running 10+ parallel agents 
 
 ## Source: `analysis/survey/syllabus-evolution-2025-vs-2026.md`
 
@@ -302,51 +323,3 @@ Stanford **CS146S: The Modern Software Developer** ([themodernsoftware.dev](http
 |---|---|
 | **Authority Map** | An explicit precedence list telling an agent which artifacts (tests, schemas, dated ADRs, code, READMEs) win when sources disagree. |
 | **Architecture Decision Record (ADR)** | A dated, immutable engineering record capturing why a system invariant changed and whic
-
-## Source: `analysis/why-ladder/coding-agent-inference-cache-speculative-economics.md`
-
-# Coding-Agent Economics: Prompt Caching, Prefix Stability & Tiered Routing
-
-> **Review status:** `draft_awaiting_meaning_review` | **Claims allowed:** `false`
-
-## Provenance
-
-- **Packet ID:** `course_concept:coding-agent-inference-cache-speculative-economics`
-- **Kind:** `course_concept`
-- **Source:** `raw-material/readings/end-to-end-sdlc-multi-lens-survey.md`
-- **SHA-256:** `e67c2737edc068bd2ce790845b512accf9472502bdf898de3f5f2c54346d7fb5`
-- **Inspection scope:** `selected_sections_read`
-
-## 5-Rung Why-Ladder
-
-1. **What changed:** Long-horizon coding loops (50–200 turns) replay a growing conversation history on every turn; 2026 harnesses combine KV/prompt caching (~90% read discount), strict prefix stability (never mutating early system prompts/tools mid-session), and tiered routing to cheap/parallel diffusion or fast-apply models (e.g., Mercury 3, Haiku-class, Composer).
-2. **Why it helps:** Without prompt caching, a 100-turn session re-pays quadratic input-token cost O(T^2); keeping the prefix byte-identical lets 90%+ of replayed tokens hit the ~10%-cost cache, while routing routine file searches and edits to cheap models cuts wall-clock latency and spend dramatically.
-3. **Why that matters (`waiting_or_movement` limit):** It directly addresses the waiting_or_movement limit of transformer inference: re-computing KV states for unchanged repo context on every agent step wastes both compute dollars and wall-clock wait time.
-4. **Simple picture:** A baker who leaves a warm oven preheated all morning bakes 50 trays cheaply and fast, whereas turning the oven off and re-heating it from cold before every single cookie triples the gas bill and wait time.
-5. **Disproof test:** If mutating the system prompt or tool list on every turn of a 100-turn coding session produced the same API bill and time-to-first-token as keeping an immutable cached prefix, prefix stability would not govern agent economics.
-
-## MML Layer 1 — Everyday Words First
-
-- **Everyday words:** `replay`, `warm`, `break`, `cheap`, `steps`
-- **Question & purpose:** Why can two coding agents running the same 80-step task differ by five to ten times in cost and wait time?
-- **Plain answer:** On every step, an agent must replay the whole conversation so far. Keeping the opening notes steady keeps memory warm so those replayed words cost a tenth as much. Changing an early note breaks the warm cache and forces full-price replay, while routing routine steps to a cheap fast model saves even more.
-- **Answer-changing condition:** On a tiny two-step question, cache setup adds a small upfront fee and tiered routing complexity is not worth the effort.
-
-## MML Layer 2 — Analogy, Boundary & Transfer
-
-- **Familiar situation:** Think of a librarian who keeps a stack of reference books open on your study table all afternoon instead of reshelving and fetching every volume from the basement before each paragraph you write.
-- **What the analogy does NOT preserve:** A human can ignore a tiny sticky note added to page one of a book without losing their place, whereas transformer KV prompt caching is prefix-strict—changing even one timestamp token at the top of the prompt invalidates the entire cached suffix.
-- **Unfamiliar transfer puzzle:** A team builds a custom coding agent that injects `current_timestamp` into the very first line of the system prompt on every turn and uses their largest frontier model for simple grep/file-read turns. Monthly bills explode 8x. What two engineering fixes slash cost without hurting quality?
-- **Same mechanism:** Both cases hit the waiting_or_movement limit: mutating line 1 destroys KV prompt-cache prefix hits on every turn, and using frontier weights for routine search turns wastes both latency and spend.
-
-### Transfer Rubric
-
-- **Strong:** Removes dynamic per-turn timestamps from the system prompt prefix to restore ~90% prompt-cache hits, and routes routine search/apply turns to a cheaper fast/diffusion model while reserving frontier models for hard planning.
-- **Partial:** Identifies switching simple turns to a cheaper model, but misses how the per-turn timestamp on line 1 invalidates the entire prompt cache.
-- **Misconception:** Assumes prompt caching works automatically regardless of where dynamic metadata is inserted in the prompt.
-
-## MML Layer 3 — Precise Terms & Evidence
-
-| Formal term | Everyday anchor |
-|---|---|
-| **KV Prompt-Cache Prefix Stability** | Keeping the opening system prompt, tools, and earlier turns byte-identical so the 

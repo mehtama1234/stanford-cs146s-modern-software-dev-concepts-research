@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-13T06:44:13+00:00",
+  "generated_at": "2026-12-15T04:25:57+00:00",
   "domain_id": "stanford-cs146s-modern-software-dev-concepts-research",
   "source_type": "course",
   "drive_subfolder": "stanford-cs146s-modern-software-dev-concepts-research",
-  "files_scanned": 62,
-  "new_files": 0,
-  "changed_files": 1,
-  "unchanged_files": 61,
+  "files_scanned": 63,
+  "new_files": 1,
+  "changed_files": 0,
+  "unchanged_files": 62,
   "existing_mml_packets": 8,
   "cluster_count": 3,
   "wave_size": 4,
@@ -23,19 +23,20 @@
   "clusters": [
     {
       "cluster": "analysis",
-      "file_count": 23,
+      "file_count": 24,
       "new_or_changed": 1,
-      "total_kb": 122.6,
+      "total_kb": 130.2,
       "has_mml_packet": false,
       "needs_action": true,
       "sample_files": [
+        "analysis/survey/SOTA-LANDSCAPE-MAP.md",
         "analysis/survey/syllabus-evolution-2025-vs-2026.md",
         "analysis/why-ladder/INDEX.md",
         "analysis/why-ladder/agent-skills-vs-mcp-progressive-disclosure.md",
-        "analysis/why-ladder/agentic-code-review-faros-paradox.md",
-        "analysis/why-ladder/agentic-supply-chain-sandboxing-governance.md"
+        "analysis/why-ladder/agentic-code-review-faros-paradox.md"
       ],
       "all_files": [
+        "analysis/survey/SOTA-LANDSCAPE-MAP.md",
         "analysis/survey/syllabus-evolution-2025-vs-2026.md",
         "analysis/why-ladder/INDEX.md",
         "analysis/why-ladder/agent-skills-vs-mcp-progressive-disclosure.md",

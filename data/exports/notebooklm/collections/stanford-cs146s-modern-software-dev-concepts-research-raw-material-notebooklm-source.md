@@ -1,6 +1,6 @@
 # stanford-cs146s-modern-software-dev-concepts-research — Collection: raw-material
 
-> Auto-compiled by Signal-Desk Backfill Engine (`2026-12-13`) | Files: 31
+> Auto-compiled by Signal-Desk Backfill Engine (`2026-12-15`) | Files: 31
 
 ## Source: `raw-material/assignments/fall2025/README.md`
 
