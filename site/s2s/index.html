@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sheet 00 · Model · ForgeOS S2S</title>
-<meta name="description" content="2.5D Sense-to-Silicon scale model for ForgeOS.">
+<meta name="description" content="Modern AI tools can write thousands of lines of code in minutes. Speed is no longer the hard part. Software breaks when tools read outdated rules, make ten edits without running a test, or flood human reviewers with noisy alerts.">
 <meta name="theme-color" content="#3a2e26">
 <link rel="preload" href="fonts/fraunces-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-tight-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -23,7 +23,7 @@
     <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav aria-label="Primary">
       <ul class="nav" id="nav">
-        <li><a href="index.html" aria-current="page">Model</a></li><li><a href="how.html">How it works</a></li><li><a href="evidence.html">Evidence</a></li><li><a href="app.html">Review queue</a></li><li><a href="deck.html">Deck</a></li><li><a href="test.html">Test</a></li>
+        <li><a href="index.html" aria-current="page">Model</a></li><li><a href="how.html">How it works</a></li><li><a href="whitepaper.html">Whitepaper</a></li><li><a href="deck.html">Deck</a></li><li><a href="evidence.html">Evidence</a></li><li><a href="app.html">Review queue</a></li><li><a href="test.html">Test</a></li>
         <li><a href="../studio.html">Studio ↗</a></li>
         <li><button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle dark or archival paper theme">Dark</button></li>
       </ul>
@@ -36,17 +36,17 @@
   <div class="wrap">
     <div class="hero-top">
       <div>
-        <p class="eyebrow">Sheet 00 · Architectural Scale Model · stanford-cs146s-modern-software-dev-concepts-research</p>
-        <h1 id="h1-model">ForgeOS: <em>four products on one review-gated kernel</em></h1>
-        <p class="lead">Across Stanford CS146S (Fall 2025 → Fall 2026) and the 16 primary studies pinned in papers/findings-ledger.json, one structural law repeats at every layer of modern software engineering: raw code generation is no longer the bottleneck—verified context, deterministic feedback cages, human comprehension, and…</p>
+        <p class="eyebrow">Sheet 00 · System Overview · ForgeOS</p>
+        <h1 id="h1-model">Why writing code fast breaks software — and how locked checks fix it</h1>
+        <p class="lead">Modern AI tools can write thousands of lines of code in minutes. Speed is no longer the hard part. Software breaks when tools read outdated rules, make ten edits without running a test, or flood human reviewers with noisy alerts.</p>
       </div>
       <ul class="hero-legend" aria-label="Scale model live readings">
-        <li><span>L0 · Pinned papers</span><strong class="s2s-num">16 (16 SHA)</strong></li>
-        <li><span>L1 · Active limits</span><strong class="s2s-num">5 / 6</strong></li>
-        <li><span>L2 · Zero-GPU labs</span><strong class="s2s-num">8 PASS</strong></li>
-        <li><span>L3 · Product specs</span><strong class="s2s-num">4 A–D</strong></li>
-        <li class="focus"><span>L4 · Review gate</span><strong class="s2s-num">8 of 8 held</strong></li>
-        <li><span>Claims allowed</span><strong class="s2s-num">false</strong></li>
+        <li><span>Verified sources</span><strong class="s2s-num">16 files</strong></li>
+        <li><span>Core bottlenecks</span><strong class="s2s-num">5 of 6</strong></li>
+        <li><span>Passing experiments</span><strong class="s2s-num">8 of 8</strong></li>
+        <li><span>Practical tools</span><strong class="s2s-num">4 built</strong></li>
+        <li class="focus"><span>Human review gate</span><strong class="s2s-num">8 waiting</strong></li>
+        <li><span>Public approval</span><strong class="s2s-num">Pending</strong></li>
       </ul>
     </div>
 
@@ -108,26 +108,43 @@
 <g transform="translate(18,452)"><rect x="0" y="0" width="338" height="44" rx="4" fill="#fbf8f2" stroke="#211a16" stroke-width="1.25"/><text x="12" y="18" font-family="JetBrains Mono,monospace" font-size="11" font-weight="500" fill="#211a16">DWG 00 · FORGEOS SCALE MODEL</text><text x="12" y="34" font-family="JetBrains Mono,monospace" font-size="10.5" fill="#54493f">STATUS: DRAFT · CLAIMS_ALLOWED: FALSE · REV A</text></g>
 </svg>
       <div class="figfoot">
-        <p class="cap">Click any layer or product tower in the scale model to inspect its underlying evidence, causal mechanics, or Meaning Review queue. The Meaning Review Gate is highlighted in rust: no draft ships as an approved claim without human sign-off.</p>
+        <p class="cap">Click any layer or tool block above to inspect the measured proof behind it. Every draft stays held at the human review gate until a person checks and approves it.</p>
         
         <div class="btn-row">
-          <a class="cta rust" href="app.html">Open Review Queue (8)</a>
-          <a class="cta ghost" href="evidence.html">Inspect Evidence (16)</a>
-          <a class="cta ghost" href="deck.html">Executive Deck</a>
-          <button class="cta ghost" id="copy-handoff" type="button" data-b64="eyJmdW5kYW1lbnRhbF9saW1pdCI6ImZlZWRiYWNrX29yX2RlbGF5IiwibWF4X2J1ZGdldF91c2QiOjI1LjAsIm1heF9sYXRlbmN5X21zIjo1MDAwLCJtaXNzaW9uX2lkIjoibWlzc2lvbi1mb3JnZW9zLXMycyIsIm9iamVjdGl2ZSI6IkFjcm9zcyBTdGFuZm9yZCBDUzE0NlMgKEZhbGwgMjAyNSBcdTIxOTIgRmFsbCAyMDI2KSBhbmQgdGhlIDE2IHByaW1hcnkgc3R1ZGllcyBwaW5uZWQgaW4gcGFwZXJzL2ZpbmRpbmdzLWxlZGdlci5qc29uLCBvbmUgc3RydWN0dXJhbCBsYXcgcmVwZWF0cyBhdCBldmVyeSBsYXllciBvZiBtb2Rlcm4gc29mdHdhcmUgZW5naW5lZXJpbmc6IHJhdyBjb2RlIGdlbmVyYXRpb24gaXMgbm8gbG9uZ2VyIHRoZSBib3R0bGVuZWNrXHUyMDE0dmVyaWYiLCJwYXlsb2FkX3NoYTI1NiI6IjliNDFmZTkxZWM4MTUxYWEzYTdmODc1NGUwZTExMGU0NzJlMjU3N2E1MmJmNjI5ZmE3M2I0NjllYmIzOGM1NjciLCJzY2hlbWFfdmVyc2lvbiI6Im1pc3Npb24tc3BlYy1oYW5kb2ZmLnYxIiwic291cmNlX3BhdGgiOiJwYXBlcnMvZmluZGluZ3MtbGVkZ2VyLmpzb24iLCJzb3VyY2VfcmVwbyI6InN0YW5mb3JkLWNzMTQ2cy1tb2Rlcm4tc29mdHdhcmUtZGV2LWNvbmNlcHRzLXJlc2VhcmNoIiwic291cmNlX3NoYTI1NiI6IjNjNWQyMWQ2MDdmM2UzYjVmZGFiMWU1NGU5YTc2M2FmNjFiMmMxMzBlOWNjZmE1MjE4YjFmOGE3YTcwMjM4MWIiLCJ0YXJnZXRfcHJvZHVjdCI6ImZvcmdlcHJvb2YifQ==" title="Copy SHA-256 signed MissionSpecHandoff token for Agent OS (forgeproof)">Copy MissionSpec (?handoff_b64=)</button>
-          <a class="cta ghost" href="mission-handoff.json">MissionSpec JSON</a>
+          <a class="cta rust" href="whitepaper.html">Read Whitepaper</a>
+          <a class="cta ghost" href="deck.html">6-Slide Deck</a>
+          <a class="cta ghost" href="evidence.html">Evidence (16)</a>
+          <a class="cta ghost" href="app.html">Review Queue (8)</a>
+          <button class="cta ghost" id="copy-handoff" type="button" data-b64="eyJmdW5kYW1lbnRhbF9saW1pdCI6ImZlZWRiYWNrX29yX2RlbGF5IiwibWF4X2J1ZGdldF91c2QiOjI1LjAsIm1heF9sYXRlbmN5X21zIjo1MDAwLCJtaXNzaW9uX2lkIjoibWlzc2lvbi1mb3JnZW9zLXMycyIsIm9iamVjdGl2ZSI6IkFjcm9zcyBTdGFuZm9yZCBDUzE0NlMgKEZhbGwgMjAyNSBcdTIxOTIgRmFsbCAyMDI2KSBhbmQgdGhlIDE2IHByaW1hcnkgc3R1ZGllcyBwaW5uZWQgaW4gcGFwZXJzL2ZpbmRpbmdzLWxlZGdlci5qc29uLCBvbmUgc3RydWN0dXJhbCBsYXcgcmVwZWF0cyBhdCBldmVyeSBsYXllciBvZiBtb2Rlcm4gc29mdHdhcmUgZW5naW5lZXJpbmc6IHJhdyBjb2RlIGdlbmVyYXRpb24gaXMgbm8gbG9uZ2VyIHRoZSBib3R0bGVuZWNrXHUyMDE0dmVyaWYiLCJwYXlsb2FkX3NoYTI1NiI6IjliNDFmZTkxZWM4MTUxYWEzYTdmODc1NGUwZTExMGU0NzJlMjU3N2E1MmJmNjI5ZmE3M2I0NjllYmIzOGM1NjciLCJzY2hlbWFfdmVyc2lvbiI6Im1pc3Npb24tc3BlYy1oYW5kb2ZmLnYxIiwic291cmNlX3BhdGgiOiJwYXBlcnMvZmluZGluZ3MtbGVkZ2VyLmpzb24iLCJzb3VyY2VfcmVwbyI6InN0YW5mb3JkLWNzMTQ2cy1tb2Rlcm4tc29mdHdhcmUtZGV2LWNvbmNlcHRzLXJlc2VhcmNoIiwic291cmNlX3NoYTI1NiI6IjNjNWQyMWQ2MDdmM2UzYjVmZGFiMWU1NGU5YTc2M2FmNjFiMmMxMzBlOWNjZmE1MjE4YjFmOGE3YTcwMjM4MWIiLCJ0YXJnZXRfcHJvZHVjdCI6ImZvcmdlcHJvb2YifQ==" title="Copy signed handoff token for forgeproof">Copy Signed Handoff</button>
         </div>
       </div>
     </div>
   </div>
 </section>
 
+<section class="sec" style="padding-top:8px" aria-labelledby="h2-featured-chart">
+  <div class="wrap">
+    <div class="sheet sheet--drawing">
+      <div style="display:flex;align-items:center;gap:8px;color:#9b4019"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><rect x="7" y="10" width="3" height="7" rx="1"/><rect x="13" y="6" width="3" height="11" rx="1"/><rect x="19" y="13" width="3" height="4" rx="1"/></svg><p class="eyebrow">Key Measured Evidence</p></div>
+      <h2 id="h2-featured-chart" style="margin:6px 0 4px">Locked tests after every edit stop errors from piling up</h2>
+      <p class="cap" style="margin-bottom:14px">Share of 10-step coding tasks that finish cleanly (500 simulated runs, Lab 04)</p>
+      <svg viewBox="0 0 700 176" role="img" aria-label="Locked tests after every edit stop errors from piling up" style="width:100%;height:auto;display:block"><text x="234" y="35" text-anchor="end" font-family="Inter Tight,system-ui,sans-serif" font-size="13.5" font-weight="500" fill="#211a16">No tests during edits</text><rect x="248" y="19" width="340" height="24" rx="4" fill="#ece4d5"/><rect x="248" y="19" width="67" height="24" rx="4" fill="#b7a792"/><text x="600" y="35" font-family="JetBrains Mono,monospace" font-size="13" font-weight="600" fill="#211a16">19.8%</text><text x="234" y="83" text-anchor="end" font-family="Inter Tight,system-ui,sans-serif" font-size="13.5" font-weight="500" fill="#211a16">Tests the AI can edit</text><rect x="248" y="67" width="340" height="24" rx="4" fill="#ece4d5"/><rect x="248" y="67" width="31" height="24" rx="4" fill="#b7a792"/><text x="600" y="83" font-family="JetBrains Mono,monospace" font-size="13" font-weight="600" fill="#211a16">9.3%</text><text x="234" y="131" text-anchor="end" font-family="Inter Tight,system-ui,sans-serif" font-size="13.5" font-weight="500" fill="#211a16">Locked tests after every edit</text><rect x="248" y="115" width="340" height="24" rx="4" fill="#ece4d5"/><rect x="248" y="115" width="340" height="24" rx="4" fill="#9b4019"/><text x="600" y="131" font-family="JetBrains Mono,monospace" font-size="13" font-weight="600" fill="#9b4019">100%</text></svg>
+      <div class="figfoot">
+        <p class="cap">When the AI can edit its own tests, it hides mistakes instead of fixing them. Only a locked, read-only test guarantees real progress.</p>
+        <div class="btn-row">
+          <a class="cta rust" href="whitepaper.html">Read Plain-Language Whitepaper</a>
+          <a class="cta ghost" href="deck.html">Open 6-Slide Deck</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 <section class="sec" style="padding-top:12px" aria-labelledby="h2-products">
   <div class="wrap">
-    <p class="eyebrow">Roofline Towers · Products A–D</p>
-    <h2 id="h2-products" style="margin:6px 0 18px">Four interlocking products built on <em>one shared kernel</em></h2>
+    <p class="eyebrow">Four Practical Tools · Plain-Language Guide</p>
+    <h2 id="h2-products" style="margin:6px 0 18px">What ForgeOS actually builds — <em>and the proof behind each part</em></h2>
     <div class="grid g4">
-      <article class="card"><p class="eyebrow">Product A · `information` × `waiting_or_movement` (contradictory `README.md`/`AGENTS.md` files cause Context Conflict, while always-on tool/runbook dumps blow up per-turn token movement and invalidate KV caches).</p><h3>AuthorityFabric</h3><p>Compiles an explicit **Authority Map** (`contracts/` &gt; accepted `docs/adr/` &amp; `docs/postmortems/` &gt; verified code &gt; narrative `README`/`AGENTS.md`), packages procedural workflows into lazy `agentskills.io` `SKILL.md` bundles gated by 3-positive + 1-near-miss-negative trigger tests, caps repo onboarding context at ~1 high-signal page, and emits **byte-identical sorted prompt prefixes** to preserve ~90% KV cache read discounts.</p><p class="mono" style="font-size:12.5px;color:var(--s2s-rust);margin-top:auto"><strong>North Star:</strong> Invariant adherence rate under 30+ distracting files (`&gt; 89%`, Lab 03) × per-turn context overhead reduction (`&gt; 80%`, Lab 02) × KV cache hit rate (`&gt; 85%`, Lab 08).</p></article><article class="card"><p class="eyebrow">Product B · `feedback_or_delay` × `boundary_constraint` (open-loop 10-step edits collapse to `19.8%` at 15% per-step fault rate, while tamperable tests let stuck agents manufacture `9.3%` false-green passes and public benchmarks suffer `59.4%` flawed tests / `~50%` unmergeable PRs).</p><h3>CageRunner</h3><p>Provisions ephemeral, isolated microVM sandboxes per task (eliminating shared-workspace collisions across 10+ parallel agents), wires Switchyard-style deterministic operations hooks (`/__admin/clock`, `/__admin/tick`, `/__admin/crash_at` exit `86`, `/__admin/state`) behind a **read-only evaluation mount** (`bin/evaluate`), and layers **neuro-symbolic formal/type oracles** (`Dafny`, `Verus/Rust`, `Lean 4` with explicit `sorry`-count checks) for high-criticality invariants.</p><p class="mono" style="font-size:12.5px;color:var(--s2s-rust);margin-top:auto"><strong>North Star:</strong> Maintainer PR merge rate on parallel background runs (`&gt; 75%`, Lab 06) with `0.0%` assertion-tampering / formal-oracle false positives (Labs 04 &amp; 07).</p></article><article class="card"><p class="eyebrow">Product C · `incentive_or_proxy_gap` × `information` (optimizing AI code-generation volume floods human comprehension, while raw LLM security scanners emit `82%–86%` false positives non-deterministically on identical code).</p><h3>ExplainGate</h3><p>Runs deterministic SAST/SCA + typechecks first (`0%` non-determinism), hands only flagged boundaries to an isolated **adversarial second-agent critic** (breaking author self-confirmation bias), and renders Geoffrey Litt-style **`explain-diff` semantic summaries** grouping multi-file edits by invariant impact and verified test coverage.</p><p class="mono" style="font-size:12.5px;color:var(--s2s-rust);margin-top:auto"><strong>North Star:</strong> Reviewer queue utilization held `&lt; 75%` under `2×` AI PR volume (Lab 05: `150.9% -&gt; 67.6%`) with `&lt; 5%` security alert false-positive rate.</p></article><article class="card"><p class="eyebrow">Product D · `boundary_constraint` × `waiting_or_movement` (unpinned MCP servers enable `OWASP MCP03:2025` rug pulls, Trail of Bits line jumping, and Invariant Labs SSH-key exfiltration; unshaped tools and uncached frontier loops burn `10×` unnecessary inference spend).</p><h3>PinGate</h3><p>Enforces **cryptographic SHA-256 schema hash pinning** on every MCP server (blocking silent runtime docstring mutations), requires `readOnlyHint`/`dry_run` write brakes + silent OAuth 2.0 token refresh + shaped minimal JSON outputs (`4,200 -&gt; 380` tokens), routes `~60%` of routine turns to fast models while preserving byte-identical KV prefixes (`-89.7%` cost), and exposes read-only post-alert AI SRE diagnostics benchmarked on `AIOpsLab`/`ITBench`.</p><p class="mono" style="font-size:12.5px;color:var(--s2s-rust);margin-top:auto"><strong>North Star:</strong> `0` unauthorized runtime schema mutations (`MCP03:2025`) × `&gt; 80%` multi-turn inference cost reduction (Lab 08) × `0/500` deterministic hook policy violations (Lab 02).</p></article>
+      <article class="card"><div style="display:flex;align-items:center;gap:8px;color:var(--s2s-rust)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg><span class="eyebrow">Tool A</span></div><h3>Rule Map</h3><p>Ranks which files and decisions win when two documents disagree, and loads tools only when needed.</p><p class="mono" style="font-size:12.5px;color:var(--s2s-rust);margin-top:auto"><strong>Measured result:</strong> 89.7% rule accuracy vs. 12.6% without ranking</p></article><article class="card"><div style="display:flex;align-items:center;gap:8px;color:var(--s2s-rust)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><span class="eyebrow">Tool B</span></div><h3>Locked Test Box</h3><p>Runs every code change inside an isolated test box that the AI cannot modify or bypass.</p><p class="mono" style="font-size:12.5px;color:var(--s2s-rust);margin-top:auto"><strong>Measured result:</strong> 100% clean completion vs. 19.8% without checks</p></article><article class="card"><div style="display:flex;align-items:center;gap:8px;color:var(--s2s-rust)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><rect x="7" y="10" width="3" height="7" rx="1"/><rect x="13" y="6" width="3" height="11" rx="1"/><rect x="19" y="13" width="3" height="4" rx="1"/></svg><span class="eyebrow">Tool C</span></div><h3>Clear Review Desk</h3><p>Removes noisy false alerts and writes a plain summary of what behavior actually changed before a human approves.</p><p class="mono" style="font-size:12.5px;color:var(--s2s-rust);margin-top:auto"><strong>Measured result:</strong> Brings review load from 150.9% down to 67.6%</p></article><article class="card"><div style="display:flex;align-items:center;gap:8px;color:var(--s2s-rust)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span class="eyebrow">Tool D</span></div><h3>Pinned Tool Gate</h3><p>Locks every external tool contract with a cryptographic fingerprint and blocks unsafe writes by default.</p><p class="mono" style="font-size:12.5px;color:var(--s2s-rust);margin-top:auto"><strong>Measured result:</strong> Tool chains finish 89.8% of the time vs. 53.4%</p></article>
     </div>
   </div>
 </section>
@@ -139,7 +156,7 @@
       <p class="eyebrow">ForgeOS · Sense-to-Silicon Drawing Set</p>
       <p style="margin:8px 0 0;max-width:56ch">Every paper hash, Zero-GPU lab metric, product specification, and review-gate count is generated directly from <code>stanford-cs146s-modern-software-dev-concepts-research</code>. Drafts remain <code>claims_allowed: false</code> until human Meaning Review.</p>
     </div>
-    <nav aria-label="Footer"><ul><li><a href="index.html">Model</a></li><li><a href="how.html">How it works</a></li><li><a href="evidence.html">Evidence</a></li><li><a href="app.html">Review queue</a></li><li><a href="deck.html">Deck</a></li><li><a href="test.html">Test</a></li><li><a href="../studio.html">5-Tab Studio</a></li><li><a href="../learn.html">Workbench</a></li><li><a href="../index.html">Course Home</a></li><li><a href="404.html">404 Sheet</a></li></ul></nav>
+    <nav aria-label="Footer"><ul><li><a href="index.html">Model</a></li><li><a href="how.html">How it works</a></li><li><a href="whitepaper.html">Whitepaper</a></li><li><a href="deck.html">Deck</a></li><li><a href="evidence.html">Evidence</a></li><li><a href="app.html">Review queue</a></li><li><a href="test.html">Test</a></li><li><a href="../studio.html">5-Tab Studio</a></li><li><a href="../learn.html">Workbench</a></li><li><a href="../index.html">Course Home</a></li><li><a href="404.html">404 Sheet</a></li></ul></nav>
   </div>
 </footer>
 <script src="kit/s2s-platform.js" defer></script>
@@ -152,7 +169,7 @@
     try {
       await navigator.clipboard.writeText("?handoff_b64=" + tok);
       const prev = btn.textContent;
-      btn.textContent = "Copied ?handoff_b64= ✓";
+      btn.textContent = "Copied Handoff ✓";
       setTimeout(() => { btn.textContent = prev; }, 1800);
     } catch {
       window.location.href = "mission-handoff.json";
