@@ -2,22 +2,26 @@
 
 > **Review notice:** This whitepaper is a working draft waiting for human review. Every number below comes directly from local experiments on file in this repository.
 
+## 0. Start From Zero (No Background Needed)
+
+Software is a collection of written instructions stored in folders of text files. An AI coding assistant reads those files, suggests edits, and runs small programs to check its work. The hard part is no longer writing new lines quickly — it is making sure the changes follow current rules and actually work.
+
 ## 1. The Short Answer
 
-Modern AI tools can write thousands of lines of code in minutes. Speed is no longer the hard part. Software breaks when tools read outdated rules, make ten edits without running a test, or flood human reviewers with noisy alerts.
+Modern AI tools can write thousands of lines of code in minutes. Speed is no longer the bottleneck. Software breaks when tools read outdated rules, make ten edits without running a check, or flood human reviewers with noisy alerts.
 
 ## 2. Why Current Approaches Break
 
-When an AI editor works on a real codebase, small errors stack up fast. Old notes contradict newer decisions. Loading every tool at once wastes memory and confuses choices. Human engineers spend more time hunting through false warnings than verifying real fixes.
+When an AI editor works on a real project, small errors stack up fast. Old notes contradict newer decisions. Loading every helper tool at once wastes working memory and confuses choices. Human engineers spend more time hunting through false warnings than verifying real fixes.
 
 ## 3. The Core Principle That Fixes It
 
-Reliability comes from four concrete controls: one clear source of truth for rules, a locked test that runs after every edit, a strict noise filter before humans review changes, and fixed tool rules that cannot silently change.
+Reliability comes from four concrete controls: one clear ranking of which rule file wins, a locked test that runs after every edit, a strict noise filter before humans review changes, and fixed tool contracts that cannot silently change.
 
 ## 4. Measured Proof From Reproducible Experiments
 
 ### Finding 1: Locked tests after every edit stop errors from piling up
-*Share of 10-step coding tasks that finish cleanly (500 simulated runs, Lab 04)*
+*Share of 10-step coding tasks that finish cleanly (500 test runs, Lab 04)*
 
 | Approach | Measured Result |
 | :--- | ---: |
@@ -33,7 +37,7 @@ When the AI can edit its own tests, it hides mistakes instead of fixing them. On
 | Approach | Measured Result |
 | :--- | ---: |
 | Reading all files equally | 12.6% |
-| Explicit rule hierarchy **(Best)** | 89.7% |
+| Clear rule ranking **(Best)** | 89.7% |
 
 Giving the AI more files makes it worse when old notes disagree with new decisions. Telling it which document outranks the others lifts accuracy sevenfold.
 
@@ -43,20 +47,20 @@ Giving the AI more files makes it worse when old notes disagree with new decisio
 | Approach | Measured Result |
 | :--- | ---: |
 | Before AI tools | 60.6% |
-| Double PRs + noisy AI scanner | 150.9% |
+| Double change bundles + noisy AI scanner | 150.9% |
 | Strict filter + clear change summary **(Best)** | 67.6% |
 
 Doubling code volume with noisy automated warnings pushes reviewers past 100% capacity, causing missed bugs. Cutting false alarms brings workload back into the safe zone.
 
 ### Finding 4: Loading tools only when needed slashes wasted reading
-*Words loaded per turn when 120 tools exist (Lab 02)*
+*Word-pieces loaded per turn when 120 tools exist (Lab 02)*
 
 | Approach | Measured Result |
 | :--- | ---: |
-| Loading all 120 tools every turn | 22.8k words |
-| Loading only needed tools **(Best)** | 3.8k words |
+| Loading all 120 tools every turn | 22.8k |
+| Loading only needed tools **(Best)** | 3.8k |
 
-Loading only the tool needed for the current step cuts wasted context by 83.4% and keeps costs predictable.
+Loading only the tool needed for the current step cuts wasted reading by 83.4% and keeps costs predictable.
 
 ## 5. Four Practical Tools Built on This Principle
 
@@ -65,7 +69,7 @@ Loading only the tool needed for the current step cuts wasted context by 83.4% a
 | **Rule Map** | Ranks which files and decisions win when two documents disagree, and loads tools only when needed. | 89.7% rule accuracy vs. 12.6% without ranking |
 | **Locked Test Box** | Runs every code change inside an isolated test box that the AI cannot modify or bypass. | 100% clean completion vs. 19.8% without checks |
 | **Clear Review Desk** | Removes noisy false alerts and writes a plain summary of what behavior actually changed before a human approves. | Brings review load from 150.9% down to 67.6% |
-| **Pinned Tool Gate** | Locks every external tool contract with a cryptographic fingerprint and blocks unsafe writes by default. | Tool chains finish 89.8% of the time vs. 53.4% |
+| **Pinned Tool Gate** | Locks every external tool connection with a fixed digital seal and blocks unsafe writes by default. | Tool chains finish 89.8% of the time vs. 53.4% |
 
 ## 6. What Would Prove Us Wrong
 
