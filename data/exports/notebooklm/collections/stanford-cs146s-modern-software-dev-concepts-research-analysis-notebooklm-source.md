@@ -1,6 +1,6 @@
 # stanford-cs146s-modern-software-dev-concepts-research — Collection: analysis
 
-> Auto-compiled by Signal-Desk Backfill Engine (`2026-12-15`) | Files: 24
+> Auto-compiled by Signal-Desk Backfill Engine (`2026-12-21`) | Files: 24
 
 ## Source: `analysis/survey/SOTA-LANDSCAPE-MAP.md`
 
