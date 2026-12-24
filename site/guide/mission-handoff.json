@@ -1,7 +1,7 @@
 {
   "handoff": {
     "schema_version": "mission-spec-handoff.v1",
-    "mission_id": "mission-forgeos-s2s",
+    "mission_id": "mission-forgeos-guide",
     "source_repo": "stanford-cs146s-modern-software-dev-concepts-research",
     "source_path": "papers/findings-ledger.json",
     "source_sha256": "3c5d21d607f3e3b5fdab1e54e9a763af61b2c130e9ccfa5218b1f8a7a702381b",
