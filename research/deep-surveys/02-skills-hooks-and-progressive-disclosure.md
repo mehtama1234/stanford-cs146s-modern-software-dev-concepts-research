@@ -1,5 +1,7 @@
-# Deep Survey 02: Agent Skills, Deterministic Hooks, and Progressive Disclosure
+# Load Less Context Upfront and Enforce Hard Rules Outside the Model
 
+- **review_status:** draft_awaiting_meaning_review
+- **claims_allowed:** false
 - **Pillar:** 02 of 08 (`02-skills-hooks-and-progressive-disclosure`)
 - **Fundamental Limit:** `waiting_or_movement`
 - **Primary Pinned Local Sources:**
@@ -12,11 +14,13 @@
 
 ---
 
+> **Why do coding agents slow down and still violate explicit rules as teams add more tools and instructions?** Stuffing every workflow manual into the initial prompt forces the system to read and move tens of thousands of irrelevant text pieces on every turn, while attention dilution causes written rules to fail probabilistically unless enforced outside the model.
+
 ## 1. Executive Synthesis: Load Less Upfront, Enforce Hard Rules Outside the Model
 
 As engineering organizations scale coding agents from personal experiments to team-wide workflows, they hit two colliding failure modes:
-1. **Context Overhead Explosion (`waiting_or_movement`):** Every MCP tool server and workflow manual stuffed into the initial system prompt must be tokenized, moved across memory bandwidth, and attended to on *every single turn*—even when 95% of those capabilities are irrelevant to the current task.
-2. **Probabilistic Safety Drift:** Teams try to enforce non-negotiable engineering rules—formatting, secret redaction, migration guards, or forbidden shell commands—by adding `NEVER do X` lines to `CLAUDE.md` or `AGENTS.md`. Under long multi-turn trajectories, prompt-only rules degrade probabilistically because attention is diluted across thousands of tokens of tool output.
+1. **Context Overhead Explosion (`waiting_or_movement`):** Every MCP tool server and workflow manual stuffed into the initial system prompt must be split into text pieces, moved across memory bandwidth, and attended to on *every single turn*—even when 95% of those capabilities are irrelevant to the current task.
+2. **Probabilistic Safety Drift:** Teams try to enforce non-negotiable engineering rules—formatting, secret redaction, migration guards, or forbidden shell commands—by adding `NEVER do X` lines to `CLAUDE.md` or `AGENTS.md`. Under long multi-turn trajectories, prompt-only rules degrade probabilistically because attention is diluted across thousands of text pieces of tool output.
 
 CS146S Weeks 3 and 4 resolve these two failure modes by separating **lazy procedural knowledge** (Agent Skills via progressive disclosure) from **hard execution invariants** (deterministic lifecycle hooks).
 
@@ -28,7 +32,7 @@ CS146S Weeks 3 and 4 resolve these two failure modes by separating **lazy proced
 An always-on MCP server registers its full JSON schemas into the model's context on turn 0. That is appropriate when an agent needs live, authenticated access to an external stateful API (like OAuth-backed issue trackers or databases). It is wasteful when the capability is a reusable *engineering workflow* over local files, git, build tools, or CLIs.
 
 The **Agent Skill** pattern (`SKILL.md`, standardized at `agentskills.io`) applies progressive disclosure in three tiers:
-1. **Tier 1 — Lightweight Routing Header (~tens of tokens):** Only the skill's `name` and concise trigger `description` sit in the always-on catalog.
+1. **Tier 1 — Lightweight Routing Header (~tens of text pieces):** Only the skill's `name` and concise trigger `description` sit in the always-on catalog.
 2. **Tier 2 — Lean Procedural Body (loaded on trigger):** Once the agent recognizes a matching task, it loads `SKILL.md`, which contains the decision tree, verification steps, and guardrails.
 3. **Tier 3 — On-Demand Supporting References & Scripts:** Deep checklists, schemas, or helper scripts live in companion files next to `SKILL.md` and are read *only* if a specific branch of the workflow requires them.
 
@@ -46,7 +50,7 @@ To prevent students from wrapping trivial one-liners as "skills," Week 3 enforce
 ## 3. Deterministic Lifecycle Hooks vs. Prompt-Only Rules (Week 4)
 
 ### 3.1 Why Prompts Cannot Enforce Hard Invariants
-A language model computes a probability distribution over next tokens. Even a 99% reliable prompt rule ("Never edit production migrations without running the schema linter") fails roughly once every 100 actions—or far more often once context grows noisy. Worse, every extra rule added to `CLAUDE.md` competes for the same attention budget as the actual coding task.
+A language model computes a probability distribution over next word pieces. Even a 99% reliable prompt rule ("Never edit production migrations without running the schema linter") fails roughly once every 100 actions—or far more often once context grows noisy. Worse, every extra rule added to `CLAUDE.md` competes for the same attention budget as the actual coding task.
 
 Drawing directly from Anthropic's Claude Code architecture (highlighted in CS146S Week 4 via Boris Cherny's harness design principles), deterministic **lifecycle hooks** move invariant enforcement out of the probabilistic model and into the deterministic harness runtime:
 
@@ -67,8 +71,8 @@ Deterministic hooks do not merely protect the repository from the agent—they a
 | :--- | :--- | :--- |
 | **Academia** | Modular skill libraries and hierarchical control separate high-level routing from low-level execution policies, avoiding combinatorial context scaling as task repertoires grow. | CS146S Weeks 3–4 (`cs146s-syllabus-2025-2026.json`) |
 | **Industrial Lab** | Frontier coding harnesses (Claude Code / `agentskills.io`) pair progressive-disclosure `SKILL.md` bundles with deterministic lifecycle hooks (`PreToolUse`, `PostToolUse`, `Stop`) to decouple capability scaling from context bloat. | Boris Cherny (Anthropic) guest insights & Week 3–4 specs |
-| **Industry** | Enterprise teams connecting 50–150 internal tools via always-on MCP hit rapid token-cost and routing degradation; migrating procedural runbooks to lazy skills and moving security/lint gates to hooks restores speed and compliance. | `analysis/why-ladder/agent-skills-vs-mcp-progressive-disclosure.md` |
-| **Gap Diagnosis** | Organizations still treat `CLAUDE.md` as a dumping ground for both giant runbooks and hard security policies—paying a token tax on every turn while still suffering silent policy violations. | `analysis/why-ladder/deterministic-hooks-and-harness-boundaries.md` |
+| **Industry** | Enterprise teams connecting 50–150 internal tools via always-on MCP hit rapid text-piece cost and routing degradation; migrating procedural runbooks to lazy skills and moving security/lint gates to hooks restores speed and compliance. | `analysis/why-ladder/agent-skills-vs-mcp-progressive-disclosure.md` |
+| **Gap Diagnosis** | Organizations still treat `CLAUDE.md` as a dumping ground for both giant runbooks and hard security policies—paying a text-piece tax on every turn while still suffering silent policy violations. | `analysis/why-ladder/deterministic-hooks-and-harness-boundaries.md` |
 
 ---
 
@@ -78,14 +82,14 @@ In `labs/lab02_skills_hooks_and_progressive_disclosure.py`, we model a repositor
 
 | Metric | Always-On MCP + Prompt-Only Rules | Lazy `SKILL.md` + Deterministic Hooks | Verified Delta |
 | :--- | :---: | :---: | :---: |
-| **Per-Turn Capability Overhead (120 capabilities)** | `22,800 tokens` | `3,780 tokens` | **`-83.4%` token overhead** |
+| **Per-Turn Capability Overhead (120 capabilities)** | `22,800 text pieces` | `3,780 text pieces` | **`-83.4%` text-piece overhead** |
 | **Safety / Policy Violations (per 500 runs)** | `41 / 500` (`8.2%`) | `0 / 500` (`0.0%`) | **`-100%` violations** |
 
-**Causal Mechanism:** Progressive disclosure keeps 118+ inactive workflow bodies out of the prompt until triggered, directly reducing token movement and prefill latency (`waiting_or_movement`). Deterministic hooks evaluate invariants outside the neural network, collapsing probabilistic drift (`41/500`) to `0/500`.
+**Causal Mechanism:** Progressive disclosure keeps 118+ inactive workflow bodies out of the prompt until triggered, directly reducing text-piece movement and prefill latency (`waiting_or_movement`). Deterministic hooks evaluate invariants outside the neural network, collapsing probabilistic drift (`41/500`) to `0/500`.
 
 ---
 
 ## 6. Disproof Condition & Evidence Boundaries
 
 - **Disproof Test:** If loading all 120 full workflow descriptions on turn 0 incurs zero latency/cost penalty and zero routing degradation—and if prompt-only `NEVER` rules achieve `0/500` violations across long, noisy multi-turn traces—then progressive disclosure and deterministic hooks would be unnecessary complexity.
-- **Evidence Boundaries:** The nine target OSS repositories (`htmx`, `dayjs`, `slidev`, `pixijs`, `yt-dlp`, `stable-diffusion-webui`, `TheAlgorithms/Python`, `vue`, `react`), the manual-first requirement, and the 3-positive + 1-near-miss-negative trigger test come directly from `raw-material/assignments/fall2026/week3/README.md`. The `22,800 -> 3,780` token and `41/500 -> 0/500` violation figures are deterministic outputs of `labs/lab02_skills_hooks_and_progressive_disclosure.py`.
+- **Evidence Boundaries:** The nine target OSS repositories (`htmx`, `dayjs`, `slidev`, `pixijs`, `yt-dlp`, `stable-diffusion-webui`, `TheAlgorithms/Python`, `vue`, `react`), the manual-first requirement, and the 3-positive + 1-near-miss-negative trigger test come directly from `raw-material/assignments/fall2026/week3/README.md`. The `22,800 -> 3,780` text-piece and `41/500 -> 0/500` violation figures are deterministic outputs of `labs/lab02_skills_hooks_and_progressive_disclosure.py`.

@@ -1,5 +1,7 @@
-# Deep Survey 05: AI Security Scanning, Code Review, and the Understanding Bottleneck
+# Human Comprehension and False-Positive Noise Are the Real AI Code Bottleneck
 
+- **review_status:** draft_awaiting_meaning_review
+- **claims_allowed:** false
 - **Pillar:** 05 of 08 (`05-security-review-and-understanding-bottleneck`)
 - **Fundamental Limit:** `incentive_or_proxy_gap`
 - **Primary Pinned Local Sources:**
@@ -12,6 +14,8 @@
   - `labs/lab05_security_review_and_understanding_bottleneck.py` & `data/exports/lab-verification-results.json`
 
 ---
+
+> **Why does doubling code-generation speed with AI often slow down or break software delivery?** Teams measure lines written instead of human comprehension and verified security, flooding senior reviewers with oversized pull requests and 82%–86% false-positive security alerts until review queues saturate.
 
 ## 1. Executive Synthesis: Generating Code Is Cheap; Trusting and Reviewing It Is the Bottleneck
 

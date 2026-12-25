@@ -1,5 +1,7 @@
-# Deep Survey 03: Context Engineering, Spec-Driven Dev, and Authority Maps
+# Long Context Windows Fail Without Explicit Authority Maps
 
+- **review_status:** draft_awaiting_meaning_review
+- **claims_allowed:** false
 - **Pillar:** 03 of 08 (`03-context-engineering-specs-and-authority-maps`)
 - **Fundamental Limit:** `information`
 - **Primary Pinned Local Sources:**
@@ -14,9 +16,11 @@
 
 ---
 
+> **Why does feeding an entire repository into a huge context window often make a coding agent less accurate rather than more accurate?** Real repositories accumulate stale onboarding guides and outdated notes that contradict accepted architecture decisions, so adding more files without a strict precedence rule causes the model to follow prominent stale claims instead of binding production invariants.
+
 ## 1. Executive Synthesis: Long Context Windows Do Not Solve Contradictory Truth
 
-A persistent misconception in AI software engineering is that million-token context windows eliminate context management: "just feed the whole repository into the prompt." In real production codebases, dumping more files into context often **degrades** accuracy. Repositories accumulate historical drift—outdated `README.md` files, stale `AGENTS.md` onboarding guides, superseded ADRs, and postmortems that contradict comments in code. When an agent retrieves conflicting documents with no explicit precedence rule, it averages or picks the most prominent stale file rather than the binding production invariant.
+A persistent misconception in AI software engineering is that million-text-piece context windows eliminate context management: "just feed the whole repository into the prompt." In real production codebases, dumping more files into context often **degrades** accuracy. Repositories accumulate historical drift—outdated `README.md` files, stale `AGENTS.md` onboarding guides, superseded ADRs, and postmortems that contradict comments in code. When an agent retrieves conflicting documents with no explicit precedence rule, it averages or picks the most prominent stale file rather than the binding production invariant.
 
 CS146S addresses this directly through **context engineering**, **spec-driven development (RePPIT)**, and the Week 6 **Switchyard** webhook-delivery system—a deliberately constructed multi-service codebase where stale top-level documentation directly contradicts accepted Architecture Decision Records (ADRs) and real incident postmortems.
 
@@ -36,7 +40,7 @@ To counter vague prompts and silent drift, **Spec-Driven Development** (includin
 
 ## 3. Worked Anatomy: The Switchyard Authority Conflict (CS146S Week 6)
 
-The pinned Switchyard repository (`raw-material/assignments/fall2026/week6/app/`) is a textbook laboratory for **Context Conflict**. An agent that blindly trusts `AGENTS.md` or `README.md` will systematically break production invariants. Even worse, `AGENTS.md` and `README.md` disagree *with each other*, and *both* contradict the accepted ADR (`docs/adr/0009-at-least-once-delivery.md`, accepted `2026-01-13`), the active contract (`contracts/delivery.md`), and two 2026 incident postmortems:
+The pinned Switchyard repository (`raw-material/assignments/fall2026/week6/app/`) is a controlled testbed for **Context Conflict**. An agent that blindly trusts `AGENTS.md` or `README.md` will systematically break production invariants. Even worse, `AGENTS.md` and `README.md` disagree *with each other*, and *both* contradict the accepted ADR (`docs/adr/0009-at-least-once-delivery.md`, accepted `2026-01-13`), the active contract (`contracts/delivery.md`), and two 2026 incident postmortems:
 
 | System Invariant | `README.md` (Stale) | `AGENTS.md` (Stale) | `ADR-0009` + `contracts/delivery.md` (Authoritative) |
 | :--- | :--- | :--- | :--- |

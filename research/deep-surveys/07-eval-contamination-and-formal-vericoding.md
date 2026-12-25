@@ -1,5 +1,7 @@
-# Deep Survey 07: Evaluation Contamination, Private Benchmarks, and Formal Vericoding
+# Public Coding Leaderboards Break Under Contamination; Formal Proof Checkers Enforce Zero False Positives
 
+- **review_status:** draft_awaiting_meaning_review
+- **claims_allowed:** false
 - **Pillar:** 07 of 08 (`07-eval-contamination-and-formal-vericoding`)
 - **Fundamental Limit:** `boundary_constraint`
 - **Primary Pinned Local Sources:**
@@ -9,6 +11,8 @@
   - `labs/lab07_eval_contamination_and_formal_vericoding.py` & `data/exports/lab-verification-results.json`
 
 ---
+
+> **Why do models that top public coding leaderboards often fail when asked to merge real changes into private repositories?** Static public benchmarks leak into training data and rely on narrow unit tests that miss half of real merge failures, whereas offline private suites and mathematical proof checkers enforce a hard boundary against memorization and invalid code.
 
 ## 1. Executive Synthesis: Public Leaderboards Are Failing; Formal Oracles Are Rising
 
@@ -36,13 +40,13 @@ The core structural lesson is a **`boundary_constraint`** failure: whenever an e
 
 ## 3. The Neuro-Symbolic Counter-Movement: Formal Vericoding
 
-Unit tests only check a finite set of sample inputs; a clever or overfitted model can pass every unit test while still violating concurrency, memory-safety, or termination invariants. **Formal vericoding** pairs a probabilistic LLM generator with a deterministic, mathematically sound **formal verifier** (an SMT solver or dependent-type kernel). The LLM searches the massive space of candidate implementations and proof annotations; the verifier rejects every single candidate that leaves an unproved obligation.
+Unit tests only check a finite set of sample inputs; a clever or overfitted model can pass every unit test while still violating concurrency, memory-safety, or termination invariants. **Formal vericoding** pairs a probabilistic LLM generator with a deterministic, mathematically sound **formal verifier** (an SMT solver or dependent-type proof checker). The LLM searches the massive space of candidate implementations and proof annotations; the verifier rejects every single candidate that leaves an unproved obligation.
 
 Key verified milestones anchored in `raw-material/readings/end-to-end-sdlc-multi-lens-survey.md`:
 
 | Benchmark / System | Formal Stack | Verified Empirical Signal |
 | :--- | :--- | :--- |
-| **Vericoding Benchmark** | Dafny, Verus (Rust), Lean 4 | **`82%`** pass rate in Dafny, **`44%`** in Verus/Rust, **`27%`** in Lean 4—showing steep difficulty scaling with proof-kernel expressiveness |
+| **Vericoding Benchmark** | Dafny, Verus (Rust), Lean 4 | **`82%`** pass rate in Dafny, **`44%`** in Verus/Rust, **`27%`** in Lean 4—showing steep difficulty scaling with proof-checker expressiveness |
 | **Stanford VeriBench (NeurIPS 2026)** | Lean 4 / formal specs | Tracks **explicit `sorry` counts** so agents cannot silently cheat proofs by inserting axiomatic stubs |
 | **VERINA** | Formal verification benchmark | **`189` tasks** evaluating end-to-end specification, code synthesis, and proof generation |
 | **Nov 2026 Dafny 10-Step Workflow** | Dafny + SMT | Verified **`37` complex graph and transition algorithms**, including **Hopcroft-Tarjan triconnectivity** |

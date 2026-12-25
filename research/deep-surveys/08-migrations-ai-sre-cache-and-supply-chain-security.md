@@ -1,5 +1,7 @@
-# Deep Survey 08: Legacy Migrations, Post-Deploy AI SRE, Inference Cache Economics, and MCP Supply-Chain Security
+# Production Software Engineering Depends on Hybrid Migrations, Post-Alert AI SRE, Prefix Caching, and Pinned Tool Supply Chains
 
+- **review_status:** draft_awaiting_meaning_review
+- **claims_allowed:** false
 - **Pillar:** 08 of 08 (`08-migrations-ai-sre-cache-and-supply-chain-security`)
 - **Fundamental Limit:** `waiting_or_movement`
 - **Primary Pinned Local Sources:**
@@ -12,12 +14,14 @@
 
 ---
 
+> **Why do coding agents succeed on small new apps yet stall on enterprise codebases, burn 10× inference spend, or leak SSH keys?** Real engineering is dominated by massive legacy migrations, post-alert incident triage, quadratic multi-turn replay costs, and untrusted third-party tool descriptions—each governed by how much data must be moved, verified, and isolated.
+
 ## 1. Executive Synthesis: The Four Production Realities Beyond Writing New Code
 
-Most demos of coding agents stop at writing greenfield features on a laptop. In real enterprise software engineering, greenfield code is a small fraction of total lifecycle cost. Four production domains dominate real engineering budgets and risk profiles—and all four are tightly coupled to **`waiting_or_movement`** (token replay cost, blast-radius containment, incident triage latency, and cross-repository mechanical transformation):
+Most demos of coding agents stop at writing greenfield features on a laptop. In real enterprise software engineering, greenfield code is a small fraction of total lifecycle cost. Four production domains dominate real engineering budgets and risk profiles—and all four are tightly coupled to **`waiting_or_movement`** (text-piece replay cost, blast-radius containment, incident triage latency, and cross-repository mechanical transformation):
 1. **Large-Scale Legacy Migrations** (hybrid AST + LLM pipelines over hundreds of millions of lines of code).
 2. **Post-Deployment AI SRE & Self-Healing Ops** (moving from pre-alert anomaly noise to post-alert root-cause diagnosis).
-3. **Coding-Agent Inference & KV Prompt-Cache Economics** (taming quadratic $O(T^2)$ multi-turn token replay).
+3. **Coding-Agent Inference & KV Prompt-Cache Economics** (taming quadratic $O(T^2)$ multi-turn text-piece replay).
 4. **Agentic Supply-Chain & MCP Security** (defending against tool poisoning, rug pulls, and cross-tool exfiltration).
 
 ---
@@ -43,7 +47,7 @@ Traditional "AIOps" focused on *pre-alert* anomaly detection over noisy metric s
 
 ## 4. Pillar C: Quadratic $O(T^2)$ Agent Replay & KV Prompt-Cache Economics
 
-Unlike single-turn chatbots, coding agents append tool outputs across `40–100+` turns. Without prefix caching, turn $t$ re-sends all prior tokens, making total prefill input cost grow quadratically as $O(T^2)$.
+Unlike single-turn chatbots, coding agents append tool outputs across `40–100+` turns. Without prefix caching, turn $t$ re-sends all prior text pieces, making total prefill input cost grow quadratically as $O(T^2)$.
 
 Two architectural levers cut multi-turn inference spend by nearly an order of magnitude:
 1. **Byte-Identical KV Prefix Caching (~90% Read Discount):** Modern serving stacks discount cached prompt prefixes by roughly **90%** (for example, `$0.10/M -> $0.01/M` on Haiku 5.5 and Inception Mercury 3, with a modest `1.25×` cache-write surcharge on the first pass). However, **a single unstable byte near the top of the prompt**—such as injecting a per-turn timestamp, random UUID, or reordered tool list—invalidates the entire KV cache and snaps cost right back to uncached $O(T^2)$ pricing.

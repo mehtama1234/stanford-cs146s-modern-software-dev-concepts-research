@@ -1,5 +1,7 @@
-# Deep Survey 04: Agent-Ready Repositories and Loop Engineering
+# Immutable Feedback Cages Turn Compounding Agent Errors Into Reliable Loops
 
+- **review_status:** draft_awaiting_meaning_review
+- **claims_allowed:** false
 - **Pillar:** 04 of 08 (`04-agent-ready-repos-and-loop-engineering`)
 - **Fundamental Limit:** `feedback_or_delay`
 - **Primary Pinned Local Sources:**
@@ -12,6 +14,8 @@
   - `labs/lab04_agent_ready_repos_and_loop_engineering.py` & `data/exports/lab-verification-results.json`
 
 ---
+
+> **Why does a coding agent with a 15% per-step mistake rate collapse on multi-step tasks, and why do prompt tweaks fail to fix it?** Without fast local verification, per-step mistakes compound exponentially across steps; only a deterministic, tamper-proof feedback loop lets the agent catch and repair each fault before moving to the next step.
 
 ## 1. Executive Synthesis: Reliability Comes From the Verification Cage, Not One-Shot Genius
 
