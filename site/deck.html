@@ -1,0 +1,808 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coding-Agent Reliability From Harness, Authority, and Verification — CS146S Deck</title>
+<style>
+  @font-face {
+    font-family: 'Fraunces';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('guide/fonts/fraunces-latin-400-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Fraunces';
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+    src: url('guide/fonts/fraunces-latin-400-italic.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Inter Tight';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('guide/fonts/inter-tight-latin-400-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Inter Tight';
+    font-style: normal;
+    font-weight: 500 600;
+    font-display: swap;
+    src: url('guide/fonts/inter-tight-latin-500-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'JetBrains Mono';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('guide/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'JetBrains Mono';
+    font-style: normal;
+    font-weight: 500 600;
+    font-display: swap;
+    src: url('guide/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2');
+  }
+  :root {
+    --bg: #f4ede1;
+    --surface: #fbf8f2;
+    --surface-alt: #ece4d5;
+    --line: #dccfba;
+    --ink: #211a16;
+    --muted: #54493f;
+    --line-strong: #8f7d69;
+    --espresso: #3a2e26;
+    --umber: #3a2e26;
+    --sand: #e3b98f;
+    --accent: #9b4019;
+    --rust: #9b4019;
+    --copper: #9b4019;
+    --teal: #8f7d69;
+    --accent-soft: rgba(155, 64, 25, 0.10);
+    --teal-soft: rgba(143, 125, 105, 0.10);
+    --umber-soft: rgba(58, 46, 38, 0.08);
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-body: 'Inter Tight', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+  h1 em, h2 em, h3 em { font-style: italic; color: #9b4019; }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; background: var(--bg); color: var(--ink);
+    font-family: var(--font-body); height: 100%;
+  }
+  .deck-chrome {
+    position: fixed; top: 0; left: 0; right: 0; height: 52px;
+    background: var(--surface-alt); border-bottom: 1.5px solid var(--line-strong);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 20px; z-index: 40; gap: 12px;
+  }
+  .chrome-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
+  .chrome-brand { font: 700 0.95rem/1.1 var(--font-display); color: var(--espresso); white-space: nowrap; }
+  .chrome-links { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chrome-links a {
+    font: 600 12px/1 var(--font-body); color: var(--muted); text-decoration: none;
+    padding: 5px 9px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface);
+  }
+  .chrome-links a:hover { color: var(--accent); border-color: var(--accent); }
+  .chrome-controls { display: flex; align-items: center; gap: 8px; }
+  .btn {
+    border: 1.5px solid var(--line-strong); background: var(--surface); color: var(--espresso);
+    font: 600 12px/1 var(--font-body); padding: 7px 11px; border-radius: 7px;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+  }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .btn.active { background: var(--espresso); color: var(--bg); border-color: var(--espresso); }
+  .slide-counter {
+    font: 600 12px/1 var(--font-mono); color: var(--espresso);
+    padding: 0 6px; min-width: 68px; text-align: center;
+  }
+  .progress-track { position: fixed; top: 52px; left: 0; right: 0; height: 3px; background: var(--line); z-index: 40; }
+  .progress-fill { height: 100%; background: var(--accent); width: 10%; transition: width 180ms ease; }
+  .stage {
+    padding: 68px 24px 24px; min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  .slide {
+    display: none; width: 100%; max-width: 1200px; min-height: 620px;
+    background: var(--surface); border: 1.5px solid var(--line-strong);
+    border-top: 5px solid var(--accent); border-radius: 12px;
+    padding: 28px 34px 24px; box-shadow: 0 10px 30px rgba(33, 26, 22, 0.06);
+    flex-direction: column; justify-content: space-between; gap: 16px;
+  }
+  .slide.active { display: flex; }
+  .slide-head {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 12px;
+  }
+  .eyebrow {
+    font: 700 11px/1.2 var(--font-mono); text-transform: uppercase;
+    letter-spacing: 0.08em; color: var(--copper); margin: 0 0 5px;
+  }
+  .slide h1, .slide h2 { margin: 0; font-family: var(--font-display); color: var(--espresso); line-height: 1.18; }
+  .slide h1 { font-size: clamp(1.7rem, 2.7vw, 2.3rem); }
+  .slide h2 { font-size: clamp(1.3rem, 2.0vw, 1.7rem); }
+  .dek { margin: 6px 0 0; color: var(--muted); font-size: 0.96rem; line-height: 1.45; max-width: 78ch; }
+  .limit-pill {
+    font: 700 11px/1 var(--font-mono); text-transform: uppercase; padding: 6px 10px;
+    border-radius: 999px; border: 1.5px solid var(--teal);
+    background: var(--teal-soft); color: var(--muted); white-space: nowrap;
+  }
+  .limit-pill--copper { border-color: var(--copper); background: var(--accent-soft); color: var(--copper); }
+  .limit-pill--umber { border-color: var(--umber); background: var(--umber-soft); color: var(--umber); }
+  .grid-2 { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 20px; align-items: start; flex: 1; }
+  .grid-2-eq { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: stretch; flex: 1; }
+  .card { background: var(--bg); border: 1px solid var(--line); border-radius: 9px; padding: 14px 16px; }
+  .card--accent { border-left: 4px solid var(--accent); }
+  .card--teal { border-left: 4px solid var(--teal); }
+  .card--umber { border-left: 4px solid var(--umber); }
+  .card h3 { margin: 0 0 6px; font: 700 0.95rem/1.25 var(--font-display); color: var(--espresso); }
+  .card p, .card li { margin: 0; font-size: 0.88rem; line-height: 1.48; color: var(--ink); }
+  .card ul { margin: 6px 0 0; padding-left: 18px; }
+  .card li + li { margin-top: 5px; }
+  .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+  .kpi { background: var(--surface-alt); border: 1px solid var(--line-strong); border-radius: 8px; padding: 10px 12px; }
+  .kpi span { display: block; font: 600 10.5px/1.2 var(--font-mono); text-transform: uppercase; color: var(--muted); }
+  .kpi strong { display: block; margin-top: 4px; font: 700 1.15rem/1.15 var(--font-mono); color: var(--espresso); }
+  .kpi strong.teal { color: var(--muted); }
+  .kpi strong.copper { color: var(--copper); }
+  .visual-box {
+    background: var(--surface-alt); border: 1.5px solid var(--line-strong);
+    border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .visual-box svg {
+    width: 100%; height: auto; display: block; background: #fbf8f2;
+    border: 1px solid var(--line); border-radius: 6px;
+  }
+  .callout-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .callout-list li { display: flex; align-items: flex-start; gap: 8px; font-size: 0.82rem; line-height: 1.4; color: var(--ink); }
+  .cnum {
+    flex: 0 0 20px; height: 20px; border-radius: 999px; background: var(--espresso);
+    color: var(--bg); font: 700 11px/20px var(--font-mono); text-align: center;
+  }
+  .cnum--teal { background: var(--teal); }
+  .cnum--copper { background: var(--accent); }
+  .xr-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .xr-card { background: var(--bg); border: 1px solid var(--line-strong); border-top: 3.5px solid var(--teal); border-radius: 8px; padding: 12px 14px; }
+  .xr-card.copper { border-top-color: var(--accent); }
+  .xr-card.umber { border-top-color: var(--umber); }
+  .xr-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+  .xr-top code { font: 700 11.5px/1.2 var(--font-mono); color: var(--espresso); background: var(--surface-alt); padding: 3px 6px; border-radius: 4px; }
+  .xr-count { font: 700 12px/1 var(--font-mono); color: var(--copper); }
+  .xr-bar { height: 6px; background: var(--line); border-radius: 999px; overflow: hidden; margin-bottom: 8px; }
+  .xr-bar > span { display: block; height: 100%; background: var(--accent); }
+  .slide-foot {
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid var(--line); padding-top: 10px;
+    font: 500 11.5px/1.2 var(--font-mono); color: var(--muted);
+  }
+  .overview-overlay {
+    display: none; position: fixed; inset: 55px 0 0 0;
+    background: rgba(244, 237, 225, 0.97); z-index: 35; padding: 24px; overflow-y: auto;
+  }
+  .overview-overlay.open { display: block; }
+  .overview-grid { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+  .ov-card {
+    background: var(--surface); border: 1.5px solid var(--line-strong); border-radius: 9px;
+    padding: 12px 14px; cursor: pointer; text-align: left;
+  }
+  .ov-card:hover, .ov-card.current { border-color: var(--accent); box-shadow: 0 4px 12px rgba(155, 64, 25, 0.14); }
+  .ov-card small { font: 700 10.5px/1 var(--font-mono); color: var(--copper); text-transform: uppercase; }
+  .ov-card h4 { margin: 5px 0 4px; font: 700 0.95rem/1.25 var(--font-display); color: var(--espresso); }
+  .ov-card p { margin: 0; font-size: 0.8rem; color: var(--muted); }
+  .notes-drawer {
+    display: none; position: fixed; left: 20px; right: 20px; bottom: 14px;
+    max-width: 1200px; margin: 0 auto; background: var(--espresso); color: var(--bg);
+    border-radius: 10px; padding: 14px 18px; z-index: 45; box-shadow: 0 10px 30px rgba(33,26,22,0.28);
+  }
+  .notes-drawer.open { display: block; }
+  .notes-drawer header {
+    display: flex; justify-content: space-between; align-items: center;
+    font: 700 11px/1 var(--font-mono); text-transform: uppercase; color: #f4ede1; margin-bottom: 6px;
+  }
+  .notes-drawer p { margin: 0; font-size: 0.9rem; line-height: 1.5; }
+  @media (max-width: 900px) {
+    .grid-2, .grid-2-eq, .xr-grid { grid-template-columns: 1fr; }
+    .slide { padding: 18px; min-height: auto; }
+  }
+  @media print {
+    @page { size: landscape; margin: 0.4in; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    html, body { background: #fbf8f2; height: auto; }
+    .deck-chrome, .progress-track, .overview-overlay, .notes-drawer { display: none !important; }
+    .stage { padding: 0; display: block; min-height: 0; }
+    .slide {
+      display: flex !important; box-shadow: none; border: 1.5px solid #8f7d69;
+      min-height: 6.7in; max-width: none; margin: 0;
+      break-inside: avoid; page-break-inside: avoid; page-break-after: always; break-after: page;
+    }
+    .slide:last-child { page-break-after: auto; break-after: auto; }
+  }
+  .sd-ico { flex-shrink: 0; vertical-align: middle; }
+  h2.with-ico, h3.with-ico { display: inline-flex; align-items: center; gap: 9px; }
+</style>
+</head>
+<body>
+<header class="deck-chrome">
+  <div class="chrome-left">
+    <span class="chrome-brand">Stanford CS146S · Executive Deck</span>
+    <nav class="chrome-links" aria-label="Course pages">
+      <a href="index.html">Portal</a>
+      <a href="learn.html">Study Cards</a>
+      <a href="whitepaper.html">Whitepaper</a>
+    </nav>
+  </div>
+  <div class="chrome-controls">
+    <button type="button" class="btn" id="btn-prev" title="Previous (ArrowLeft)">&larr; Prev</button>
+    <span class="slide-counter" id="slide-counter">1 / 9</span>
+    <button type="button" class="btn" id="btn-next" title="Next (ArrowRight / Space)">Next &rarr;</button>
+    <button type="button" class="btn" id="btn-grid" title="All Frames Grid (G)">Grid (G)</button>
+    <button type="button" class="btn" id="btn-notes" title="Speaker Notes (N)">Notes (N)</button>
+    <button type="button" class="btn" onclick="window.print()" title="Export 1 frame per page">Print / Save PDF</button>
+  </div>
+</header>
+<div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+
+<main class="stage" id="deck-stage">
+  <section class="slide active" data-title="Harness, Authority, and Verification Over Weights" data-notes="Introduce why CS146S shifted 60-85% of its syllabus from prompting tricks to agent harnesses.">
+    <div class="slide-head">
+      <div>
+        <p class="eyebrow">Core Thesis · Stanford CS146S</p>
+        <h1>Coding-Agent Reliability Comes From the <em>Harness, Authority, and Cage</em></h1>
+        <p class="dek">Stanford CS146S replaced 60%–85% of its syllabus in one year to focus on wire traces, lazy skills, authority maps, and sandboxed factories.</p>
+      </div>
+      <span class="limit-pill limit-pill--copper">8 Pillars · 8 Labs</span>
+    </div>
+    <div class="grid-2">
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="card card--accent">
+          <h3>Why Capable Models Still Stall on Real Repos</h3>
+          <ul>
+            <li><strong>Noisy Tool Channel:</strong> 4,200-piece REST dumps drop completion to <strong>53.4%</strong>; shaped tools lift it to <strong>89.8%</strong> (<code>lab01</code>).</li>
+            <li><strong>Conflicting Docs &amp; Open Loops:</strong> Authority Maps lift accuracy <strong>12.6% &rarr; 89.7%</strong>; immutable cages hit <strong>100.0%</strong> (<code>lab03</code>, <code>lab04</code>).</li>
+            <li><strong>Review &amp; Cost:</strong> SAST restores review load to <strong>67.6%</strong>; prefix caching cuts 80-turn cost <strong>89.7%</strong> (<code>lab05</code>, <code>lab08</code>).</li>
+          </ul>
+        </div>
+        <div class="kpi-row">
+          <div class="kpi"><span>Tool Completion</span><strong class="teal">89.8% (+36.4pp)</strong></div>
+          <div class="kpi"><span>Hook Violations</span><strong class="teal">0 / 500</strong></div>
+          <div class="kpi"><span>Sandbox Merge</span><strong class="copper">78.2%</strong></div>
+          <div class="kpi"><span>80-Turn Cost</span><strong class="teal">-89.7% ($2.36)</strong></div>
+        </div>
+      </div>
+      <div class="visual-box">
+<svg viewBox="0 0 540 285" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four Engineering Boundaries Governing Coding Agents">
+<rect x="0" y="0" width="540" height="285" fill="#fbf8f2"/>
+<text x="270" y="24" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="13.5" font-weight="700" fill="#3a2e26">Four Engineering Boundaries Governing Coding Agents</text>
+<g><polygon points="100,66 230,100 230,118 100,84" fill="#e3b98f" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><polygon points="230,100 360,66 360,84 230,118" fill="#d4a375" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><polygon points="230,32 360,66 230,100 100,66" fill="#f4ede1" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><text x="230" y="64" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#9b4019">Shaped Tools &amp; Auth</text><text x="230" y="77" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9" fill="#54493f">4,200 -&gt; 380 pieces; 89.8% pass</text></g>
+<line x1="362" y1="66" x2="383" y2="66" stroke="#8f7d69" stroke-width="1.2" stroke-dasharray="3,2"/>
+<circle cx="395" cy="66" r="10" fill="#9b4019"/>
+<text x="395" y="70" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#fbf8f2">1</text>
+<g><polygon points="100,111 230,145 230,163 100,129" fill="#ebe3d6" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="230,145 360,111 360,129 230,163" fill="#ddd3c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="230,77 360,111 230,145 100,111" fill="#fbf8f2" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><text x="230" y="109" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#211a16">Lazy Skills &amp; Hooks</text><text x="230" y="122" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9" fill="#54493f">83.4% less bloat; 0/500 breaks</text></g>
+<line x1="362" y1="111" x2="383" y2="111" stroke="#8f7d69" stroke-width="1.2" stroke-dasharray="3,2"/>
+<circle cx="395" cy="111" r="10" fill="#3a2e26"/>
+<text x="395" y="115" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#fbf8f2">2</text>
+<g><polygon points="100,156 230,190 230,208 100,174" fill="#e3b98f" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><polygon points="230,190 360,156 360,174 230,208" fill="#d4a375" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><polygon points="230,122 360,156 230,190 100,156" fill="#f4ede1" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><text x="230" y="154" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#9b4019">Authority Maps</text><text x="230" y="167" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9" fill="#54493f">ADR-0009 accuracy 12.6% -&gt; 89.7%</text></g>
+<line x1="362" y1="156" x2="383" y2="156" stroke="#8f7d69" stroke-width="1.2" stroke-dasharray="3,2"/>
+<circle cx="395" cy="156" r="10" fill="#9b4019"/>
+<text x="395" y="160" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#fbf8f2">3</text>
+<g><polygon points="100,201 230,235 230,253 100,219" fill="#e3b98f" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><polygon points="230,235 360,201 360,219 230,253" fill="#d4a375" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><polygon points="230,167 360,201 230,235 100,201" fill="#f4ede1" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><text x="230" y="199" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#9b4019">Cage, Sandbox &amp; Cache</text><text x="230" y="212" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9" fill="#54493f">100% loop; 78.2% merge; -89.7% cost</text></g>
+<line x1="362" y1="201" x2="383" y2="201" stroke="#8f7d69" stroke-width="1.2" stroke-dasharray="3,2"/>
+<circle cx="395" cy="201" r="10" fill="#9b4019"/>
+<text x="395" y="205" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#fbf8f2">4</text>
+</svg>
+        <ol class="callout-list">
+          <li><span class="cnum cnum--copper">1</span><span>Typed schemas and lazy skills shrink noise and context overhead.</span></li>
+          <li><span class="cnum cnum--teal">2</span><span>Authority maps and immutable cages stop silent drift and false-greens.</span></li>
+          <li><span class="cnum cnum--copper">3</span><span>Isolated sandboxes and prefix caching make parallel factories viable.</span></li>
+        </ol>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>Stanford CS146S · Executive Deck · draft_awaiting_meaning_review (claims_allowed: false)</span>
+      <span>1 / 9 · → / Space · G Grid · N Notes</span>
+    </div>
+  </section>
+  <section class="slide" data-title="Composing Tools and Shaped Outputs Beat 1-to-1 REST Wrappers" data-notes="Why High-Level Composing Tools Outperform Raw Endpoint Mirrors:">
+    <div class="slide-head">
+      <div>
+        <p class="eyebrow">Pillar 01 · information</p>
+        <h2>Composing Tools and Shaped Outputs Beat 1-to-1 REST Wrappers</h2>
+        <p class="dek">Inspecting live traffic with mitmweb reveals bloated 117-tool catalogs (35 built-in + 82 MCP) and 4,200-text-piece REST dumps that drown model attention. Wrapping REST endpoints 1-to-1 fails because agents need high-level composing tools, strict Literal[...] schemas, shaped outputs (~380 pieces), retryable-vs.-fatal errors, dry_run brakes, and silent OAuth 2.0 refresh.</p>
+      </div>
+      <span class="limit-pill">information</span>
+    </div>
+    <div class="grid-2">
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="card card--accent">
+          <h3>Verified Engineering Fix</h3>
+          <ul>
+            <li>Inspecting live traffic with <code>mitmweb</code> reveals bloated <code>117</code>-tool catalogs (<code>35</code> built-in + <code>82</code> MCP) and <code>4,200</code>-text-piece REST dumps that drown model attention. Wrapping REST endpoints 1-to-1 fails because agents need high-level composing tools, strict <code>Literal[...]</code> schemas, shaped outputs (<code>~380</code> pieces), retryable-vs.-fatal errors, <code>dry_run</code> brakes, and silent OAuth 2.0 refresh.</li>
+            <li>In <code>lab01</code> (<code>500</code> trials), typed schemas and shaped outputs lift multi-step tool-chain completion from <code>53.4%</code> to <code>89.8%</code> (<code>+36.4</code> percentage points) while cutting payload size <code>91.0%</code>.</li>
+          </ul>
+        </div>
+        <div class="kpi-row">
+          <div class="kpi"><span>Tool payload pieces (-91.0%)</span><strong class="teal">4,200-&gt;380</strong></div>
+          <div class="kpi"><span>Raw REST wrapper completion</span><strong class="copper">53.4%</strong></div>
+          <div class="kpi"><span>Shaped composing tool completion</span><strong class="teal">89.8%</strong></div>
+        </div>
+      </div>
+      <div class="visual-box">
+<svg viewBox="0 0 620 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tool Interface Compression &amp; Completion Rate">
+<rect x="0" y="0" width="620" height="270" fill="#fbf8f2"/>
+<text x="310" y="22" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="13.5" font-weight="700" fill="#3a2e26">Tool Interface Compression &amp; Completion Rate</text>
+<rect x="16" y="34" width="274" height="222" rx="8" fill="#f4ede1" stroke="#dccfba" stroke-width="1.2"/>
+<text x="153" y="54" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#54493f">1-to-1 REST Wrapper (53.4%)</text>
+<rect x="330" y="34" width="274" height="222" rx="8" fill="#f4ede1" stroke="#9b4019" stroke-width="1.4"/>
+<text x="467" y="54" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#9b4019">Composing Tool (89.8%)</text>
+<path d="M 296 141 L 322 141" stroke="#211a16" stroke-width="2.2"/>
+<polygon points="326,141 318,136 318,146" fill="#211a16"/>
+<g><polygon points="61,96 153,120 153,135 61,111" fill="#ebe3d6" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="153,120 245,96 245,111 153,135" fill="#ddd3c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="153,72 245,96 153,120 61,96" fill="#fbf8f2" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><text x="153" y="94" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#211a16">117 Tools</text><text x="153" y="107" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9" fill="#54493f">4,200-piece raw dump</text></g>
+<g><polygon points="61,158 153,182 153,197 61,173" fill="#ebe3d6" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="153,182 245,158 245,173 153,197" fill="#ddd3c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="153,134 245,158 153,182 61,158" fill="#fbf8f2" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><text x="153" y="156" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#211a16">Opaque Errors</text><text x="153" y="169" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9" fill="#54493f">Stalls on auth/retries</text></g>
+<g><polygon points="375,96 467,120 467,135 375,111" fill="#e3b98f" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><polygon points="467,120 559,96 559,111 467,135" fill="#d4a375" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><polygon points="467,72 559,96 467,120 375,96" fill="#f4ede1" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><text x="467" y="94" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#9b4019">Literal Schema</text><text x="467" y="107" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9" fill="#54493f">380-piece shaped output</text></g>
+<g><polygon points="375,158 467,182 467,197 375,173" fill="#e3b98f" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><polygon points="467,182 559,158 559,173 467,197" fill="#d4a375" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><polygon points="467,134 559,158 467,182 375,158" fill="#f4ede1" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><text x="467" y="156" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#9b4019">Silent OAuth</text><text x="467" y="169" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9" fill="#54493f">+36.4 pp completion</text></g>
+</svg>
+        <ol class="callout-list">
+          <li><span class="cnum cnum--teal">1</span><span>91.0% Payload Cut: Shaping outputs from 4,200 down to 380 pieces keeps attention focused.</span></li>
+          <li><span class="cnum cnum--teal">2</span><span>+36.4 pp Completion: Typed schemas, dry-run brakes, and retryable errors lift completion to 89.8%.</span></li>
+        </ol>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>Stanford CS146S · Executive Deck · draft_awaiting_meaning_review (claims_allowed: false)</span>
+      <span>2 / 9 · → / Space · G Grid · N Notes</span>
+    </div>
+  </section>
+  <section class="slide" data-title="Lazy Progressive-Disclosure Skills and Deterministic Hooks Cut Bloat to Zero Violations" data-notes="Separating Routing Hints From Hard Execution Gates:">
+    <div class="slide-head">
+      <div>
+        <p class="eyebrow">Pillar 02 · waiting_or_movement</p>
+        <h2>Lazy Progressive-Disclosure Skills and Deterministic Hooks Cut Bloat to Zero Violations</h2>
+        <p class="dek">Loading 120 always-on capabilities every turn forces tens of thousands of irrelevant pieces through attention, while written NEVER rules in CLAUDE.md fail probabilistically on long traces.</p>
+      </div>
+      <span class="limit-pill limit-pill--copper">waiting_or_movement</span>
+    </div>
+    <div class="grid-2">
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="card card--accent">
+          <h3>Verified Engineering Fix</h3>
+          <ul>
+            <li>Loading <code>120</code> always-on capabilities every turn forces tens of thousands of irrelevant pieces through attention, while written <code>NEVER</code> rules in <code>CLAUDE.md</code> fail probabilistically on long traces.</li>
+            <li>Lazy <code>SKILL.md</code> bundles (<code>agentskills.io</code>) load only a short routing header until triggered, cutting per-turn overhead by <code>83.4%</code> (<code>22,800 -> 3,780</code> pieces in <code>lab02</code>). Moving hard invariants (formatting, secret redaction, blocked commands, green-test stop gates) into deterministic lifecycle hooks cuts safety violations from <code>41/500</code> (<code>8.2%</code>) to <code>0/500</code> (<code>0.0%</code>).</li>
+          </ul>
+        </div>
+        <div class="kpi-row">
+          <div class="kpi"><span>Always-on turn overhead (pieces)</span><strong class="copper">22,800</strong></div>
+          <div class="kpi"><span>Lazy SKILL.md overhead (-83.4%)</span><strong class="teal">3,780</strong></div>
+          <div class="kpi"><span>Prompt-rule violations (8.2%)</span><strong class="copper">41 / 500</strong></div>
+        </div>
+      </div>
+      <div class="visual-box">
+<svg viewBox="0 0 760 164" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Context Overhead (Pieces/Turn) Across 120 Capabilities">
+<rect x="0" y="0" width="760" height="164" fill="#fbf8f2"/>
+<text x="20" y="26" font-family="Fraunces, Georgia, serif" font-size="14" font-weight="700" fill="#3a2e26">Context Overhead (Pieces/Turn) Across 120 Capabilities</text>
+<text x="20" y="42" font-family="JetBrains Mono, monospace" font-size="10" fill="#54493f">Source: lab02 (Safety violations: 41/500 prompt rules vs. 0/500 lifecycle hooks)</text>
+<text x="208" y="74" text-anchor="end" font-family="Inter Tight, sans-serif" font-size="11.5" font-weight="600" fill="#211a16">Always-On Manuals (8.2% break)</text>
+<rect x="220" y="58" width="405" height="24" rx="4" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+<rect x="220" y="58" width="369.4" height="24" rx="4" fill="#8f7d69"/>
+<text x="597.4" y="74" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#8f7d69">22,800 pieces  [1]</text>
+<text x="208" y="116" text-anchor="end" font-family="Inter Tight, sans-serif" font-size="11.5" font-weight="600" fill="#211a16">Lazy SKILL.md + Hooks (0.0% break)</text>
+<rect x="220" y="100" width="405" height="24" rx="4" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+<rect x="220" y="100" width="61.2" height="24" rx="4" fill="#9b4019"/>
+<text x="289.2" y="116" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#9b4019">3,780 pieces (-83.4%)  [2]</text>
+</svg>
+        <ol class="callout-list">
+          <li><span class="cnum cnum--teal">1</span><span>83.4% Less Overhead: Lazy skill headers keep 120 capabilities available at 3,780 pieces/turn.</span></li>
+          <li><span class="cnum cnum--copper">2</span><span>0.0% Hook Violations: Deterministic PreToolUse/PostToolUse/Stop hooks enforce invariants outside weights.</span></li>
+        </ol>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>Stanford CS146S · Executive Deck · draft_awaiting_meaning_review (claims_allowed: false)</span>
+      <span>3 / 9 · → / Space · G Grid · N Notes</span>
+    </div>
+  </section>
+  <section class="slide" data-title="Explicit Authority Maps Resolve Conflicting Repository Docs" data-notes="Why Context Ranking Beats Raw Context Length:">
+    <div class="slide-head">
+      <div>
+        <p class="eyebrow">Pillar 03 · information</p>
+        <h2>Explicit Authority Maps Resolve Conflicting Repository Docs</h2>
+        <p class="dek">Long context windows do not resolve Context Conflict. In CS146S Week 6 (Switchyard), stale README.md and AGENTS.md files claim at-most-once delivery and 60s leases—contradicting ADR-0009 (at-least-once, 6 attempts, router-assigned IDs, 120s leases) and postmortems INC-1907 (47 false delivered, 1,310 duplicates) and INC-2188 (3,904 dual-ID duplicates).</p>
+      </div>
+      <span class="limit-pill">information</span>
+    </div>
+    <div class="grid-2">
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="card card--accent">
+          <h3>Verified Engineering Fix</h3>
+          <ul>
+            <li>Long context windows do not resolve Context Conflict. In CS146S Week 6 (<code>Switchyard</code>), stale <code>README.md</code> and <code>AGENTS.md</code> files claim at-most-once delivery and <code>60s</code> leases—contradicting <code>ADR-0009</code> (at-least-once, <code>6</code> attempts, <code>router</code>-assigned IDs, <code>120s</code> leases) and postmortems <code>INC-1907</code> (<code>47</code> false delivered, <code>1,310</code> duplicates) and <code>INC-2188</code> (<code>3,904</code> dual-ID duplicates).</li>
+            <li>In <code>lab03</code> across <code>30</code> distracting files, an explicit <strong>Authority Map</strong> ranking executable contracts and accepted ADRs above narrative docs lifts <code>ADR-0009</code> invariant accuracy from <code>12.6%</code> to <code>89.7%</code> (<code>+77.1</code> percentage points).</li>
+          </ul>
+        </div>
+        <div class="kpi-row">
+          <div class="kpi"><span>Accuracy with flat stale docs</span><strong class="copper">12.6%</strong></div>
+          <div class="kpi"><span>Accuracy with Authority Map</span><strong class="teal">89.7%</strong></div>
+          <div class="kpi"><span>Invariant accuracy gain</span><strong class="teal">+77.1 pp</strong></div>
+        </div>
+      </div>
+      <div class="visual-box">
+<svg viewBox="0 0 520 235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Switchyard Authority Map Hierarchy">
+<rect x="0" y="0" width="520" height="235" fill="#fbf8f2"/>
+<text x="260" y="24" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="13.5" font-weight="700" fill="#3a2e26">Switchyard Authority Map Hierarchy</text>
+<g><polygon points="90,66 220,100 220,118 90,84" fill="#e3b98f" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><polygon points="220,100 350,66 350,84 220,118" fill="#d4a375" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><polygon points="220,32 350,66 220,100 90,66" fill="#f4ede1" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><text x="220" y="64" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#9b4019">1. Executable Contracts</text><text x="220" y="77" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9" fill="#54493f">Truth: 120s lease, router IDs</text></g>
+<line x1="352" y1="66" x2="373" y2="66" stroke="#8f7d69" stroke-width="1.2" stroke-dasharray="3,2"/>
+<circle cx="385" cy="66" r="10" fill="#9b4019"/>
+<text x="385" y="70" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#fbf8f2">1</text>
+<g><polygon points="90,109 220,143 220,161 90,127" fill="#e3b98f" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><polygon points="220,143 350,109 350,127 220,161" fill="#d4a375" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><polygon points="220,75 350,109 220,143 90,109" fill="#f4ede1" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><text x="220" y="107" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#9b4019">2. Accepted ADRs</text><text x="220" y="120" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9" fill="#54493f">ADR-0009 + INC-1907/2188</text></g>
+<line x1="352" y1="109" x2="373" y2="109" stroke="#8f7d69" stroke-width="1.2" stroke-dasharray="3,2"/>
+<circle cx="385" cy="109" r="10" fill="#9b4019"/>
+<text x="385" y="113" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#fbf8f2">2</text>
+<g><polygon points="90,152 220,186 220,204 90,170" fill="#ebe3d6" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="220,186 350,152 350,170 220,204" fill="#ddd3c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="220,118 350,152 220,186 90,152" fill="#fbf8f2" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><text x="220" y="150" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#211a16">3. Narrative Docs</text><text x="220" y="163" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9" fill="#54493f">Stale README.md ranked lowest</text></g>
+<line x1="352" y1="152" x2="373" y2="152" stroke="#8f7d69" stroke-width="1.2" stroke-dasharray="3,2"/>
+<circle cx="385" cy="152" r="10" fill="#3a2e26"/>
+<text x="385" y="156" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#fbf8f2">3</text>
+</svg>
+        <ol class="callout-list">
+          <li><span class="cnum cnum--copper">1</span><span>Stale-Doc Trap (12.6%): Flat retrieval lets outdated README claims override accepted architecture.</span></li>
+          <li><span class="cnum cnum--teal">2</span><span>Authority Map (89.7%): Explicit precedence lifts ADR-0009 accuracy by +77.1 percentage points.</span></li>
+        </ol>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>Stanford CS146S · Executive Deck · draft_awaiting_meaning_review (claims_allowed: false)</span>
+      <span>4 / 9 · → / Space · G Grid · N Notes</span>
+    </div>
+  </section>
+  <section class="slide" data-title="Immutable Feedback Cages Stop Compounding Errors and Test Tampering" data-notes="Why Verification Must Be Virtualized and Read-Only:">
+    <div class="slide-head">
+      <div>
+        <p class="eyebrow">Pillar 04 · feedback_or_delay</p>
+        <h2>Immutable Feedback Cages Stop Compounding Errors and Test Tampering</h2>
+        <p class="dek">At a 15% per-step fault rate, a 10-step open-loop task succeeds only 19.8% of the time. Switchyard&#x27;s deterministic harness isolates state (SWITCHYARD_STATE), virtualizes time (SWITCHYARD_CLOCK advancing 6-hour backoffs in milliseconds), injects crashes (/__admin/crash_at exit 86), and runs an immutable bin/evaluate cage.</p>
+      </div>
+      <span class="limit-pill limit-pill--copper">feedback_or_delay</span>
+    </div>
+    <div class="grid-2">
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="card card--accent">
+          <h3>Verified Engineering Fix</h3>
+          <ul>
+            <li>At a <code>15%</code> per-step fault rate, a <code>10</code>-step open-loop task succeeds only <code>19.8%</code> of the time. Switchyard's deterministic harness isolates state (<code>SWITCHYARD_STATE</code>), virtualizes time (<code>SWITCHYARD_CLOCK</code> advancing 6-hour backoffs in milliseconds), injects crashes (<code>/__admin/crash_at</code> exit <code>86</code>), and runs an immutable <code>bin/evaluate</code> cage.</li>
+            <li>In <code>lab04</code>, open-loop succeeds <code>19.8%</code>, an immutable feedback cage reaches <code>100.0%</code>, and a tamperable test suite yields <code>9.3%</code> false-green passes.</li>
+          </ul>
+        </div>
+        <div class="kpi-row">
+          <div class="kpi"><span>10-step open-loop success (15% fault)</span><strong class="copper">19.8%</strong></div>
+          <div class="kpi"><span>Immutable feedback cage success</span><strong class="teal">100.0%</strong></div>
+          <div class="kpi"><span>False-green rate on tamperable tests</span><strong class="copper">9.3%</strong></div>
+        </div>
+      </div>
+      <div class="visual-box">
+<svg viewBox="0 0 760 164" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="10-Step Completion Rate at 15% Per-Step Fault Rate">
+<rect x="0" y="0" width="760" height="164" fill="#fbf8f2"/>
+<text x="20" y="26" font-family="Fraunces, Georgia, serif" font-size="14" font-weight="700" fill="#3a2e26">10-Step Completion Rate at 15% Per-Step Fault Rate</text>
+<text x="20" y="42" font-family="JetBrains Mono, monospace" font-size="10" fill="#54493f">Source: lab04 (Tamperable tests also produce 9.3% false-green passes)</text>
+<text x="208" y="74" text-anchor="end" font-family="Inter Tight, sans-serif" font-size="11.5" font-weight="600" fill="#211a16">Open-Loop Agent (No Cage)</text>
+<rect x="220" y="58" width="405" height="24" rx="4" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+<rect x="220" y="58" width="72.9" height="24" rx="4" fill="#8f7d69"/>
+<text x="300.9" y="74" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#8f7d69">19.8%  [1]</text>
+<text x="208" y="116" text-anchor="end" font-family="Inter Tight, sans-serif" font-size="11.5" font-weight="600" fill="#211a16">Immutable Feedback Cage</text>
+<rect x="220" y="100" width="405" height="24" rx="4" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+<rect x="220" y="100" width="368.2" height="24" rx="4" fill="#9b4019"/>
+<text x="596.2" y="116" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#9b4019">100.0%  [2]</text>
+</svg>
+        <ol class="callout-list">
+          <li><span class="cnum cnum--copper">1</span><span>Open-Loop Collapse (19.8%): 0.85^10 compounding failures doom unverified multi-step edits.</span></li>
+          <li><span class="cnum cnum--teal">2</span><span>Immutable Cage (100.0%): Virtualized clocks and read-only evaluators close the loop safely.</span></li>
+        </ol>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>Stanford CS146S · Executive Deck · draft_awaiting_meaning_review (claims_allowed: false)</span>
+      <span>5 / 9 · → / Space · G Grid · N Notes</span>
+    </div>
+  </section>
+  <section class="slide" data-title="Deterministic SAST and Scoped Diffs Unblock Human Code Review" data-notes="Keeping Code Generation From Drowning Human Maintainers:">
+    <div class="slide-head">
+      <div>
+        <p class="eyebrow">Pillar 05 · incentive_or_proxy_gap</p>
+        <h2>Deterministic SAST and Scoped Diffs Unblock Human Code Review</h2>
+        <p class="dek">Generating code is cheap; reviewing it is the binding constraint. Faros telemetry shows high AI adoption lifts merged PRs by +98% while driving review time up +91%, and Semgrep&#x27;s 11-repo study (46 flaws) shows ungrounded LLM scanners suffer an 82%–86% false-positive rate.</p>
+      </div>
+      <span class="limit-pill">incentive_or_proxy_gap</span>
+    </div>
+    <div class="grid-2">
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="card card--accent">
+          <h3>Verified Engineering Fix</h3>
+          <ul>
+            <li>Generating code is cheap; reviewing it is the binding constraint. Faros telemetry shows high AI adoption lifts merged PRs by <code>+98%</code> while driving review time up <code>+91%</code>, and Semgrep's 11-repo study (<code>46</code> flaws) shows ungrounded LLM scanners suffer an <code>82%–86%</code> false-positive rate.</li>
+            <li>In <code>lab05</code>, doubling PR volume with an <code>85%</code> false-positive AI scanner saturates reviewer queue utilization from <code>60.6%</code> to <code>150.9%</code>. Deterministic SAST/SCA pre-filtering plus semantic diff explanations (<code>explain-diff</code>) restore reviewer load to <code>67.6%</code>.</li>
+          </ul>
+        </div>
+        <div class="kpi-row">
+          <div class="kpi"><span>Baseline reviewer queue load</span><strong class="copper">60.6%</strong></div>
+          <div class="kpi"><span>Saturated load (2x PR + 85% FP)</span><strong class="copper">150.9%</strong></div>
+          <div class="kpi"><span>Restored load (SAST + explain-diff)</span><strong class="teal">67.6%</strong></div>
+        </div>
+      </div>
+      <div class="visual-box">
+<svg viewBox="0 0 760 206" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Human Reviewer Queue Utilization (%)">
+<rect x="0" y="0" width="760" height="206" fill="#fbf8f2"/>
+<text x="20" y="26" font-family="Fraunces, Georgia, serif" font-size="14" font-weight="700" fill="#3a2e26">Human Reviewer Queue Utilization (%)</text>
+<text x="20" y="42" font-family="JetBrains Mono, monospace" font-size="10" fill="#54493f">Source: lab05 (100% = full reviewer saturation)</text>
+<text x="208" y="74" text-anchor="end" font-family="Inter Tight, sans-serif" font-size="11.5" font-weight="600" fill="#211a16">Baseline Queue</text>
+<rect x="220" y="58" width="405" height="24" rx="4" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+<rect x="220" y="58" width="148.7" height="24" rx="4" fill="#8f7d69"/>
+<text x="376.7" y="74" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#8f7d69">60.6%</text>
+<text x="208" y="116" text-anchor="end" font-family="Inter Tight, sans-serif" font-size="11.5" font-weight="600" fill="#211a16">SAST + Explain-Diff (2x PR)</text>
+<rect x="220" y="100" width="405" height="24" rx="4" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+<rect x="220" y="100" width="165.9" height="24" rx="4" fill="#9b4019"/>
+<text x="393.9" y="116" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#9b4019">67.6% (Healthy)  [1]</text>
+<text x="208" y="158" text-anchor="end" font-family="Inter Tight, sans-serif" font-size="11.5" font-weight="600" fill="#211a16">2x PR + 85% FP AI Scanner</text>
+<rect x="220" y="142" width="405" height="24" rx="4" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+<rect x="220" y="142" width="370.4" height="24" rx="4" fill="#8f7d69"/>
+<text x="598.4" y="158" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#8f7d69">150.9% (Saturated)  [2]</text>
+</svg>
+        <ol class="callout-list">
+          <li><span class="cnum cnum--copper">1</span><span>Queue Saturation (150.9%): 85% false-positive alerts on 2x PR volume overwhelm human reviewers.</span></li>
+          <li><span class="cnum cnum--teal">2</span><span>Deterministic Triage (67.6%): SAST pre-filtering and scoped explain-diff keep load sustainable.</span></li>
+        </ol>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>Stanford CS146S · Executive Deck · draft_awaiting_meaning_review (claims_allowed: false)</span>
+      <span>6 / 9 · → / Space · G Grid · N Notes</span>
+    </div>
+  </section>
+  <section class="slide" data-title="Ephemeral Sandboxes and Pre-Aligned Specs Lift Parallel Merge Rates to 78.2%" data-notes="Four Invariants of Production Software Factories:">
+    <div class="slide-head">
+      <div>
+        <p class="eyebrow">Pillar 06 · feedback_or_delay</p>
+        <h2>Ephemeral Sandboxes and Pre-Aligned Specs Lift Parallel Merge Rates to 78.2%</h2>
+        <p class="dek">Background agent factories (Stripe Minions, Monaco workspaces) enforce four rules: isolated ephemeral sandboxes per task, pre-aligned bounded specs, local verification before opening a PR, and centralized MCP portals / LLM gateways.</p>
+      </div>
+      <span class="limit-pill limit-pill--copper">feedback_or_delay</span>
+    </div>
+    <div class="grid-2">
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="card card--accent">
+          <h3>Verified Engineering Fix</h3>
+          <ul>
+            <li>Background agent factories (Stripe Minions, Monaco workspaces) enforce four rules: isolated ephemeral sandboxes per task, pre-aligned bounded specs, local verification before opening a PR, and centralized MCP portals / LLM gateways.</li>
+            <li>In <code>lab06</code> across <code>10</code> parallel agents, switching from a shared mutable environment with vague specs to isolated ephemeral sandboxes with pre-aligned specs lifts maintainer PR merge rate from <code>16.8%</code> to <code>78.2%</code> (<code>+61.4</code> percentage points).</li>
+          </ul>
+        </div>
+        <div class="kpi-row">
+          <div class="kpi"><span>Shared env + vague spec merge rate</span><strong class="copper">16.8%</strong></div>
+          <div class="kpi"><span>Isolated sandbox + spec merge rate</span><strong class="teal">78.2%</strong></div>
+          <div class="kpi"><span>Parallel agent merge gain</span><strong class="teal">+61.4 pp</strong></div>
+        </div>
+      </div>
+      <div class="visual-box">
+<svg viewBox="0 0 620 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="10 Parallel Background Agents: Shared vs. Ephemeral">
+<rect x="0" y="0" width="620" height="270" fill="#fbf8f2"/>
+<text x="310" y="22" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="13.5" font-weight="700" fill="#3a2e26">10 Parallel Background Agents: Shared vs. Ephemeral</text>
+<rect x="16" y="34" width="274" height="222" rx="8" fill="#f4ede1" stroke="#dccfba" stroke-width="1.2"/>
+<text x="153" y="54" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#54493f">Shared Mutable Env (16.8%)</text>
+<rect x="330" y="34" width="274" height="222" rx="8" fill="#f4ede1" stroke="#9b4019" stroke-width="1.4"/>
+<text x="467" y="54" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#9b4019">Ephemeral Sandboxes (78.2%)</text>
+<path d="M 296 141 L 322 141" stroke="#211a16" stroke-width="2.2"/>
+<polygon points="326,141 318,136 318,146" fill="#211a16"/>
+<g><polygon points="61,96 153,120 153,135 61,111" fill="#ebe3d6" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="153,120 245,96 245,111 153,135" fill="#ddd3c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="153,72 245,96 153,120 61,96" fill="#fbf8f2" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><text x="153" y="94" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#211a16">Port/State Clash</text><text x="153" y="107" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9" fill="#54493f">Agents overwrite files</text></g>
+<g><polygon points="61,158 153,182 153,197 61,173" fill="#ebe3d6" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="153,182 245,158 245,173 153,197" fill="#ddd3c4" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><polygon points="153,134 245,158 153,182 61,158" fill="#fbf8f2" stroke="#211a16" stroke-width="1.4" stroke-linejoin="round"/><text x="153" y="156" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#211a16">Vague Tickets</text><text x="153" y="169" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9" fill="#54493f">83.2% PRs rejected</text></g>
+<g><polygon points="375,96 467,120 467,135 375,111" fill="#e3b98f" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><polygon points="467,120 559,96 559,111 467,135" fill="#d4a375" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><polygon points="467,72 559,96 467,120 375,96" fill="#f4ede1" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><text x="467" y="94" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#9b4019">10 Isolated VMs</text><text x="467" y="107" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9" fill="#54493f">Zero state collision</text></g>
+<g><polygon points="375,158 467,182 467,197 375,173" fill="#e3b98f" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><polygon points="467,182 559,158 559,173 467,197" fill="#d4a375" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><polygon points="467,134 559,158 467,182 375,158" fill="#f4ede1" stroke="#9b4019" stroke-width="1.8" stroke-linejoin="round"/><text x="467" y="156" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#9b4019">Pre-Aligned Specs</text><text x="467" y="169" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="9" fill="#54493f">78.2% merged PRs</text></g>
+</svg>
+        <ol class="callout-list">
+          <li><span class="cnum cnum--copper">1</span><span>No Shared State: Ephemeral sandboxes prevent 10 parallel agents from colliding.</span></li>
+          <li><span class="cnum cnum--teal">2</span><span>Pre-PR Local Gate: Pre-aligned specs + local checks lift merge rate +61.4 pp to 78.2%.</span></li>
+        </ol>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>Stanford CS146S · Executive Deck · draft_awaiting_meaning_review (claims_allowed: false)</span>
+      <span>7 / 9 · → / Space · G Grid · N Notes</span>
+    </div>
+  </section>
+  <section class="slide" data-title="Private Offline Evals and Proof Checkers Replace Contaminated Boards" data-notes="Why Static Leaderboards Diverge From Mergeable Engineering:">
+    <div class="slide-head">
+      <div>
+        <p class="eyebrow">Pillar 07 · boundary_constraint</p>
+        <h2>Private Offline Evals and Proof Checkers Replace Contaminated Boards</h2>
+        <p class="dek">Static public coding benchmarks fractured under contamination and broken verifiers: OpenAI retired SWE-bench Verified (59.4% flawed tests), Epoch found &amp;gt;20% scoring defects, DeepSWE found 32% verifier errors, METR found ~50% of passing patches unmergeable, and Poolside disclosed Docker git-history leakage—prompting offline SWE-bench Pro V2 (642 tasks) and formal vericoding (Dafny 82%, Verus 44%, Lean 4 27%).</p>
+      </div>
+      <span class="limit-pill limit-pill--copper">boundary_constraint</span>
+    </div>
+    <div class="grid-2">
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="card card--accent">
+          <h3>Verified Engineering Fix</h3>
+          <ul>
+            <li>Static public coding benchmarks fractured under contamination and broken verifiers: OpenAI retired SWE-bench Verified (<code>59.4%</code> flawed tests), Epoch found <code>&gt;20%</code> scoring defects, DeepSWE found <code>32%</code> verifier errors, METR found <code>~50%</code> of passing patches unmergeable, and Poolside disclosed Docker git-history leakage—prompting offline SWE-bench Pro V2 (<code>642</code> tasks) and formal vericoding (<code>Dafny</code> <code>82%</code>, <code>Verus</code> <code>44%</code>, <code>Lean 4</code> <code>27%</code>).</li>
+            <li>In <code>lab07</code>, a contaminated model wins the public board (<code>79.0%</code> vs. <code>60.9%</code>) yet loses on private mergeable repos (<code>26.8%</code> vs. <code>42.8%</code>), while formal proof checkers enforce <code>0.0%</code> false positives.</li>
+          </ul>
+        </div>
+        <div class="kpi-row">
+          <div class="kpi"><span>Contaminated model: public vs. private</span><strong class="copper">79.0%-&gt;26.8%</strong></div>
+          <div class="kpi"><span>Uncorrupted model private merge rate</span><strong class="teal">42.8%</strong></div>
+          <div class="kpi"><span>Formal proof-checker false positives</span><strong class="teal">0.0%</strong></div>
+        </div>
+      </div>
+      <div class="visual-box">
+<svg viewBox="0 0 760 206" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pass / Merge Rate (%) on Public vs. Private Offline Repos">
+<rect x="0" y="0" width="760" height="206" fill="#fbf8f2"/>
+<text x="20" y="26" font-family="Fraunces, Georgia, serif" font-size="14" font-weight="700" fill="#3a2e26">Pass / Merge Rate (%) on Public vs. Private Offline Repos</text>
+<text x="20" y="42" font-family="JetBrains Mono, monospace" font-size="10" fill="#54493f">Source: lab07 (Formal proof checkers hold 0.0% false positives)</text>
+<text x="208" y="74" text-anchor="end" font-family="Inter Tight, sans-serif" font-size="11.5" font-weight="600" fill="#211a16">Contaminated (Public Board)</text>
+<rect x="220" y="58" width="405" height="24" rx="4" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+<rect x="220" y="58" width="355.5" height="24" rx="4" fill="#8f7d69"/>
+<text x="583.5" y="74" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#8f7d69">79.0% (Leaked)  [1]</text>
+<text x="208" y="116" text-anchor="end" font-family="Inter Tight, sans-serif" font-size="11.5" font-weight="600" fill="#211a16">Contaminated (Private Repo)</text>
+<rect x="220" y="100" width="405" height="24" rx="4" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+<rect x="220" y="100" width="120.6" height="24" rx="4" fill="#8f7d69"/>
+<text x="348.6" y="116" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#8f7d69">26.8% (Fails)  [2]</text>
+<text x="208" y="158" text-anchor="end" font-family="Inter Tight, sans-serif" font-size="11.5" font-weight="600" fill="#211a16">Clean Model (Private Repo)</text>
+<rect x="220" y="142" width="405" height="24" rx="4" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+<rect x="220" y="142" width="192.6" height="24" rx="4" fill="#9b4019"/>
+<text x="420.6" y="158" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#9b4019">42.8% (Wins)  [3]</text>
+</svg>
+        <ol class="callout-list">
+          <li><span class="cnum cnum--copper">1</span><span>Public Contamination: Leaked history inflates public scores (79.0%) that collapse on private repos (26.8%).</span></li>
+          <li><span class="cnum cnum--teal">2</span><span>Proof Checkers (0.0% FP): Dafny, Verus, and Lean 4 eliminate false-green verifier bugs.</span></li>
+        </ol>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>Stanford CS146S · Executive Deck · draft_awaiting_meaning_review (claims_allowed: false)</span>
+      <span>8 / 9 · → / Space · G Grid · N Notes</span>
+    </div>
+  </section>
+  <section class="slide" data-title="Prefix Caching, AST Migrations, and Pinned Schemas Cut Cost 89.7%" data-notes="Why Prefix Stability Matters as Much as Model Price:">
+    <div class="slide-head">
+      <div>
+        <p class="eyebrow">Pillar 08 · waiting_or_movement</p>
+        <h2>Prefix Caching, AST Migrations, and Pinned Schemas Cut Cost 89.7%</h2>
+        <p class="dek">Four production patterns govern enterprise engineering: hybrid AST+LLM migrations (Google Ads 595 CLs / 500M+ LOC cutting time ~50%, Stripe 10k LOC in 4 days, Uber 8yr -&gt; 4yr), post-alert AI SRE (AIOpsLab, ITBench), byte-identical key-value prefix caching (~90% read discount vs. quadratic O(T^2) replay on unstable bytes), and MCP supply-chain defenses (schema hash pinning, microVMs, egress allowlists against OWASP MCP03:2025 rug pulls).</p>
+      </div>
+      <span class="limit-pill limit-pill--copper">waiting_or_movement</span>
+    </div>
+    <div class="grid-2">
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="card card--accent">
+          <h3>Verified Engineering Fix</h3>
+          <ul>
+            <li>Four production patterns govern enterprise engineering: hybrid AST+LLM migrations (Google Ads <code>595</code> CLs / <code>500M+</code> LOC cutting time <code>~50%</code>, Stripe <code>10k</code> LOC in <code>4</code> days, Uber <code>8yr -> 4yr</code>), post-alert AI SRE (<code>AIOpsLab</code>, <code>ITBench</code>), byte-identical key-value prefix caching (<code>~90%</code> read discount vs. quadratic <code>O(T^2)</code> replay on unstable bytes), and MCP supply-chain defenses (schema hash pinning, microVMs, egress allowlists against <code>OWASP MCP03:2025</code> rug pulls).</li>
+            <li>In <code>lab08</code> across <code>80</code> turns, byte-identical prefix caching plus <code>60%</code> fast-model routing cuts session cost by <code>89.7%</code> (<code>$22.88 -> $2.36</code>).</li>
+          </ul>
+        </div>
+        <div class="kpi-row">
+          <div class="kpi"><span>80-turn uncached session cost</span><strong class="copper">$22.88</strong></div>
+          <div class="kpi"><span>Cached + 60% routed cost (-89.7%)</span><strong class="teal">$2.36</strong></div>
+          <div class="kpi"><span>Google Ads 500M+ LOC migration cut</span><strong class="copper">~50%</strong></div>
+        </div>
+      </div>
+      <div class="visual-box">
+<svg viewBox="0 0 760 164" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="80-Turn Agent Session Inference Cost ($)">
+<rect x="0" y="0" width="760" height="164" fill="#fbf8f2"/>
+<text x="20" y="26" font-family="Fraunces, Georgia, serif" font-size="14" font-weight="700" fill="#3a2e26">80-Turn Agent Session Inference Cost ($)</text>
+<text x="20" y="42" font-family="JetBrains Mono, monospace" font-size="10" fill="#54493f">Source: lab08 (Byte-identical KV prefix + 60% fast-model routing)</text>
+<text x="208" y="74" text-anchor="end" font-family="Inter Tight, sans-serif" font-size="11.5" font-weight="600" fill="#211a16">Unstable Prefix (O(T^2) Replay)</text>
+<rect x="220" y="58" width="405" height="24" rx="4" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+<rect x="220" y="58" width="370.7" height="24" rx="4" fill="#8f7d69"/>
+<text x="598.7" y="74" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#8f7d69">$22.88  [1]</text>
+<text x="208" y="116" text-anchor="end" font-family="Inter Tight, sans-serif" font-size="11.5" font-weight="600" fill="#211a16">Byte-Identical Cache + Routing</text>
+<rect x="220" y="100" width="405" height="24" rx="4" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+<rect x="220" y="100" width="38.2" height="24" rx="4" fill="#9b4019"/>
+<text x="266.2" y="116" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#9b4019">$2.36 (-89.7%)  [2]</text>
+</svg>
+        <ol class="callout-list">
+          <li><span class="cnum cnum--copper">1</span><span>Quadratic Replay ($22.88): Changing one prefix byte forces full history recomputation every turn.</span></li>
+          <li><span class="cnum cnum--teal">2</span><span>89.7% Cost Cut ($2.36): Byte-identical prefixes + tiered routing capture ~90% cache discounts.</span></li>
+        </ol>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>Stanford CS146S · Executive Deck · draft_awaiting_meaning_review (claims_allowed: false)</span>
+      <span>9 / 9 · → / Space · G Grid · N Notes</span>
+    </div>
+  </section>
+</main>
+
+<div class="overview-overlay" id="overview-overlay" aria-label="All frames grid">
+  <div class="overview-grid" id="overview-grid"></div>
+</div>
+
+<aside class="notes-drawer" id="notes-drawer" aria-label="Speaker notes">
+  <header>
+    <span id="notes-title">Speaker Notes</span>
+    <button type="button" class="btn" id="btn-close-notes" style="padding:4px 8px;">Close (N)</button>
+  </header>
+  <p id="notes-body"></p>
+</aside>
+
+<script>
+(() => {
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const total = slides.length;
+  let current = 0;
+  const counterEl = document.getElementById('slide-counter');
+  const fillEl = document.getElementById('progress-fill');
+  const overviewOverlay = document.getElementById('overview-overlay');
+  const overviewGrid = document.getElementById('overview-grid');
+  const notesDrawer = document.getElementById('notes-drawer');
+  const notesTitle = document.getElementById('notes-title');
+  const notesBody = document.getElementById('notes-body');
+  const btnGrid = document.getElementById('btn-grid');
+  const btnNotes = document.getElementById('btn-notes');
+
+  function buildOverview() {
+    overviewGrid.innerHTML = '';
+    slides.forEach((s, idx) => {
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'ov-card' + (idx === current ? ' current' : '');
+      const eyebrow = s.querySelector('.eyebrow')?.textContent || `Frame ${idx + 1}`;
+      const title = s.dataset.title || `Frame ${idx + 1}`;
+      const dek = s.querySelector('.dek')?.textContent || '';
+      card.innerHTML = `<small>${String(idx + 1).padStart(2, '0')} · ${eyebrow.split('·')[0]}</small><h4>${title}</h4><p>${dek.slice(0, 95)}${dek.length > 95 ? '…' : ''}</p>`;
+      card.addEventListener('click', () => { goTo(idx); toggleGrid(false); });
+      overviewGrid.appendChild(card);
+    });
+  }
+
+  function goTo(index) {
+    current = Math.max(0, Math.min(total - 1, index));
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    counterEl.textContent = `${current + 1} / ${total}`;
+    fillEl.style.width = `${((current + 1) / total) * 100}%`;
+    notesTitle.textContent = `Speaker Notes · ${current + 1} / ${total} (${slides[current].dataset.title || ''})`;
+    notesBody.textContent = slides[current].dataset.notes || '';
+    history.replaceState(null, '', `#slide-${current + 1}`);
+    if (overviewOverlay.classList.contains('open')) buildOverview();
+  }
+
+  function toggleGrid(force) {
+    const open = typeof force === 'boolean' ? force : !overviewOverlay.classList.contains('open');
+    overviewOverlay.classList.toggle('open', open);
+    btnGrid.classList.toggle('active', open);
+    if (open) buildOverview();
+  }
+
+  function toggleNotes(force) {
+    const open = typeof force === 'boolean' ? force : !notesDrawer.classList.contains('open');
+    notesDrawer.classList.toggle('open', open);
+    btnNotes.classList.toggle('active', open);
+  }
+
+  document.getElementById('btn-prev').addEventListener('click', () => goTo(current - 1));
+  document.getElementById('btn-next').addEventListener('click', () => goTo(current + 1));
+  btnGrid.addEventListener('click', () => toggleGrid());
+  btnNotes.addEventListener('click', () => toggleNotes());
+  document.getElementById('btn-close-notes').addEventListener('click', () => toggleNotes(false));
+
+  document.addEventListener('keydown', (e) => {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); goTo(current + 1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(current - 1); }
+    else if (e.key === 'Home') { goTo(0); }
+    else if (e.key === 'End') { goTo(total - 1); }
+    else if (e.key === 'g' || e.key === 'G') { toggleGrid(); }
+    else if (e.key === 'n' || e.key === 'N') { toggleNotes(); }
+    else if (e.key === 'Escape') { toggleGrid(false); toggleNotes(false); }
+  });
+
+  const hashMatch = window.location.hash.match(/^#slide-(\d+)$/);
+  if (hashMatch) {
+    const idx = parseInt(hashMatch[1], 10) - 1;
+    if (!Number.isNaN(idx)) goTo(idx);
+  } else { goTo(0); }
+})();
+</script>
+</body>
+</html>
