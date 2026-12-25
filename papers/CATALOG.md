@@ -9,7 +9,7 @@ All **16 primary sources** below are SHA-256 pinned in [`papers/findings-ledger.
 
 ## Findings Matrix (Academia · Industrial Lab · Industry)
 
-| # | ID | Year | Lens | Theme / Subtheme | Fundamental Limit | Verified Delta / Signal | Unlocks Products |
+| # | ID | Year | Lens | Theme / Subtheme | Fundamental Limit | Verified Delta / Signal | Enabled Products |
 | :-: | :--- | :-: | :--- | :--- | :--- | :--- | :--- |
 | 1 | `cs146s-2026-w1-wire-trace-dissection` | 2026 | `academia` | Harness Traces · Wire Inspection | `information` | `mitmweb` proxy exposes 117-tool bloat, `<system-reminder>`, `[OBSERVED]`/`[INFERRED]` | `D-PinGate`, `A-AuthorityFabric` |
 | 2 | `cs146s-2026-w2-fastmcp-oauth-ergonomics` | 2026 | `industry` | Harness Traces · MCP Ergonomics | `information` | Lab 01: `4,200 -> 380` tokens (`-91%`), `53.4% -> 89.8%` completion | `D-PinGate` |

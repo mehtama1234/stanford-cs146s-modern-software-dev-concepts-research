@@ -1,9 +1,9 @@
-# State-of-the-Art (SOTA) Landscape Map: Modern AI Software Development
+# Current Frontier Landscape Map: Modern AI Software Development
 
 review_status: "draft_awaiting_meaning_review"
 claims_allowed: false
 
-This master map lays out the complete **State-of-the-Art (2025–2026)** across **Topics → Subtopics → Open Research Problems → Binding Fundamental Limits → SOTA Solution Approaches (Academia · Industrial Lab · Industry) → Verified Zero-GPU Lab Proofs → ForgeOS Product North Stars**. Every claim and figure is pinned to verified local sources in `raw-material/`, `papers/findings-ledger.json`, `research/deep-surveys/`, and `data/exports/lab-verification-results.json`.
+This master map lays out the complete **Current Frontier (2025–2026)** across **Topics → Subtopics → Open Research Problems → Binding Fundamental Limits → SOTA Solution Approaches (Academia · Industrial Lab · Industry) → Verified Zero-GPU Lab Proofs → ForgeOS Product North Stars**. Every claim and figure is pinned to verified local sources in `raw-material/`, `papers/findings-ledger.json`, `research/deep-surveys/`, and `data/exports/lab-verification-results.json`.
 
 ---
 
