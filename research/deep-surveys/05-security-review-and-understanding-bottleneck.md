@@ -68,7 +68,7 @@ Rather than choosing between "no AI review" and "unbounded LLM noise," productio
 
 ---
 
-## 5. Deterministic Zero-GPU Lab Verification
+## 5. What Measured Trials Show About Reviewer Load and False Positives
 
 In `labs/lab05_security_review_and_understanding_bottleneck.py`, we model a senior engineering review queue under three regimes (`data/exports/lab-verification-results.json`):
 

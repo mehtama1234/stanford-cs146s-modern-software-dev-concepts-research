@@ -79,7 +79,7 @@ Verified threat classes and empirical audits pinned in `raw-material/readings/en
 
 ---
 
-## 7. Deterministic Zero-GPU Lab Verification
+## 7. What Measured Trials Show About Prefix Caching and Model Routing
 
 In `labs/lab08_migrations_ai_sre_cache_and_supply_chain_security.py`, we simulate an **`80`-turn** coding-agent trajectory comparing an uncached frontier loop against a byte-identical KV-cached prefix + `60%` fast-model routing stack (`data/exports/lab-verification-results.json`):
 

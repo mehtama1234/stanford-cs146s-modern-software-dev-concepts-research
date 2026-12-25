@@ -62,7 +62,7 @@ Running 10 background agents concurrently is trivial to launch and hard to make 
 
 ---
 
-## 5. Deterministic Zero-GPU Lab Verification
+## 5. What Measured Trials Show About Isolated Sandboxes and Specs
 
 In `labs/lab06_background_agents_and_software_factories.py`, we simulate `10` parallel background agents dispatching issue-to-PR tasks under two infrastructure designs (`data/exports/lab-verification-results.json`):
 

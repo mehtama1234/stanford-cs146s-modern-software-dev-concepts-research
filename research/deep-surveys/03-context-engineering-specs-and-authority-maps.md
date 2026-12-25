@@ -81,7 +81,7 @@ To survive repositories like Switchyard, engineers introduce an explicit **Autho
 
 ---
 
-## 5. Deterministic Zero-GPU Lab Verification
+## 5. What Measured Trials Show About Explicit Authority Maps
 
 In `labs/lab03_context_engineering_specs_and_authority_maps.py`, we test invariant selection on Switchyard's `ADR-0009` rules under `30` distracting/stale repository files (`data/exports/lab-verification-results.json`):
 

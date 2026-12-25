@@ -79,7 +79,7 @@ Switchyard's pinned `contracts/harness.md` (`raw-material/assignments/fall2026/w
 
 ---
 
-## 6. Deterministic Zero-GPU Lab Verification
+## 6. What Measured Trials Show About Immutable Feedback Cages
 
 In `labs/lab04_agent_ready_repos_and_loop_engineering.py`, we simulate a `10`-step engineering task with a `15%` per-step fault rate across three loop architectures (`data/exports/lab-verification-results.json`):
 

@@ -84,7 +84,7 @@ def shell(title: str, active: str, body: str, depth: int = 0) -> str:
         ("index.html", "Start", "start"),
         ("themes.html", "Themes", "themes"),
         ("survey.html", "2025→2026 Survey", "survey"),
-        ("labs.html", "Zero-GPU Labs", "labs"),
+        ("labs.html", "Verified Experiments", "labs"),
     ]
     links = "".join(
         f'<a href="{prefix}{href}" class="{"active" if key == active else ""}">{label}</a>'
@@ -136,7 +136,7 @@ def shell(title: str, active: str, body: str, depth: int = 0) -> str:
 {body}
 </main>
 <footer class="wrap footer">
-  Stanford CS146S: The Modern Software Developer (Fall 2026 + Fall 2025 delta) · Source-pinned MML &amp; Why-Ladder draft packets (`claims_allowed: false` until human Meaning Review).
+  Stanford CS146S: The Modern Software Developer (Fall 2026 + Fall 2025 delta) · Source-pinned plain-language explanations (`claims_allowed: false` until human Meaning Review).
 </footer>
 <script src="{prefix}theme.js"></script>
 </body>
@@ -181,18 +181,18 @@ def main() -> int:
   <h1>When coding agents write diffs faster than humans can read them, what keeps a codebase trustworthy?</h1>
   <p><em>Not faster prompting—durable harnesses, authoritative context maps, deterministic feedback cages, and human-owned verification gates.</em></p>
   <div class="stats">
-    <div class="stat"><strong>{len(taxonomy["themes"])}</strong>Durable Themes</div>
-    <div class="stat"><strong>{len(packets)}</strong>Why-Ladder + MML Packets</div>
-    <div class="stat"><strong>{manifest_src["total_pinned_files"]}</strong>SHA-256 Pinned Sources</div>
-    <div class="stat"><strong>{labs_summary["lab_count"]}</strong>Zero-GPU Verification Labs</div>
+    <div class="stat"><strong>Lasting principles</strong>Patterns that survive framework churn</div>
+    <div class="stat"><strong>Why things work</strong>Step-by-step plain-language explanations</div>
+    <div class="stat"><strong>Checked against sources</strong>Every claim tied to course materials</div>
+    <div class="stat"><strong>Measured experiments</strong>Reproducible local runs with real numbers</div>
   </div>
 </section>
 <section>
-  <h2>Five Durable Themes</h2>
+  <h2>Core Software Engineering Shifts When Agents Write Code</h2>
   <div class="grid">{"".join(theme_cards)}</div>
 </section>
 """
-    (SITE / "earlier-index.html").write_text(shell("Overview", "start", index_body), encoding="utf-8")
+    (SITE / "earlier-index.html").write_text(shell("When Coding Agents Write Faster Than Humans Read", "start", index_body), encoding="utf-8")
 
     # 2. Themes page
     theme_sections = []
@@ -242,12 +242,12 @@ def main() -> int:
   <tbody>{"".join(rows_html)}</tbody>
 </table>
 </div>
-<h2>15 Open-Source Partner Repositories (30% Fall 2026 PR Grade)</h2>
+<h2>Open-Source Partner Codebases in the Course</h2>
 <p>{partners_html}</p>
 """
     (SITE / "survey.html").write_text(shell("2025→2026 Survey", "survey", survey_body), encoding="utf-8")
 
-    # 4. Zero-GPU Labs page
+    # 4. Measured Experiments page
     lab_blocks = []
     for lab in labs_summary["labs"]:
         cols = list(lab["rows"][0].keys())
@@ -265,11 +265,11 @@ def main() -> int:
             f'</section>'
         )
     (SITE / "labs.html").write_text(
-        shell("Zero-GPU Verification Labs", "labs", "<h1>Zero-GPU Deterministic Verification Labs</h1>" + "".join(lab_blocks)),
+        shell("Measured Verification Experiments", "labs", "<h1>How Harnesses, Cages, and Verifiers Change Agent Reliability</h1>" + "".join(lab_blocks)),
         encoding="utf-8",
     )
 
-    # 5. Individual Packet Pages
+    # 5. Individual Explanation Pages
     pkt_dir = SITE / "packets"
     pkt_dir.mkdir(parents=True, exist_ok=True)
     for slug, p in packets.items():
@@ -282,7 +282,7 @@ def main() -> int:
         )
         spans_html = "".join(f"<li>{esc(s)}</li>" for s in mml["evidence"]["source_spans"])
         pkt_body = f"""
-<div class="kicker">Draft Packet · {esc(wl["fundamental_limit"])} · claims_allowed: false</div>
+<div class="kicker">Draft Explanation · {esc(wl["fundamental_limit"])} · claims_allowed: false</div>
 <h1>{esc(p["title"])}</h1>
 <div class="callout"><strong>Everyday Puzzle:</strong> {esc(mml["question_and_purpose"])}<br><br>
 <strong>Layer 1 Plain Answer:</strong> {esc(mml["layer_1_plain_answer"])}<br><br>

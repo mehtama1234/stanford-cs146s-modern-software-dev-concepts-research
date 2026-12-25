@@ -80,7 +80,7 @@ Week 2 further requires a **protocol-level test** exercising the MCP server over
 
 ---
 
-## 5. Deterministic Zero-GPU Lab Verification
+## 5. What Measured Trials Show About Tool Schemas and Shaped Outputs
 
 In `labs/lab01_agent_harness_trace_and_tools.py` (500 deterministic Monte Carlo trials comparing a raw REST wrapper against an ergonomic MCP server), tightening the information channel produces the following verified deltas (`data/exports/lab-verification-results.json`):
 

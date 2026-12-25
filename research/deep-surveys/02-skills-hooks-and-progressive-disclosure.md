@@ -76,7 +76,7 @@ Deterministic hooks do not merely protect the repository from the agent—they a
 
 ---
 
-## 5. Deterministic Zero-GPU Lab Verification
+## 5. What Measured Trials Show About Lazy Skills and Hook Boundaries
 
 In `labs/lab02_skills_hooks_and_progressive_disclosure.py`, we model a repository environment scaled to `120` capabilities over `500` safety-sensitive turns (`data/exports/lab-verification-results.json`):
 

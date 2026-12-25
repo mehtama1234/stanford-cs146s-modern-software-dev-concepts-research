@@ -68,4 +68,4 @@ Beyond greenfield code, four production systems govern enterprise engineering:
 
 ## 3. Evidence Boundaries & Verification Summary
 
-All `8/8` deterministic Zero-GPU labs in `labs/run_all_labs.py` pass and emit `data/exports/lab-verification-results.json`. Published figures (Semgrep, Faros, Google ACM FSE 2025, SWE-bench audits, Vericoding, and MCP security studies) are pinned to `raw-material/readings/curated-studies-and-readings.md` and `raw-material/readings/end-to-end-sdlc-multi-lens-survey.md`. All simulation deltas are deterministic outputs of our local verification scripts illustrating the underlying mechanisms.
+All deterministic simulation experiments in `labs/run_all_labs.py` pass and emit `data/exports/lab-verification-results.json`. Published figures (Semgrep, Faros, Google ACM FSE 2025, SWE-bench audits, Vericoding, and MCP security studies) are pinned to `raw-material/readings/curated-studies-and-readings.md` and `raw-material/readings/end-to-end-sdlc-multi-lens-survey.md`. All simulation deltas are deterministic outputs of our local verification scripts illustrating the underlying mechanisms.

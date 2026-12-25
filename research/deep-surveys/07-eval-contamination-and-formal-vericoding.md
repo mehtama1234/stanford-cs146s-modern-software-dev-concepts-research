@@ -68,7 +68,7 @@ In a formal verifier, **false positives are mathematically `0.0%`** (modulo the 
 
 ---
 
-## 5. Deterministic Zero-GPU Lab Verification
+## 5. What Measured Trials Show About Contamination vs. Formal Proofs
 
 In `labs/lab07_eval_contamination_and_formal_vericoding.py`, we contrast a **Contaminated Specialist** (memorizing public patterns) against a **True Generalist** on both public and private mergeable suites, alongside a **Formal Proof Oracle** (`data/exports/lab-verification-results.json`):
 
