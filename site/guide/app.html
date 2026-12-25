@@ -163,7 +163,7 @@
     const blob = new Blob([JSON.stringify({ repo: "stanford-cs146s-modern-software-dev-concepts-research", exported_at: new Date().toISOString(), decisions }, null, 2)], { type: "application/json" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = "stanford-cs146s-modern-software-dev-concepts-research-meaning-review-ledger.json";
+    a.download = "stanford-cs146s-meaning-review.json";
     a.click();
   });
 

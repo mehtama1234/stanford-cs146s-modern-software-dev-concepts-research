@@ -2,7 +2,7 @@
 
 - **review_status:** draft_awaiting_meaning_review
 - **claims_allowed:** false
-- **Repository:** `stanford-cs146s-modern-software-dev-concepts-research`
+- **Course:** Stanford CS146S: The Modern Software Developer (Fall 2026 + Fall 2025 delta)
 - **Primary Evidence Base:** `research/deep-surveys/01-agent-harness-trace-and-tools.md` through `08-migrations-ai-sre-cache-and-supply-chain-security.md`, `labs/lab01`–`lab08`, and `data/exports/lab-verification-results.json`
 
 ---
@@ -13,7 +13,7 @@
 
 Stanford CS146S (Fall 2025 to Fall 2026) replaced `60%–85%` of its syllabus in a single year, retiring introductory prompting tricks, Warp, and Vercel v0 to focus on harness internals, production tool interfaces, repository readiness, sandboxed background agents, and enterprise governance—with `30%` of the course grade tied to real merged pull requests across `15` partner open-source repositories.
 
-Across eight deep surveys and eight deterministic verification labs, a single engineering conclusion holds: **the harness, context structure, and verification boundary—not raw model size alone—govern whether a coding agent ships reliable software.**
+Across eight core engineering domains and their verification experiments, a single conclusion holds: **the harness, context structure, and verification boundary—not raw model size alone—govern whether a coding agent ships reliable software.**
 
 Every failure mode maps to one of four fundamental limits:
 
