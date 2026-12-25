@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Eight-Pillar Agent Readiness &amp; Critiquing Automated Checklists — Stanford CS146S First-Principles Research</title>
-<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../kit/palette.css">
 <style id="s2s-house-kit">
 @font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 400; font-display: swap; src: url('../guide/fonts/fraunces-latin-400-normal.woff2') format('woff2'); }
 @font-face { font-family: 'Fraunces'; font-style: italic; font-weight: 400; font-display: swap; src: url('../guide/fonts/fraunces-latin-400-italic.woff2') format('woff2'); }
@@ -51,7 +51,7 @@
 <ol>
   <li><strong>What changed:</strong> Week 5 (with guest Eno Reyes, CTO of Factory) audits real open-source repos across eight readiness pillars (Style &amp; Validation, Build System, Testing, Documentation, Dev Environment, Code Quality, Observability, Security &amp; Governance) and requires comparing three diverse repos to find the cheapest high-impact fix and critique where the scoring framework itself falls short.</li>
   <li><strong>Why it helps:</strong> Most coding-agent failures blamed on &#x27;weak models&#x27; are actually missing repository feedback loops—broken local builds, missing fast tests, or undocumented environment setup—so auditing repo infrastructure fixes root causes for every agent and human simultaneously.</li>
-  <li><strong>Why that matters (feedback_or_delay):</strong> It attacks the feedback_or_delay limit at the codebase level: an agent cannot self-correct if running a build or unit test takes 20 minutes or fails due to undocumented local dependencies.</li>
+  <li><strong>Why that matters (feedback_or_delay):</strong> It attacks the feedback or delay limit at the codebase level: an agent cannot self-correct if running a build or unit test takes 20 minutes or fails due to undocumented local dependencies.</li>
   <li><strong>Simple picture:</strong> Before blaming a new chef for slow meals, you inspect the kitchen and find dull knives, unlabeled spice jars, and an oven with no temperature gauge.</li>
   <li><strong>Disproof test:</strong> If agents achieved identical PR merge rates on repos with broken builds, zero automated tests, and missing dev setup as on repos with fast deterministic tests and clean builds, repository readiness would not predict agent success.</li>
 </ol>
@@ -67,7 +67,7 @@
   </ul>
 </details>
 <h2>Layer 3 — Precise Terms &amp; Pinned Provenance</h2>
-<ul><li><strong>Eight-Pillar Agent Readiness Framework</strong>: Factory&#x27;s 60+ criterion audit across Style &amp; Validation, Build System, Testing, Documentation, Dev Environment, Code Quality, Observability, and Security &amp; Governance.</li><li><strong>Cheapest High-Impact Fix</strong>: The smallest repository change (usually fast deterministic tests or reproducible build commands) that allows the biggest jump in agent self-correction.</li></ul>
+<ul><li><strong>Eight-Pillar Agent Readiness Framework</strong>: Factory&#x27;s 60+ criterion audit across Style &amp; Validation, Build System, Testing, Documentation, Dev Environment, Code Quality, Observability, and Security &amp; Governance.</li><li><strong>Cheapest High-Impact Fix</strong>: The smallest repository change (usually fast deterministic tests or reproducible build commands) that produces the largest gain in agent self-correction.</li></ul>
 <p><strong>Source:</strong> <code>raw-material/assignments/fall2026/week5/assignment.md</code> · SHA-256: <code>28ffeae940d00a12…</code> · Scope: <code>complete_source_read</code></p>
 <ul><li>week5/assignment.md lines 15-28: Eight pillars and 60+ criteria evaluated across three contrasting OSS repos via Factory&#x27;s readiness report.</li><li>week5/assignment.md lines 41-48: Explicit requirement to identify the cheapest high-impact fix, critique where the framework falls short, and scope claims to a 3-repo sample.</li></ul>
 <p><strong>Evidence boundaries:</strong> Verified directly from Fall 2026 Week 5 assignment specification; does not assume Factory&#x27;s weights are optimal for all repository types.</p>

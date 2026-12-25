@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sandboxed Background Agents &amp; Issue-to-PR Workspaces — Stanford CS146S First-Principles Research</title>
-<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../kit/palette.css">
 <style id="s2s-house-kit">
 @font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 400; font-display: swap; src: url('../guide/fonts/fraunces-latin-400-normal.woff2') format('woff2'); }
 @font-face { font-family: 'Fraunces'; font-style: italic; font-weight: 400; font-display: swap; src: url('../guide/fonts/fraunces-latin-400-italic.woff2') format('woff2'); }
@@ -51,7 +51,7 @@
 <ol>
   <li><strong>What changed:</strong> Fall 2026 Week 8 replaces one-prompt demo app building with background coding agents (e.g., Stripe&#x27;s Minions and Monaco&#x27;s agent-developer workspaces) that run asynchronously in isolated sandboxes where the agent can boot the app, run tests, and open an engineer-reviewed PR from an issue.</li>
   <li><strong>Why it helps:</strong> Moving agents from a developer&#x27;s interactive laptop terminal into isolated, reproducible cloud workspaces lets multiple agents run in parallel without blocking the human, colliding on local files, or editing code blind without runtime feedback.</li>
-  <li><strong>Why that matters (waiting_or_movement):</strong> It breaks both the waiting_or_movement limit (humans no longer sit idle watching one synchronous chat stream) and the boundary_constraint limit (isolated sandboxes bound blast radius while providing real execution feedback).</li>
+  <li><strong>Why that matters (waiting_or_movement):</strong> It breaks both the waiting or movement limit (humans no longer sit idle watching one synchronous chat stream) and the boundary constraint limit (isolated sandboxes bound blast radius while providing real execution feedback).</li>
   <li><strong>Simple picture:</strong> Instead of sharing one workbench with an apprentice and waiting while they saw each board, you give three apprentices their own locked workshops with test jigs and inspect the finished drawers when they arrive.</li>
   <li><strong>Disproof test:</strong> If synchronous single-threaded laptop chat agents matched isolated background fleets in engineer throughput without workspace collisions or unverified runtime bugs, sandboxed background workspaces would be unnecessary.</li>
 </ol>

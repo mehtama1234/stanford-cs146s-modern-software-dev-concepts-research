@@ -6,7 +6,7 @@
 - **Fundamental Limit:** `incentive_or_proxy_gap`
 - **Primary Pinned Local Sources:**
   - `raw-material/readings/curated-studies-and-readings.md` (Semgrep 11-repo study, Faros AI Productivity Paradox, Geoffrey Litt `explain-diff`)
-  - `raw-material/readings/end-to-end-sdlc-multi-lens-survey.md`
+  - `raw-material/readings/` (the multi-lens SDLC survey)
   - `raw-material/syllabus/cs146s-syllabus-2025-2026.json`
   - `analysis/why-ladder/ai-security-scanning-false-positive-trap.md`
   - `analysis/why-ladder/agentic-code-review-faros-paradox.md`
@@ -19,7 +19,7 @@
 
 ## 1. Executive Synthesis: Generating Code Is Cheap; Trusting and Reviewing It Is the Bottleneck
 
-When engineering organizations adopt coding agents, code-generation throughput surges immediately—yet end-to-end delivery speed often stalls or degrades. The reason is an **`incentive_or_proxy_gap`**: teams optimize the easy-to-measure local proxy (*lines of code or pull requests generated per developer*) while ignoring the downstream conserved resource (*human reviewer comprehension and verified security*).
+When engineering organizations adopt coding agents, code-generation throughput surges immediately—yet full-pipeline delivery speed often stalls or degrades. The reason is an **`incentive_or_proxy_gap`**: teams optimize the easy-to-measure local proxy (*lines of code or pull requests generated per developer*) while ignoring the downstream conserved resource (*human reviewer comprehension and verified security*).
 
 Three empirical pillars anchored in CS146S expose this bottleneck from complementary angles:
 1. **The Faros AI Productivity Paradox:** High AI adoption lifts merged PR volume by **`+98%`**, but drives PR review time up by **`+91%`**—creating a queueing pileup at human review.

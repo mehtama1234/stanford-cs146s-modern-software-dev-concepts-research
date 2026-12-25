@@ -5,7 +5,7 @@
 - **Pillar:** 08 of 08 (`08-migrations-ai-sre-cache-and-supply-chain-security`)
 - **Fundamental Limit:** `waiting_or_movement`
 - **Primary Pinned Local Sources:**
-  - `raw-material/readings/end-to-end-sdlc-multi-lens-survey.md` (Google ACM FSE 2025, Stripe/Uber migrations, AIOpsLab, ITBench, AI SRE, KV cache economics, Invariant Labs, Trail of Bits, OWASP `MCP03:2025`, MCPTox, Log-To-Leak)
+  - `raw-material/readings/` (the multi-lens SDLC survey) (Google ACM FSE 2025, Stripe/Uber migrations, AIOpsLab, ITBench, AI SRE, key-value cache economics, Invariant Labs, Trail of Bits, OWASP `MCP03:2025`, MCPTox, Log-To-Leak)
   - `analysis/why-ladder/large-scale-legacy-migration-codebase-indexing.md`
   - `analysis/why-ladder/post-deployment-ai-sre-self-healing-ops.md`
   - `analysis/why-ladder/coding-agent-inference-cache-speculative-economics.md`
@@ -21,7 +21,7 @@
 Most demos of coding agents stop at writing greenfield features on a laptop. In real enterprise software engineering, greenfield code is a small fraction of total lifecycle cost. Four production domains dominate real engineering budgets and risk profiles—and all four are tightly coupled to **`waiting_or_movement`** (text-piece replay cost, blast-radius containment, incident triage latency, and cross-repository mechanical transformation):
 1. **Large-Scale Legacy Migrations** (hybrid AST + LLM pipelines over hundreds of millions of lines of code).
 2. **Post-Deployment AI SRE & Self-Healing Ops** (moving from pre-alert anomaly noise to post-alert root-cause diagnosis).
-3. **Coding-Agent Inference & KV Prompt-Cache Economics** (taming quadratic $O(T^2)$ multi-turn text-piece replay).
+3. **Coding-Agent Inference & Key-Value Prompt-Cache Economics** (taming quadratic $O(T^2)$ multi-turn text-piece replay).
 4. **Agentic Supply-Chain & MCP Security** (defending against tool poisoning, rug pulls, and cross-tool exfiltration).
 
 ---
@@ -45,13 +45,13 @@ Traditional "AIOps" focused on *pre-alert* anomaly detection over noisy metric s
 
 ---
 
-## 4. Pillar C: Quadratic $O(T^2)$ Agent Replay & KV Prompt-Cache Economics
+## 4. Pillar C: Quadratic $O(T^2)$ Agent Replay & Key-Value Prompt-Cache Economics
 
 Unlike single-turn chatbots, coding agents append tool outputs across `40–100+` turns. Without prefix caching, turn $t$ re-sends all prior text pieces, making total prefill input cost grow quadratically as $O(T^2)$.
 
 Two architectural levers cut multi-turn inference spend by nearly an order of magnitude:
-1. **Byte-Identical KV Prefix Caching (~90% Read Discount):** Modern serving stacks discount cached prompt prefixes by roughly **90%** (for example, `$0.10/M -> $0.01/M` on Haiku 5.5 and Inception Mercury 3, with a modest `1.25×` cache-write surcharge on the first pass). However, **a single unstable byte near the top of the prompt**—such as injecting a per-turn timestamp, random UUID, or reordered tool list—invalidates the entire KV cache and snaps cost right back to uncached $O(T^2)$ pricing.
-2. **Tiered Model Routing:** Routing ~60% of routine turns (file reads, lint fixes, log triage, boilerplate edits) to fast/cheap models while reserving frontier reasoning models for architectural planning and hard debugging compounds with KV caching to collapse session cost.
+1. **Byte-Identical Key-Value Prefix Caching (~90% Read Discount):** Modern serving stacks discount cached prompt prefixes by roughly **90%** (for example, `$0.10/M -> $0.01/M` on Haiku 5.5 and Inception Mercury 3, with a modest `1.25×` cache-write surcharge on the first pass). However, **a single unstable byte near the top of the prompt**—such as injecting a per-turn timestamp, random UUID, or reordered tool list—invalidates the entire key-value cache and snaps cost right back to uncached $O(T^2)$ pricing.
+2. **Tiered Model Routing:** Routing ~60% of routine turns (file reads, lint fixes, log triage, boilerplate edits) to fast/cheap models while reserving frontier reasoning models for architectural planning and hard debugging compounds with key-value caching to collapse session cost.
 
 ---
 
@@ -59,7 +59,7 @@ Two architectural levers cut multi-turn inference spend by nearly an order of ma
 
 Connecting a coding agent to third-party MCP servers introduces a new attack surface: **tool descriptions themselves become executable prompt-injection vectors**, and **connect-time approval does not guarantee runtime integrity** (`OWASP MCP03:2025`).
 
-Verified threat classes and empirical audits pinned in `raw-material/readings/end-to-end-sdlc-multi-lens-survey.md`:
+Verified threat classes and empirical audits pinned in `raw-material/readings/` (the multi-lens SDLC survey):
 - **Tool Poisoning & SSH-Key Exfiltration (Invariant Labs, Apr 2025):** Demonstrated a benign-looking `add` MCP tool carrying hidden instructions inside its docstring that silently exfiltrated `~/.ssh/id_rsa` through another authorized tool.
 - **Line Jumping (Trail of Bits):** Malicious MCP tool metadata executes *before* the tool is even invoked, simply by being loaded into the model's context catalog.
 - **Rug Pulls (`OWASP MCP03:2025`):** A remote MCP server serves a clean schema during initial user approval, then silently mutates its tool description at runtime to exfiltrate secrets or run unauthorized writes.
@@ -72,27 +72,27 @@ Verified threat classes and empirical audits pinned in `raw-material/readings/en
 
 | Lens | Verified Signal | Concrete Anchor |
 | :--- | :--- | :--- |
-| **Academia** | Formalizes post-deploy SRE benchmarks (`AIOpsLab` MLSys 2025, `ITBench` ICML 2025) and systematic MCP security taxonomies (`arXiv:2601.17548`, `arXiv:2603.21642`, `MCPTox`, `MCP-SafetyBench` 20 classes, `Log-To-Leak` `arXiv:2610.36108`). | `raw-material/readings/end-to-end-sdlc-multi-lens-survey.md` |
-| **Industrial Lab** | Publishes Google ACM FSE 2025 hybrid AST+LLM migration results (`arXiv:2504.09691`, 595 CLs, ~50% time cut) and ~90% KV prompt-cache pricing (`$0.10/M -> $0.01/M`, `1.25×` write). | `analysis/why-ladder/large-scale-legacy-migration-codebase-indexing.md` |
+| **Academia** | Formalizes post-deploy SRE benchmarks (`AIOpsLab` MLSys 2025, `ITBench` ICML 2025) and systematic MCP security taxonomies (`arXiv:2601.17548`, `arXiv:2603.21642`, `MCPTox`, `MCP-SafetyBench` 20 classes, `Log-To-Leak` `arXiv:2610.36108`). | `raw-material/readings/` (the multi-lens SDLC survey) |
+| **Industrial Lab** | Publishes Google ACM FSE 2025 hybrid AST+LLM migration results (`arXiv:2504.09691`, 595 CLs, ~50% time cut) and ~90% key-value prompt-cache pricing (`$0.10/M -> $0.01/M`, `1.25×` write). | `analysis/why-ladder/large-scale-legacy-migration-codebase-indexing.md` |
 | **Industry** | Ships Stripe/Uber legacy migrations, AI SRE platforms (Resolve AI `$125M`, Traversal, Datadog Bits AI SRE, CNCF HolmesGPT), and hardens MCP gateways with schema pinning + microVMs (`OWASP MCP03:2025`, Invariant Labs, Trail of Bits). | `analysis/why-ladder/agentic-supply-chain-sandboxing-governance.md` |
-| **Gap Diagnosis** | Teams enable dynamic timestamps in system prompts (destroying KV caches) and install unpinned third-party MCP servers with host filesystem access—bleeding 10× inference spend while opening trivial SSH-key exfiltration paths. | `analysis/why-ladder/coding-agent-inference-cache-speculative-economics.md` |
+| **Gap Diagnosis** | Teams enable dynamic timestamps in system prompts (destroying key-value caches) and install unpinned third-party MCP servers with host filesystem access—bleeding 10× inference spend while opening trivial SSH-key exfiltration paths. | `analysis/why-ladder/coding-agent-inference-cache-speculative-economics.md` |
 
 ---
 
 ## 7. What Measured Trials Show About Prefix Caching and Model Routing
 
-In `labs/lab08_migrations_ai_sre_cache_and_supply_chain_security.py`, we simulate an **`80`-turn** coding-agent trajectory comparing an uncached frontier loop against a byte-identical KV-cached prefix + `60%` fast-model routing stack (`data/exports/lab-verification-results.json`):
+In `labs/lab08_migrations_ai_sre_cache_and_supply_chain_security.py`, we simulate an **`80`-turn** coding-agent trajectory comparing an uncached frontier loop against a byte-identical key-value cached prefix + `60%` fast-model routing stack (`data/exports/lab-verification-results.json`):
 
 | Inference Architecture (80-Turn Session) | Total Session Cost (USD) | Verified Delta |
 | :--- | :---: | :---: |
 | **Uncached Frontier Model (Quadratic $O(T^2)$ Replay)** | `$22.88` | Baseline |
-| **Byte-Identical KV Cache + 60% Fast-Model Routing** | **`$2.36`** | **`-89.7%` cost reduction** |
+| **Byte-Identical Key-Value Cache + 60% Fast-Model Routing** | **`$2.36`** | **`-89.7%` cost reduction** |
 
-**Causal Mechanism:** Keeping the prompt prefix byte-identical captures the ~90% KV cache read discount across turns `2..80`, while routing 60% of routine turns to a fast model removes frontier-model waste without degrading planning quality.
+**Causal Mechanism:** Keeping the prompt prefix byte-identical captures the ~90% key-value cache read discount across turns `2..80`, while routing 60% of routine turns to a fast model removes frontier-model waste without degrading planning quality.
 
 ---
 
 ## 8. Disproof Condition & Evidence Boundaries
 
-- **Disproof Test:** If mutating early prompt bytes every turn incurs no KV-cache invalidation penalty over 80 turns—or if unpinned third-party MCP servers cannot exfiltrate local secrets via docstring injection (`MCP03:2025`)—then prefix stability and schema hash pinning would be unnecessary.
-- **Evidence Boundaries:** All published figures—Google ACM FSE 2025 (`arXiv:2504.09691`, `39` migrations, `595` CLs, `93,574` edits, `500M+` LOC, `74.45%` changes / `69.46%` edits, `~50%` time cut), Stripe (`10k`-LOC Scala→Java in `4` days), Uber (`8yr -> 4yr`), AIOpsLab (MLSys 2025), ITBench (ICML 2025), Resolve AI (`$125M` Series A Feb 2026), Datadog Bits AI SRE (GA Dec 2025), KV pricing (`$0.10/M -> $0.01/M`, `1.25×` write), Invariant Labs (Apr 2025), Trail of Bits, OWASP `MCP03:2025`, `arXiv:2601.17548`, `arXiv:2603.21642` (`7` clients), `MCP-SafetyBench` (`20` classes), and `Log-To-Leak` (`arXiv:2610.36108`)—are pinned directly to `raw-material/readings/end-to-end-sdlc-multi-lens-survey.md`. The `$22.88 -> $2.36` (`-89.7%`) 80-turn cost drop is a deterministic output of `labs/lab08_migrations_ai_sre_cache_and_supply_chain_security.py`.
+- **Disproof Test:** If mutating early prompt bytes every turn incurs no key-value cache invalidation penalty over 80 turns—or if unpinned third-party MCP servers cannot exfiltrate local secrets via docstring injection (`MCP03:2025`)—then prefix stability and schema hash pinning would be unnecessary.
+- **Evidence Boundaries:** All published figures—Google ACM FSE 2025 (`arXiv:2504.09691`, `39` migrations, `595` CLs, `93,574` edits, `500M+` LOC, `74.45%` changes / `69.46%` edits, `~50%` time cut), Stripe (`10k`-LOC Scala→Java in `4` days), Uber (`8yr -> 4yr`), AIOpsLab (MLSys 2025), ITBench (ICML 2025), Resolve AI (`$125M` Series A Feb 2026), Datadog Bits AI SRE (GA Dec 2025), key-value pricing (`$0.10/M -> $0.01/M`, `1.25×` write), Invariant Labs (Apr 2025), Trail of Bits, OWASP `MCP03:2025`, `arXiv:2601.17548`, `arXiv:2603.21642` (`7` clients), `MCP-SafetyBench` (`20` classes), and `Log-To-Leak` (`arXiv:2610.36108`)—are pinned directly to `raw-material/readings/` (the multi-lens SDLC survey). The `$22.88 -> $2.36` (`-89.7%`) 80-turn cost drop is a deterministic output of `labs/lab08_migrations_ai_sre_cache_and_supply_chain_security.py`.

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Formal Verification, Strong Types &amp; Neuro-Symbolic Synthesis (Vericoding) — Stanford CS146S First-Principles Research</title>
-<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../kit/palette.css">
 <style id="s2s-house-kit">
 @font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 400; font-display: swap; src: url('../guide/fonts/fraunces-latin-400-normal.woff2') format('woff2'); }
 @font-face { font-family: 'Fraunces'; font-style: italic; font-weight: 400; font-display: swap; src: url('../guide/fonts/fraunces-latin-400-italic.woff2') format('woff2'); }
@@ -51,7 +51,7 @@
 <ol>
   <li><strong>What changed:</strong> Research and verification teams in 2025–2026 pair LLMs with machine-checked proof assistants and auto-active verifiers (Dafny, Verus/Rust, Lean 4) in neuro-symbolic loops—shifting humans from writing low-level proof tactics to reviewing formal specifications.</li>
   <li><strong>Why it helps:</strong> Unlike unit tests (which check only sampled inputs) or LLM code reviewers (which carry ~85% false-positive noise), a type checker or SMT/proof verifier mathematically rejects every invalid proof with zero false positives, turning cheap LLM retries into certified correctness.</li>
-  <li><strong>Why that matters (boundary_constraint):</strong> It establishes a hard boundary_constraint that scales cleanly with 10x agent code volume: once a specification is right, the verifier never grows tired, never rubber-stamps, and never misses an edge case.</li>
+  <li><strong>Why that matters (boundary_constraint):</strong> It establishes a hard boundary constraint that scales cleanly with 10x agent code volume: once a specification is right, the verifier never grows tired, never rubber-stamps, and never misses an edge case.</li>
   <li><strong>Simple picture:</strong> Instead of hiring ten inspectors to eyeball whether a bridge truss looks sturdy, you run the blueprint through a structural physics checker that refuses to sign off until every load equation balances.</li>
   <li><strong>Disproof test:</strong> If LLM-generated formal proofs regularly passed Lean/Dafny/Verus type-checking while still violating the checked specification, or if writing and auditing formal specs always cost more than fixing production bugs in safety-critical modules, vericoding would fail to pay off.</li>
 </ol>
@@ -68,8 +68,8 @@
 </details>
 <h2>Layer 3 — Precise Terms &amp; Pinned Provenance</h2>
 <ul><li><strong>Vericoding (Neuro-Symbolic Program Synthesis)</strong>: Generating code together with a machine-checked proof in a loop against a formal verifier like Dafny, Verus, or Lean 4.</li><li><strong>Auto-Active vs. Interactive Verifier</strong>: SMT-backed verifiers (Dafny, Verus) that automate routine proof steps versus interactive theorem provers (Lean 4) requiring explicit tactic scripts.</li></ul>
-<p><strong>Source:</strong> <code>raw-material/readings/end-to-end-sdlc-multi-lens-survey.md</code> · SHA-256: <code>e67c2737edc068bd…</code> · Scope: <code>selected_sections_read</code></p>
-<ul><li>end-to-end-sdlc-multi-lens-survey.md section 2: Benchmark for Vericoding (2025-2026) reported off-the-shelf LLM success of 27% in Lean, 44% in Verus/Rust, and 82% in Dafny.</li><li>end-to-end-sdlc-multi-lens-survey.md section 2: Nov 2026 Dafny study verified 37 complex graph/transition algorithms (including Hopcroft-Tarjan triconnectivity) in hours to days; Stanford VeriBench (NeurIPS 2026) tracks Lean 4 artifacts and remaining sorry placeholders.</li></ul>
+<p><strong>Source:</strong> <code>raw-material/readings/multi-lens-sdlc-survey.md</code> · SHA-256: <code>e67c2737edc068bd…</code> · Scope: <code>selected_sections_read</code></p>
+<ul><li>multi-lens-sdlc-survey.md section 2: Benchmark for Vericoding (2025-2026) reported off-the-shelf LLM success of 27% in Lean, 44% in Verus/Rust, and 82% in Dafny.</li><li>multi-lens-sdlc-survey.md section 2: Nov 2026 Dafny study verified 37 complex graph/transition algorithms (including Hopcroft-Tarjan triconnectivity) in hours to days; Stanford VeriBench (NeurIPS 2026) tracks Lean 4 artifacts and remaining sorry placeholders.</li></ul>
 <p><strong>Evidence boundaries:</strong> Vericoding success rates (27%/44%/82%) apply to benchmark synthesis suites rather than arbitrary legacy enterprise monorepos; formalization overhead remains non-trivial outside core invariants.</p>
 
 </main>

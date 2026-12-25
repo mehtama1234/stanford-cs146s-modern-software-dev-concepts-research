@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Coding Agent Loop &amp; HTTP Trace Dissection — Stanford CS146S First-Principles Research</title>
-<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../kit/palette.css">
 <style id="s2s-house-kit">
 @font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 400; font-display: swap; src: url('../guide/fonts/fraunces-latin-400-normal.woff2') format('woff2'); }
 @font-face { font-family: 'Fraunces'; font-style: italic; font-weight: 400; font-display: swap; src: url('../guide/fonts/fraunces-latin-400-italic.woff2') format('woff2'); }
@@ -46,7 +46,7 @@
 <h1>Coding Agent Loop &amp; HTTP Trace Dissection</h1>
 <div class="callout"><strong>Everyday Puzzle:</strong> When a coding helper goes off track, why is watching only its chat replies not enough to see what broke?<br><br>
 <strong>Layer 1 Plain Answer:</strong> A chat screen hides most of what the helper actually reads. Behind the scenes, the app sends long notes, tool lists, and fresh reminders over the wire on every turn. Watching those hidden steps in exact order shows whether the mistake came from bad instructions or a bad choice.<br><br>
-<strong>Answer-Changing Condition:</strong> Capturing raw wire traffic also records secrets, tokens, and private source files, so you must sanitize every excerpt before sharing or committing it.</div>
+<strong>Answer-Changing Condition:</strong> Capturing raw wire traffic also records secrets, text pieces, and private source files, so you must sanitize every excerpt before sharing or committing it.</div>
 <h2>5-Rung Why-Ladder</h2>
 <ol>
   <li><strong>What changed:</strong> CS146S Fall 2026 replaced introductory prompting lectures with a 200-line coding agent loop and Week 1 reverse-proxy capture (mitmweb) of live POST /v1/messages traffic from Claude Code, forcing engineers to dissect system prompts, mid-turn &lt;system-reminder&gt; injections, tool inventories, and recovery turns directly.</li>
@@ -61,7 +61,7 @@
 <p><strong>Transfer puzzle:</strong> An automated customer-refund bot occasionally issues duplicate credits during busy hours, yet its chat transcript looks polite and normal. Support engineers keep tweaking the greeting text with no effect. What should they capture and inspect first, and what risk must they guard against when saving those captures?</p>
 <details><summary>Show Transfer Rubric</summary>
   <ul>
-    <li><strong>Strong:</strong> Recommends intercepting the raw API request/response payloads (system blocks, tool schemas, tool results, and retry turns) to separate harness bugs from model errors, labels findings as observed vs. inferred, and mandates redacting customer secrets/tokens before storing captures.</li>
+    <li><strong>Strong:</strong> Recommends intercepting the raw API request/response payloads (system blocks, tool schemas, tool results, and retry turns) to separate harness bugs from model errors, labels findings as observed vs. inferred, and mandates redacting customer secrets/text pieces before storing captures.</li>
     <li><strong>Partial:</strong> Suggests logging tool calls behind the chat UI, but misses either the role of injected system reminders/prompt structure or the credential-leak risk of raw trace files.</li>
     <li><strong>Misconception:</strong> Assumes rewriting the visible greeting prompt will fix duplicate refunds without checking the underlying API calls and tool-execution loop.</li>
   </ul>

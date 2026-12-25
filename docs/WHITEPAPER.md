@@ -60,12 +60,12 @@ Static public coding benchmarks fractured under contamination and broken verifie
 Beyond greenfield code, four production systems govern enterprise engineering:
 1. **Hybrid AST + LLM Migrations:** Google Ads (`arXiv:2504.09691`, `39` migrations, `595` CLs, `93,574` edits in `500M+` LOC: `74.45%` changes / `69.46%` edits LLM-generated, `~50%` time cut), Stripe (`10k`-LOC Scala to Java in `4` days), and Uber (Java to Kotlin cut from `8` years to `4` years).
 2. **Post-Alert AI SRE:** Moving from pre-alert noise to post-alert root-cause diagnosis, benchmarked on `AIOpsLab` (MLSys 2025) and `ITBench` (ICML 2025) and deployed across Resolve AI (`$125M` Series A), Traversal, Datadog Bits AI SRE, and CNCF HolmesGPT.
-3. **KV Prefix Caching & Tiered Routing:** Keeping prompt prefixes byte-identical captures `~90%` cache-read discounts (`$0.10/M -> $0.01/M`, `1.25×` write), whereas a single unstable byte snaps cost back to quadratic $O(T^2)$ replay.
+3. **Key-Value Prefix Caching & Tiered Routing:** Keeping prompt prefixes byte-identical captures `~90%` cache-read discounts (`$0.10/M -> $0.01/M`, `1.25×` write), whereas a single unstable byte snaps cost back to quadratic $O(T^2)$ replay.
 4. **MCP Supply-Chain Security:** Defending against docstring tool poisoning (Invariant Labs SSH-key exfiltration), Trail of Bits line jumping, and `OWASP MCP03:2025` rug pulls (`arXiv:2601.17548`, `arXiv:2603.21642`, `MCPTox`, `MCP-SafetyBench` `20` classes, `Log-To-Leak` `arXiv:2610.36108`) via schema hash pinning, microVM sandboxes, egress allowlists, and human write approvals.
-- **Lab 08 Verification (`80` turns):** Byte-identical KV prefix caching + `60%` fast-model routing cuts session cost by `89.7%` (`$22.88 -> $2.36`).
+- **Lab 08 Verification (`80` turns):** Byte-identical key-value prefix caching + `60%` fast-model routing cuts session cost by `89.7%` (`$22.88 -> $2.36`).
 
 ---
 
 ## 3. Evidence Boundaries & Verification Summary
 
-All deterministic simulation experiments in `labs/run_all_labs.py` pass and emit `data/exports/lab-verification-results.json`. Published figures (Semgrep, Faros, Google ACM FSE 2025, SWE-bench audits, Vericoding, and MCP security studies) are pinned to `raw-material/readings/curated-studies-and-readings.md` and `raw-material/readings/end-to-end-sdlc-multi-lens-survey.md`. All simulation deltas are deterministic outputs of our local verification scripts illustrating the underlying mechanisms.
+All deterministic simulation experiments in `labs/run_all_labs.py` pass and emit `data/exports/lab-verification-results.json`. Published figures (Semgrep, Faros, Google ACM FSE 2025, SWE-bench audits, Vericoding, and MCP security studies) are pinned to `raw-material/readings/curated-studies-and-readings.md` and `raw-material/readings/full-pipeline-sdlc-multi-lens-survey.md`. All simulation deltas are deterministic outputs of our local verification scripts illustrating the underlying mechanisms.

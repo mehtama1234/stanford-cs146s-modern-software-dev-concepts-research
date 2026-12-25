@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Post-Deployment AI SRE, Observability &amp; Bounded Incident Remediation — Stanford CS146S First-Principles Research</title>
-<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../kit/palette.css">
 <style id="s2s-house-kit">
 @font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 400; font-display: swap; src: url('../guide/fonts/fraunces-latin-400-normal.woff2') format('woff2'); }
 @font-face { font-family: 'Fraunces'; font-style: italic; font-weight: 400; font-display: swap; src: url('../guide/fonts/fraunces-latin-400-italic.woff2') format('woff2'); }
@@ -51,7 +51,7 @@
 <ol>
   <li><strong>What changed:</strong> Operations split cleanly into pre-alert AIOps (statistical alert deduplication) and post-alert AI SRE agents (Resolve AI, Datadog Bits AI SRE, HolmesGPT, evaluated on AIOpsLab/ITBench) that invoke read-only infrastructure tools (kubectl, logs, traces, deploy diffs) to investigate root causes and draft remediations.</li>
   <li><strong>Why it helps:</strong> During a 3 a.m. outage, an agent can query ten telemetry sources and correlate recent commits in seconds—collapsing mean-time-to-investigate—while keeping production mutations behind human approval or reversible runbooks.</li>
-  <li><strong>Why that matters (feedback_or_delay):</strong> It compresses the feedback_or_delay limit of incident diagnosis without crossing the boundary_constraint of irreversible production blast radius from a hallucinated root cause.</li>
+  <li><strong>Why that matters (feedback_or_delay):</strong> It compresses the feedback or delay limit of incident diagnosis without crossing the boundary constraint of irreversible production blast radius from a hallucinated root cause.</li>
   <li><strong>Simple picture:</strong> An ER triage nurse pulls lab results, past charts, and vital trends onto one clipboard in 60 seconds so the doctor can decide whether to operate, rather than starting surgery automatically.</li>
   <li><strong>Disproof test:</strong> If AI SRE agents diagnosed root causes no faster than manual dashboard paging, or if autonomous write-remediation never caused secondary outages from misdiagnosed alerts, the read-only investigation vs. gated-remediation boundary would not hold.</li>
 </ol>
@@ -68,8 +68,8 @@
 </details>
 <h2>Layer 3 — Precise Terms &amp; Pinned Provenance</h2>
 <ul><li><strong>AIOps vs. AI SRE</strong>: Statistical alert noise-reduction before a page (AIOps) versus multi-step tool-calling incident investigation after a page (AI SRE).</li><li><strong>AIOpsLab / ITBench</strong>: Academic benchmarks (MLSys 2025 / ICML 2025) evaluating autonomous cloud incident diagnosis and remediation agents.</li></ul>
-<p><strong>Source:</strong> <code>raw-material/readings/end-to-end-sdlc-multi-lens-survey.md</code> · SHA-256: <code>e67c2737edc068bd…</code> · Scope: <code>selected_sections_read</code></p>
-<ul><li>end-to-end-sdlc-multi-lens-survey.md section 4: AIOpsLab (MLSys 2025) and ITBench (ICML 2025) benchmarks; clean industry separation between pre-alert AIOps and post-alert AI SRE (Resolve AI, Traversal, Datadog Bits AI SRE, HolmesGPT).</li><li>cs146s-syllabus-2025-2026.json fall_2025.weeks[8]: Resolve AI guest lecture on post-deployment operations and multi-agent troubleshooting.</li></ul>
+<p><strong>Source:</strong> <code>raw-material/readings/multi-lens-sdlc-survey.md</code> · SHA-256: <code>e67c2737edc068bd…</code> · Scope: <code>selected_sections_read</code></p>
+<ul><li>multi-lens-sdlc-survey.md section 4: AIOpsLab (MLSys 2025) and ITBench (ICML 2025) benchmarks; clean industry separation between pre-alert AIOps and post-alert AI SRE (Resolve AI, Traversal, Datadog Bits AI SRE, HolmesGPT).</li><li>cs146s-syllabus-2025-2026.json fall_2025.weeks[8]: Resolve AI guest lecture on post-deployment operations and multi-agent troubleshooting.</li></ul>
 <p><strong>Evidence boundaries:</strong> Reflects 2025–2026 academic benchmarks and commercial AI SRE architectures; exact MTTR reductions vary widely by telemetry hygiene.</p>
 
 </main>

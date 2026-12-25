@@ -5,7 +5,7 @@
 - **Pillar:** 07 of 08 (`07-eval-contamination-and-formal-vericoding`)
 - **Fundamental Limit:** `boundary_constraint`
 - **Primary Pinned Local Sources:**
-  - `raw-material/readings/end-to-end-sdlc-multi-lens-survey.md` (SWE-bench retirement, Poolside leak, SWE-bench Pro V2, METR, Vericoding, VeriBench, VERINA, Dafny/ATLAS)
+  - `raw-material/readings/` (the multi-lens SDLC survey) (SWE-bench retirement, Poolside leak, SWE-bench Pro V2, METR, Vericoding, VeriBench, VERINA, Dafny/ATLAS)
   - `analysis/why-ladder/coding-evals-contamination-private-benchmarks.md`
   - `analysis/why-ladder/formal-verification-types-neuro-symbolic-code.md`
   - `labs/lab07_eval_contamination_and_formal_vericoding.py` & `data/exports/lab-verification-results.json`
@@ -22,7 +22,7 @@ How do we actually know whether a new coding model or agent harness is genuinely
 
 ## 2. The 2026 Coding-Eval Crisis: Why Public Benchmarks Broke
 
-Our pinned multi-lens SDLC survey (`raw-material/readings/end-to-end-sdlc-multi-lens-survey.md`) documents a rapid sequence of forensic audits that exposed how far public leaderboards drifted from real engineering mergeability:
+Our pinned multi-lens SDLC survey (`raw-material/readings/` (the multi-lens SDLC survey)) documents a rapid sequence of forensic audits that exposed how far public leaderboards drifted from real engineering mergeability:
 
 1. **OpenAI's Retirement of SWE-bench Verified (Feb 23, 2026):** OpenAI formally retired SWE-bench Verified after audits found **`59.4%` flawed tests** alongside widespread training-data contamination—meaning high scores increasingly reflected memorization and under-specified tests rather than general software-engineering skill.
 2. **Independent Verifier Audits:**
@@ -42,13 +42,13 @@ The core structural lesson is a **`boundary_constraint`** failure: whenever an e
 
 Unit tests only check a finite set of sample inputs; a clever or overfitted model can pass every unit test while still violating concurrency, memory-safety, or termination invariants. **Formal vericoding** pairs a probabilistic LLM generator with a deterministic, mathematically sound **formal verifier** (an SMT solver or dependent-type proof checker). The LLM searches the massive space of candidate implementations and proof annotations; the verifier rejects every single candidate that leaves an unproved obligation.
 
-Key verified milestones anchored in `raw-material/readings/end-to-end-sdlc-multi-lens-survey.md`:
+Key verified milestones anchored in `raw-material/readings/` (the multi-lens SDLC survey):
 
 | Benchmark / System | Formal Stack | Verified Empirical Signal |
 | :--- | :--- | :--- |
 | **Vericoding Benchmark** | Dafny, Verus (Rust), Lean 4 | **`82%`** pass rate in Dafny, **`44%`** in Verus/Rust, **`27%`** in Lean 4—showing steep difficulty scaling with proof-checker expressiveness |
 | **Stanford VeriBench (NeurIPS 2026)** | Lean 4 / formal specs | Tracks **explicit `sorry` counts** so agents cannot silently cheat proofs by inserting axiomatic stubs |
-| **VERINA** | Formal verification benchmark | **`189` tasks** evaluating end-to-end specification, code synthesis, and proof generation |
+| **VERINA** | Formal verification benchmark | **`189` tasks** evaluating full-pipeline specification, code synthesis, and proof generation |
 | **Nov 2026 Dafny 10-Step Workflow** | Dafny + SMT | Verified **`37` complex graph and transition algorithms**, including **Hopcroft-Tarjan triconnectivity** |
 | **ATLAS (`arXiv:2512.10173`), DafnyPro, SpecSyn** | Neuro-symbolic proof search & spec synthesis | Automated lemma synthesis, counterexample-guided refinement, and formal specification extraction |
 
@@ -61,7 +61,7 @@ In a formal verifier, **false positives are mathematically `0.0%`** (modulo the 
 
 | Lens | Verified Signal | Concrete Anchor |
 | :--- | :--- | :--- |
-| **Academia** | Builds contamination-resistant rolling evals (`SWE-bench-Live`, `arXiv:2512.10218`) and formal verification benchmarks (`VeriBench` NeurIPS 2026, `VERINA` 189 tasks, `ATLAS` `arXiv:2512.10173`, `DafnyPro`, `SpecSyn`). | `raw-material/readings/end-to-end-sdlc-multi-lens-survey.md` |
+| **Academia** | Builds contamination-resistant rolling evals (`SWE-bench-Live`, `arXiv:2512.10218`) and formal verification benchmarks (`VeriBench` NeurIPS 2026, `VERINA` 189 tasks, `ATLAS` `arXiv:2512.10173`, `DafnyPro`, `SpecSyn`). | `raw-material/readings/` (the multi-lens SDLC survey) |
 | **Industrial Lab** | Retires compromised public benchmarks (OpenAI Feb 23, 2026 SWE-bench Verified retirement), audits Docker leakage (Poolside Apr 29, 2026 -> SWE-bench Pro V2, 642 offline tasks), and pushes Dafny/Verus/Lean 4 vericoding. | `analysis/why-ladder/coding-evals-contamination-private-benchmarks.md` |
 | **Industry** | Engineering leaders stop selecting coding models by public leaderboard rank—because METR shows `~50%` of SWE-bench passes are unmergeable—and instead build private, repo-specific evals and stronger type/contract gates. | `analysis/why-ladder/formal-verification-types-neuro-symbolic-code.md` |
 | **Gap Diagnosis** | Model marketing still headlines contaminated public leaderboard gains while production teams experience regressions on private codebases. Shifting to private sanitized evals and formal/type-checked oracles closes the gap. | `labs/lab07_eval_contamination_and_formal_vericoding.py` |
@@ -85,4 +85,4 @@ In `labs/lab07_eval_contamination_and_formal_vericoding.py`, we contrast a **Con
 ## 6. Disproof Condition & Evidence Boundaries
 
 - **Disproof Test:** If models ranked highest on static public benchmarks consistently retain their exact rank order on freshly sanitized, offline private repositories (with zero git-history leakage) and match human-mergeability rates without formal or type-level verification, then benchmark contamination and oracle weakness are not binding constraints.
-- **Evidence Boundaries:** All dates, benchmark sizes, audit percentages (`59.4%` flawed tests, `> 20%` Epoch defects, `32%` DeepSWE verifier error, `~50%` METR unmergeable, `1,865` SWE-bench Pro / `41` repos / `107.4` LOC / `4.1` files, `642` SWE-bench Pro V2 / `50`-min budget, `82%` Dafny / `44%` Verus / `27%` Lean 4, `189` VERINA tasks, `37` Dafny graph algorithms incl. Hopcroft-Tarjan, `arXiv:2512.10218`, `arXiv:2512.10173`) are pinned directly to `raw-material/readings/end-to-end-sdlc-multi-lens-survey.md`. The `79.0% / 26.8%` vs. `60.9% / 42.8%` and `0.0%` formal FP figures are deterministic outputs of `labs/lab07_eval_contamination_and_formal_vericoding.py`.
+- **Evidence Boundaries:** All dates, benchmark sizes, audit percentages (`59.4%` flawed tests, `> 20%` Epoch defects, `32%` DeepSWE verifier error, `~50%` METR unmergeable, `1,865` SWE-bench Pro / `41` repos / `107.4` LOC / `4.1` files, `642` SWE-bench Pro V2 / `50`-min budget, `82%` Dafny / `44%` Verus / `27%` Lean 4, `189` VERINA tasks, `37` Dafny graph algorithms incl. Hopcroft-Tarjan, `arXiv:2512.10218`, `arXiv:2512.10173`) are pinned directly to `raw-material/readings/` (the multi-lens SDLC survey). The `79.0% / 26.8%` vs. `60.9% / 42.8%` and `0.0%` formal FP figures are deterministic outputs of `labs/lab07_eval_contamination_and_formal_vericoding.py`.

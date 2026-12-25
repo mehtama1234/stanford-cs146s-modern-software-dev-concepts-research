@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Deterministic Hooks &amp; Harness Guardrails Around Probabilistic Models — Stanford CS146S First-Principles Research</title>
-<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../kit/palette.css">
 <style id="s2s-house-kit">
 @font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 400; font-display: swap; src: url('../guide/fonts/fraunces-latin-400-normal.woff2') format('woff2'); }
 @font-face { font-family: 'Fraunces'; font-style: italic; font-weight: 400; font-display: swap; src: url('../guide/fonts/fraunces-latin-400-italic.woff2') format('woff2'); }
@@ -51,7 +51,7 @@
 <ol>
   <li><strong>What changed:</strong> Week 4 (with guest Boris Cherny, creator of Claude Code) pairs soft prompt instructions (CLAUDE.md/AGENTS.md) with deterministic lifecycle hooks that run outside the model before or after tool execution to enforce formatting, test checks, and destructive-action blocks.</li>
   <li><strong>Why it helps:</strong> Prompt rules are advisory probabilities that degrade as conversation length grows, whereas a hook executes deterministic code at the harness boundary—blocking forbidden commands or running a linter every single time regardless of what the model predicted.</li>
-  <li><strong>Why that matters (boundary_constraint):</strong> It enforces a hard boundary_constraint: safety, formatting, and secret-leak invariants that must hold 100% of the time cannot rely on soft text persuasion inside a probabilistic token stream.</li>
+  <li><strong>Why that matters (boundary_constraint):</strong> It enforces a hard boundary constraint: safety, formatting, and secret-leak invariants that must hold 100% of the time cannot rely on soft text persuasion inside a probabilistic text piece stream.</li>
   <li><strong>Simple picture:</strong> A factory stamping press has a physical light curtain that cuts power the instant a hand crosses the line, instead of relying only on a wall poster asking workers to be careful.</li>
   <li><strong>Disproof test:</strong> If a prompt-only instruction prevented destructive commands, secret commits, and lint regressions with zero violations across 1,000 long multi-turn sessions, deterministic harness hooks would be unnecessary.</li>
 </ol>
@@ -62,7 +62,7 @@
 <details><summary>Show Transfer Rubric</summary>
   <ul>
     <li><strong>Strong:</strong> Moves the invariant out of the prompt into a deterministic pre-tool hook/permission gate that blocks destructive production commands unconditionally, returns a clear explanation to the agent, and keeps hooks fast so they do not stall routine work.</li>
-    <li><strong>Partial:</strong> Adds a deterministic blocklist hook, but omits actionable feedback to the agent or tries to enforce everything via heavier prompt wording.</li>
+    <li><strong>Partial:</strong> Adds a deterministic blocklist hook, but omits clear feedback to the agent or tries to enforce everything via heavier prompt wording.</li>
     <li><strong>Misconception:</strong> Believes repeating the warning in uppercase at the top and bottom of the prompt guarantees zero violations.</li>
   </ul>
 </details>

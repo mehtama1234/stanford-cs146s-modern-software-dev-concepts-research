@@ -27,7 +27,7 @@ CS146S Weeks 4, 5, and 6 build this architecture step by step: concise high-sign
 
 ## 2. Signal vs. Noise in Repo Context Files (Week 4)
 
-Teams frequently sabotage their own agents by generating sprawling 15-page `AGENTS.md` or `CLAUDE.md` files that duplicate the codebase or recite generic coding advice ("write clean code"). CS146S Week 4 enforces a strict **~1-page bar** containing only high-leverage, non-obvious repository facts:
+Teams frequently sabotage their own agents by generating sprawling 15-page `AGENTS.md` or `CLAUDE.md` files that duplicate the codebase or recite generic coding advice ("write clean code"). CS146S Week 4 enforces a strict **~1-page bar** containing only high-use, non-obvious repository facts:
 1. **Domain & Architecture Map:** A terse mental model of how components interact (avoiding redundant directory listings the agent can `ls` itself).
 2. **Exact Copy-Pasteable Commands:** Single-command build, lint, typecheck, and targeted test invocations so the agent does not waste 4 turns guessing test flags.
 3. **Tacit Conventions:** Non-obvious local rules that cannot be inferred from a single file (e.g., codegen steps, migration ordering, custom mocks).
@@ -38,9 +38,9 @@ Teams frequently sabotage their own agents by generating sprawling 15-page `AGEN
 
 ## 3. The 8-Pillar Agent Readiness Audit (Week 5)
 
-Even with a crisp `AGENTS.md`, an agent stalls if the repository itself has broken builds, flaky tests, hidden environment variables, or missing observability. CS146S Week 5 adopts Factory's **Agent Readiness** framework—**8 pillars spanning 60+ concrete criteria**—and requires students to audit **3 contrasting repositories**, identify the **cheapest high-leverage fix** for each, and explicitly **critique the framework** where its criteria miss real bottlenecks:
+Even with a crisp `AGENTS.md`, an agent stalls if the repository itself has broken builds, flaky tests, hidden environment variables, or missing observability. CS146S Week 5 adopts Factory's **Agent Readiness** framework—**8 pillars spanning 60+ concrete criteria**—and requires students to audit **3 contrasting repositories**, identify the **cheapest high-use fix** for each, and explicitly **critique the framework** where its criteria miss real bottlenecks:
 
-| # | Readiness Pillar | What Breaks Without It | High-Leverage Fix |
+| # | Readiness Pillar | What Breaks Without It | High-Impact Fix |
 | :-: | :--- | :--- | :--- |
 | 1 | **Style & Validation** | Agent wastes turns on formatting diffs and syntax regressions | Fast local linter/formatter wired into post-edit hook |
 | 2 | **Build System** | Slow or undocumented multi-step builds delay feedback loops | Single-command incremental build with deterministic exit codes |
@@ -64,7 +64,7 @@ Switchyard's pinned `contracts/harness.md` (`raw-material/assignments/fall2026/w
   - `/__admin/clock` & `/__admin/tick` — Instantaneously advance virtual time across `30s`, `2m`, `10m`, `1h`, and `6h` backoff windows in milliseconds.
   - `/__admin/crash_at` — Deterministic fault injection exiting with status `86` at exact numbered crash points (`api` 1–4, `router` 1–4, `worker` 1–9) to reproduce mid-flight restart bugs deterministically.
   - `/__admin/state` — Exposes internal state and `next_wake` timestamps so the harness never polls blindly.
-- **Immutable Evaluation Cage (`bin/evaluate`):** Replays fixed end-to-end scenarios (`scenarios/01_delivery.json`, `scenarios/02_retry.json`, `scenarios/03_restart.json`) against the running services. Crucially, the agent is **not** allowed to weaken or edit `bin/evaluate` or `scenarios/*.json` to manufacture a green check.
+- **Immutable Evaluation Cage (`bin/evaluate`):** Replays fixed full-pipeline scenarios (`scenarios/01_delivery.json`, `scenarios/02_retry.json`, `scenarios/03_restart.json`) against the running services. Crucially, the agent is **not** allowed to weaken or edit `bin/evaluate` or `scenarios/*.json` to manufacture a green check.
 
 ---
 

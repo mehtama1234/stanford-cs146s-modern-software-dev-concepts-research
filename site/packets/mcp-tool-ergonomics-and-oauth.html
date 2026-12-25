@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MCP Tool Ergonomics, Structured Errors &amp; OAuth Lifecycles — Stanford CS146S First-Principles Research</title>
-<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../kit/palette.css">
 <style id="s2s-house-kit">
 @font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 400; font-display: swap; src: url('../guide/fonts/fraunces-latin-400-normal.woff2') format('woff2'); }
 @font-face { font-family: 'Fraunces'; font-style: italic; font-weight: 400; font-display: swap; src: url('../guide/fonts/fraunces-latin-400-italic.woff2') format('woff2'); }
@@ -51,26 +51,26 @@
 <ol>
   <li><strong>What changed:</strong> Week 2 shifts MCP server design from thin API wrappers to agent-ergonomic contracts: schema-level Literal constraints instead of prose, shaped minimal outputs, structured retryable vs. fatal errors, write-tool brakes (readOnlyHint, dry_run), and cached silent OAuth refresh.</li>
   <li><strong>Why it helps:</strong> Because a coding agent only ever sees tool schemas, docstrings, and return payloads, putting constraints into typed schemas prevents silent parameter mismatches, shaping responses avoids flooding the context window with raw vendor JSON, and structured errors let the loop recover without crashing the turn.</li>
-  <li><strong>Why that matters (information):</strong> It addresses the waiting_or_movement and information limits simultaneously: raw API dumps waste context bandwidth, while unstructured tracebacks or browser-popup OAuth prompts stall autonomous tool chains mid-flight.</li>
+  <li><strong>Why that matters (information):</strong> It addresses the waiting or movement and information limits simultaneously: raw API dumps waste context bandwidth, while unstructured tracebacks or browser-popup OAuth prompts stall autonomous tool chains mid-flight.</li>
   <li><strong>Simple picture:</strong> A control panel for a blindfolded operator replaces a 50-page manual with notched dials that only click into valid stops, short status lights, and a red safety cover over the launch switch.</li>
-  <li><strong>Disproof test:</strong> If passing raw vendor JSON and Python stack traces to a coding agent produced the same tool-chaining completion rate and token cost as typed schemas, shaped outputs, and structured errors, agent-ergonomic MCP design would add no value.</li>
+  <li><strong>Disproof test:</strong> If passing raw vendor JSON and Python stack traces to a coding agent produced the same tool-chaining completion rate and text piece cost as typed schemas, shaped outputs, and structured errors, agent-ergonomic MCP design would add no value.</li>
 </ol>
 <h2>Layer 2 — Analogy, Break Point &amp; Transfer Puzzle</h2>
 <p><strong>Familiar situation:</strong> Think of designing a kitchen order ticket with checkboxes for valid toppings instead of a blank line, plus a clear note saying &#x27;out of basil, pick another herb&#x27; instead of walking away silently.</p>
 <p><strong>What the analogy does not preserve:</strong> A human cook can walk out and ask a waiter to clarify an odd order, whereas a long-running tool server cannot pop up a browser window for sign-in mid-call and must return structured recovery data.</p>
-<p><strong>Transfer puzzle:</strong> A data team wraps its warehouse query API for an internal assistant. The wrapper takes free-text SQL flags, dumps 400-column raw JSON rows, and raises raw HTTP 401 exceptions when tokens expire after an hour. The assistant constantly loops and stalls. What four interface fixes solve the root cause?</p>
+<p><strong>Transfer puzzle:</strong> A data team wraps its warehouse query API for an internal assistant. The wrapper takes free-text SQL flags, dumps 400-column raw JSON rows, and raises raw HTTP 401 exceptions when text pieces expire after an hour. The assistant constantly loops and stalls. What four interface fixes solve the root cause?</p>
 <details><summary>Show Transfer Rubric</summary>
   <ul>
-    <li><strong>Strong:</strong> Specifies typed enum/Literal input schemas, shaped minimal output fields, structured retryable vs. fatal error objects, a dry-run or read-only brake on mutations, and cached silent OAuth token refresh with an actionable error if refresh fails.</li>
-    <li><strong>Partial:</strong> Fixes raw JSON output or token caching, but leaves free-text parameters, raw tracebacks, or unguarded write actions in place.</li>
+    <li><strong>Strong:</strong> Specifies typed enum/Literal input schemas, shaped minimal output fields, structured retryable vs. fatal error objects, a dry-run or read-only brake on mutations, and cached silent OAuth text piece refresh with an clear error if refresh fails.</li>
+    <li><strong>Partial:</strong> Fixes raw JSON output or text piece caching, but leaves free-text parameters, raw tracebacks, or unguarded write actions in place.</li>
     <li><strong>Misconception:</strong> Assumes adding longer prose instructions to the system prompt will compensate for raw JSON dumps and crashing tool exceptions.</li>
   </ul>
 </details>
 <h2>Layer 3 — Precise Terms &amp; Pinned Provenance</h2>
-<ul><li><strong>Schema-Level Constraints (Literal / Enum)</strong>: Encoding allowed values directly in the tool&#x27;s typed input schema rather than burying them in prose docstrings.</li><li><strong>Write-Tool Brake (readOnlyHint / dry_run)</strong>: Metadata and preview-before-commit controls that stop an agent from mutating external state blindly.</li><li><strong>Silent OAuth Refresh</strong>: Caching and renewing expired access tokens in the background without opening an interactive browser during a tool call.</li></ul>
+<ul><li><strong>Schema-Level Constraints (Literal / Enum)</strong>: Encoding allowed values directly in the tool&#x27;s typed input schema rather than burying them in prose docstrings.</li><li><strong>Write-Tool Brake (readOnlyHint / dry_run)</strong>: Metadata and preview-before-commit controls that stop an agent from mutating external state blindly.</li><li><strong>Silent OAuth Refresh</strong>: Caching and renewing expired access text pieces in the background without opening an interactive browser during a tool call.</li></ul>
 <p><strong>Source:</strong> <code>raw-material/assignments/fall2026/week2/assignment.md</code> · SHA-256: <code>ea590fa307a23f27…</code> · Scope: <code>complete_source_read</code></p>
-<ul><li>week2/assignment.md lines 29-37: Five agent-ergonomics rules—constraints in schema not prose, shaped outputs, structured retryable vs. non-retryable errors, chaining docstrings, and write-tool brakes.</li><li>week2/assignment.md lines 39-46: Full OAuth 2.0 code exchange with cached tokens, silent refresh, minimal scopes, no committed secrets, and non-blocking mid-session expiry handling.</li></ul>
-<p><strong>Evidence boundaries:</strong> Source specifies the Fall 2026 Week 2 engineering contract and grading rubric; exact token savings depend on the wrapped third-party API payload size.</p>
+<ul><li>week2/assignment.md lines 29-37: Five agent-ergonomics rules—constraints in schema not prose, shaped outputs, structured retryable vs. non-retryable errors, chaining docstrings, and write-tool brakes.</li><li>week2/assignment.md lines 39-46: Full OAuth 2.0 code exchange with cached text pieces, silent refresh, minimal scopes, no committed secrets, and non-blocking mid-session expiry handling.</li></ul>
+<p><strong>Evidence boundaries:</strong> Source specifies the Fall 2026 Week 2 engineering contract and grading rubric; exact text piece savings depend on the wrapped third-party API payload size.</p>
 
 </main>
 <footer class="wrap footer">

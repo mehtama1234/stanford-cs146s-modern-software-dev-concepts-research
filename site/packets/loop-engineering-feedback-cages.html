@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Loop Engineering: Building Deterministic Feedback Cages Around Agents — Stanford CS146S First-Principles Research</title>
-<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../kit/palette.css">
 <style id="s2s-house-kit">
 @font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 400; font-display: swap; src: url('../guide/fonts/fraunces-latin-400-normal.woff2') format('woff2'); }
 @font-face { font-family: 'Fraunces'; font-style: italic; font-weight: 400; font-display: swap; src: url('../guide/fonts/fraunces-latin-400-italic.woff2') format('woff2'); }
@@ -51,7 +51,7 @@
 <ol>
   <li><strong>What changed:</strong> CS146S Fall 2026 formalizes Loop Engineering—wrapping a coding agent inside a tight, automated verification harness (such as Switchyard&#x27;s `bin/evaluate` replaying concrete delivery, retry, and restart scenarios plus per-service unit tests) so the agent iterates against ground-truth execution until invariants pass.</li>
   <li><strong>Why it helps:</strong> Each deterministic check converts silent logic errors into immediate, localized error signals inside the same loop, stopping compounding errors before a broken diff ever reaches human review.</li>
-  <li><strong>Why that matters (feedback_or_delay):</strong> It resolves the feedback_or_delay limit: an open-loop agent guessing across 10 steps fails exponentially as per-step errors compound, whereas a closed loop with fast scenario verification catches faults at step 1 and converges.</li>
+  <li><strong>Why that matters (feedback_or_delay):</strong> It resolves the feedback or delay limit: an open-loop agent guessing across 10 steps fails exponentially as per-step errors compound, whereas a closed loop with fast scenario verification catches faults at step 1 and converges.</li>
   <li><strong>Simple picture:</strong> A bowling alley with automatic gutter bumpers and instant pin sensors lets a beginner adjust their throw after every single ball instead of throwing ten balls in the dark.</li>
   <li><strong>Disproof test:</strong> If an open-loop agent without test execution matched a loop-engineered agent with fast scenario harnesses on multi-service bug fixes, deterministic feedback cages would not improve convergence.</li>
 </ol>

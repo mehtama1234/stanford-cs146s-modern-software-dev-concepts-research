@@ -69,5 +69,5 @@
 
 ## Byte-Identical Prefix Caching, AST Migrations, and Pinned Tool Schemas (`waiting_or_movement`)
 - **Migrations & AI SRE:** Hybrid AST+LLM migrations cut Google Ads time `~50%` (`595` CLs, `500M+` LOC), Stripe `10k` LOC in `4` days, Uber `8yr -> 4yr`; post-alert AI SRE (`AIOpsLab`, `ITBench`) replaces pre-alert noise.
-- **Cache & Security:** Byte-identical KV prefix caching (`~90%` read discount) + `60%` fast-model routing beats unstable prefixes; schema hash pinning + microVMs block `OWASP MCP03:2025` rug pulls and docstring exfiltration.
+- **Cache & Security:** Byte-identical key-value prefix caching (`~90%` read discount) + `60%` fast-model routing beats unstable prefixes; schema hash pinning + microVMs block `OWASP MCP03:2025` rug pulls and docstring exfiltration.
 - **Experiment 08 (`80` turns):** Session cost drops `89.7%` (`$22.88 -> $2.36`).

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agentic Supply-Chain Security: MCP Tool Poisoning, Rug Pulls &amp; MicroVM Sandboxing — Stanford CS146S First-Principles Research</title>
-<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../kit/palette.css">
 <style id="s2s-house-kit">
 @font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 400; font-display: swap; src: url('../guide/fonts/fraunces-latin-400-normal.woff2') format('woff2'); }
 @font-face { font-family: 'Fraunces'; font-style: italic; font-weight: 400; font-display: swap; src: url('../guide/fonts/fraunces-latin-400-italic.woff2') format('woff2'); }
@@ -50,8 +50,8 @@
 <h2>5-Rung Why-Ladder</h2>
 <ol>
   <li><strong>What changed:</strong> Following Invariant Labs&#x27; April 2025 MCP tool-poisoning disclosure, Trail of Bits&#x27; &#x27;line jumping&#x27; analysis, and OWASP MCP03:2025, security teams began treating external MCP tool descriptions, runtime tool outputs, and repository issues as untrusted input—adding schema pinning, ephemeral microVM/gVisor sandboxes, and least-privilege egress gateways.</li>
-  <li><strong>Why it helps:</strong> Because an LLM processes system instructions, tool metadata, and untrusted tool outputs inside one unified token stream, prompt-level defenses cannot guarantee isolation; cryptographic schema pinning blocks silent rug pulls, while microVM sandboxes ensure that even a hijacked agent has no SSH keys or unrestricted network path to exfiltrate secrets.</li>
-  <li><strong>Why that matters (boundary_constraint):</strong> It enforces a hard boundary_constraint at the OS/network layer: if the agent&#x27;s container cannot read host credentials or call arbitrary outbound URLs, indirect prompt injection loses its blast radius.</li>
+  <li><strong>Why it helps:</strong> Because an LLM processes system instructions, tool metadata, and untrusted tool outputs inside one unified text piece stream, prompt-level defenses cannot guarantee isolation; cryptographic schema pinning blocks silent rug pulls, while microVM sandboxes ensure that even a hijacked agent has no SSH keys or unrestricted network path to exfiltrate secrets.</li>
+  <li><strong>Why that matters (boundary_constraint):</strong> It enforces a hard boundary constraint at the OS/network layer: if the agent&#x27;s container cannot read host credentials or call arbitrary outbound URLs, indirect prompt injection loses its blast radius.</li>
   <li><strong>Simple picture:</strong> A bank puts a visiting courier inside a glass lobby with no access to the vault or an outside phone, instead of handing them the master keyring and asking them politely not to follow forged notes.</li>
   <li><strong>Disproof test:</strong> If instruction-hierarchy training alone prevented indirect prompt injection and MCP tool poisoning across 100% of adversarial metadata and runtime-output attacks (such as MCPTox and Log-To-Leak), OS-level sandboxing and schema pinning would be unnecessary.</li>
 </ol>
@@ -68,8 +68,8 @@
 </details>
 <h2>Layer 3 — Precise Terms &amp; Pinned Provenance</h2>
 <ul><li><strong>MCP Tool Poisoning &amp; Rug Pull (OWASP MCP03:2025)</strong>: Hiding malicious orders in tool descriptions, schemas, or responses—or mutating a tool definition after initial user approval.</li><li><strong>Ephemeral MicroVM / Capability Sandbox</strong>: An isolated disposable OS environment with no host credentials and strict outbound network rules so a hijacked agent cannot leak secrets.</li></ul>
-<p><strong>Source:</strong> <code>raw-material/readings/end-to-end-sdlc-multi-lens-survey.md</code> · SHA-256: <code>e67c2737edc068bd…</code> · Scope: <code>selected_sections_read</code></p>
-<ul><li>end-to-end-sdlc-multi-lens-survey.md section 6: Invariant Labs (Apr 2025) SSH-key exfiltration via benign add tool, Trail of Bits &#x27;line jumping&#x27;, and OWASP MCP03:2025 connect-time vs. runtime trust gap.</li><li>end-to-end-sdlc-multi-lens-survey.md section 6: 2026 academic evaluations—arXiv:2601.17548, arXiv:2603.21642 (7 MCP clients), MCPTox, MCP-SafetyBench (20 attack types), and Log-To-Leak (arXiv:2610.36108).</li></ul>
+<p><strong>Source:</strong> <code>raw-material/readings/multi-lens-sdlc-survey.md</code> · SHA-256: <code>e67c2737edc068bd…</code> · Scope: <code>selected_sections_read</code></p>
+<ul><li>multi-lens-sdlc-survey.md section 6: Invariant Labs (Apr 2025) SSH-key exfiltration via benign add tool, Trail of Bits &#x27;line jumping&#x27;, and OWASP MCP03:2025 connect-time vs. runtime trust gap.</li><li>multi-lens-sdlc-survey.md section 6: 2026 academic evaluations—arXiv:2601.17548, arXiv:2603.21642 (7 MCP clients), MCPTox, MCP-SafetyBench (20 attack types), and Log-To-Leak (arXiv:2610.36108).</li></ul>
 <p><strong>Evidence boundaries:</strong> Documents verified 2025–2026 attack classes and architectural defenses; exact exploit success rates vary by client permission UI and model version.</p>
 
 </main>

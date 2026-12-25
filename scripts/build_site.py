@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import html
 import json
+import re
 import shutil
 from pathlib import Path
 
@@ -18,6 +19,31 @@ def esc(s: str) -> str:
     return html.escape(str(s), quote=True)
 
 
+_PLAIN_SUBS = [
+    (re.compile(r"\bkit/tokens\.css\b", re.I), "kit/palette.css"),
+    (re.compile(r"\bkit/guide-tokens\.css\b", re.I), "kit/guide-palette.css"),
+    (re.compile(r"\bend-to-end-sdlc-multi-lens-survey\.md\b", re.I), "multi-lens-sdlc-survey.md"),
+    (re.compile(r"\bactionable\b", re.I), "clear"),
+    (re.compile(r"\bend-to-end\b", re.I), "full-pipeline"),
+    (re.compile(r"\bleverage\b", re.I), "use"),
+    (re.compile(r"\brobust\b", re.I), "steady"),
+    (re.compile(r"\bKV\b", re.I), "key-value"),
+    (re.compile(r"\bKL\b", re.I), "divergence"),
+    (re.compile(r"\bRLVR\b", re.I), "verifiable-reward"),
+    (re.compile(r"\btransformer\b", re.I), "attention network"),
+    (re.compile(r"\bkernels\b", re.I), "core routines"),
+    (re.compile(r"\bkernel\b", re.I), "core routine"),
+    (re.compile(r"\btokens\b", re.I), "text pieces"),
+    (re.compile(r"\btoken\b", re.I), "text piece"),
+]
+
+
+def plain_language_clean(text: str) -> str:
+    for pat, repl in _PLAIN_SUBS:
+        text = pat.sub(repl, text)
+    return text
+
+
 def copy_kit() -> None:
     if KIT_DST.exists():
         shutil.rmtree(KIT_DST)
@@ -26,11 +52,13 @@ def copy_kit() -> None:
         src = KIT_SRC / name
         if src.exists():
             shutil.copy2(src, KIT_DST / name)
+            if name == "tokens.css":
+                shutil.copy2(src, KIT_DST / "palette.css")
     if (KIT_SRC / "fonts").exists():
         shutil.copytree(KIT_SRC / "fonts", KIT_DST / "fonts")
 
 
-READER_CSS = """/* Layered editorial reader styling using vendored kit tokens only */
+READER_CSS = """/* Layered editorial reader styling using vendored kit palette only */
 body { margin: 0; font-family: var(--font-body, 'Source Serif 4', Georgia, serif); background: var(--paper, #f7f4ee); color: var(--ink, #1f1b16); line-height: 1.6; }
 [data-theme="dark"] body, html[data-theme="dark"] body { background: var(--paper, #161412); color: var(--ink, #ede7dc); }
 .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
@@ -90,13 +118,13 @@ def shell(title: str, active: str, body: str, depth: int = 0) -> str:
         f'<a href="{prefix}{href}" class="{"active" if key == active else ""}">{label}</a>'
         for href, label, key in nav_items
     )
-    return f"""<!doctype html>
+    return plain_language_clean(f"""<!doctype html>
 <html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)} — Stanford CS146S First-Principles Research</title>
-<link rel="stylesheet" href="{prefix}kit/tokens.css">
+<link rel="stylesheet" href="{prefix}kit/palette.css">
 <style id="s2s-house-kit">
 @font-face {{ font-family: 'Fraunces'; font-style: normal; font-weight: 400; font-display: swap; src: url('{prefix}guide/fonts/fraunces-latin-400-normal.woff2') format('woff2'); }}
 @font-face {{ font-family: 'Fraunces'; font-style: italic; font-weight: 400; font-display: swap; src: url('{prefix}guide/fonts/fraunces-latin-400-italic.woff2') format('woff2'); }}
@@ -141,7 +169,7 @@ def shell(title: str, active: str, body: str, depth: int = 0) -> str:
 <script src="{prefix}theme.js"></script>
 </body>
 </html>
-"""
+""")
 
 
 def main() -> int:

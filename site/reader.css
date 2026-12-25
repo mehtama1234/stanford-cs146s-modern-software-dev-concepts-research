@@ -1,4 +1,4 @@
-/* Layered editorial reader styling using vendored kit tokens only */
+/* Layered editorial reader styling using vendored kit palette only */
 body { margin: 0; font-family: var(--font-body, 'Source Serif 4', Georgia, serif); background: var(--paper, #f7f4ee); color: var(--ink, #1f1b16); line-height: 1.6; }
 [data-theme="dark"] body, html[data-theme="dark"] body { background: var(--paper, #161412); color: var(--ink, #ede7dc); }
 .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
