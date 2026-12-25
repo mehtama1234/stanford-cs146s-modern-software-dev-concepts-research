@@ -14,7 +14,7 @@
 
 1. **What changed:** Long-horizon coding loops (50–200 turns) replay a growing conversation history on every turn; 2026 harnesses combine KV/prompt caching (~90% read discount), strict prefix stability (never mutating early system prompts/tools mid-session), and tiered routing to cheap/parallel diffusion or fast-apply models (e.g., Mercury 3, Haiku-class, Composer).
 2. **Why it helps:** Without prompt caching, a 100-turn session re-pays quadratic input-token cost O(T^2); keeping the prefix byte-identical lets 90%+ of replayed tokens hit the ~10%-cost cache, while routing routine file searches and edits to cheap models cuts wall-clock latency and spend dramatically.
-3. **Why that matters (`waiting_or_movement` limit):** It directly addresses the waiting_or_movement limit of transformer inference: re-computing KV states for unchanged repo context on every agent step wastes both compute dollars and wall-clock wait time.
+3. **Why that matters (waiting or movement limit):** It directly addresses the waiting or movement limit of transformer inference: re-computing KV states for unchanged repo context on every agent step wastes both compute dollars and wall-clock wait time.
 4. **Simple picture:** A baker who leaves a warm oven preheated all morning bakes 50 trays cheaply and fast, whereas turning the oven off and re-heating it from cold before every single cookie triples the gas bill and wait time.
 5. **Disproof test:** If mutating the system prompt or tool list on every turn of a 100-turn coding session produced the same API bill and time-to-first-token as keeping an immutable cached prefix, prefix stability would not govern agent economics.
 
@@ -30,7 +30,7 @@
 - **Familiar situation:** Think of a librarian who keeps a stack of reference books open on your study table all afternoon instead of reshelving and fetching every volume from the basement before each paragraph you write.
 - **What the analogy does NOT preserve:** A human can ignore a tiny sticky note added to page one of a book without losing their place, whereas transformer KV prompt caching is prefix-strict—changing even one timestamp token at the top of the prompt invalidates the entire cached suffix.
 - **Unfamiliar transfer puzzle:** A team builds a custom coding agent that injects `current_timestamp` into the very first line of the system prompt on every turn and uses their largest frontier model for simple grep/file-read turns. Monthly bills explode 8x. What two engineering fixes slash cost without hurting quality?
-- **Same mechanism:** Both cases hit the waiting_or_movement limit: mutating line 1 destroys KV prompt-cache prefix hits on every turn, and using frontier weights for routine search turns wastes both latency and spend.
+- **Same mechanism:** Both cases hit the waiting or movement limit: mutating line 1 destroys KV prompt-cache prefix hits on every turn, and using frontier weights for routine search turns wastes both latency and spend.
 
 ### Transfer Rubric
 

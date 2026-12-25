@@ -14,7 +14,7 @@
 
 1. **What changed:** Operations split cleanly into pre-alert AIOps (statistical alert deduplication) and post-alert AI SRE agents (Resolve AI, Datadog Bits AI SRE, HolmesGPT, evaluated on AIOpsLab/ITBench) that invoke read-only infrastructure tools (kubectl, logs, traces, deploy diffs) to investigate root causes and draft remediations.
 2. **Why it helps:** During a 3 a.m. outage, an agent can query ten telemetry sources and correlate recent commits in seconds—collapsing mean-time-to-investigate—while keeping production mutations behind human approval or reversible runbooks.
-3. **Why that matters (`feedback_or_delay` limit):** It compresses the feedback_or_delay limit of incident diagnosis without crossing the boundary_constraint of irreversible production blast radius from a hallucinated root cause.
+3. **Why that matters (feedback or delay limit):** It compresses the feedback or delay limit of incident diagnosis without crossing the boundary constraint of irreversible production blast radius from a hallucinated root cause.
 4. **Simple picture:** An ER triage nurse pulls lab results, past charts, and vital trends onto one clipboard in 60 seconds so the doctor can decide whether to operate, rather than starting surgery automatically.
 5. **Disproof test:** If AI SRE agents diagnosed root causes no faster than manual dashboard paging, or if autonomous write-remediation never caused secondary outages from misdiagnosed alerts, the read-only investigation vs. gated-remediation boundary would not hold.
 
@@ -30,7 +30,7 @@
 - **Familiar situation:** Think of a fire-alarm panel that pinpoints the exact floor and sensor that tripped in seconds, while still requiring a firefighter to shut off the building's main gas valve.
 - **What the analogy does NOT preserve:** A smoke sensor rarely hallucinates a plausible story, whereas an AI SRE can weave real log snippets into a convincing but wrong causal explanation unless every claim is anchored to raw evidence.
 - **Unfamiliar transfer puzzle:** A cloud team connects an AI SRE agent with full write permissions to Kubernetes. During a database latency spike, the agent misreads timeout logs as a memory leak and restarts all primary pods, turning a slowdown into a full outage. How should permissions and workflows be redesigned?
-- **Same mechanism:** Both cases balance feedback_or_delay against boundary_constraint: keep read-only telemetry investigation automated for speed, require evidence-backed confidence links, and restrict write actions to reversible guardrailed playbooks or human approval.
+- **Same mechanism:** Both cases balance feedback or delay against boundary constraint: keep read-only telemetry investigation automated for speed, require evidence-backed confidence links, and restrict write actions to reversible guardrailed playbooks or human approval.
 
 ### Transfer Rubric
 

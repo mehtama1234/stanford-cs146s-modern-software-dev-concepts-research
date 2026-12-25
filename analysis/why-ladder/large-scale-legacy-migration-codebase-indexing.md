@@ -14,7 +14,7 @@
 
 1. **What changed:** Production migration systems at Google (ACM FSE 2025: 39 migrations, 595 CLs, 93,574 edits across a 500M+ LOC Ads codebase), Stripe, and Uber combine deterministic AST/call-graph change-location discovery with LLM code edits and compiler/test validation instead of running pure end-to-end LLM agents.
 2. **Why it helps:** Deterministic static analysis finds every affected call site across millions of lines with 100% recall and zero context-window overflow, while the LLM handles the messy, idiomatic local rewrites that brittle regex/AST codemods cannot express cleanly.
-3. **Why that matters (`information` limit):** It solves the information and boundary_constraint limits of giant legacy codebases: no LLM context window can reliably hold 500M lines, and pure probabilistic search misses subtle cross-repo callers.
+3. **Why that matters (information limit):** It solves the information and boundary constraint limits of giant legacy codebases: no LLM context window can reliably hold 500M lines, and pure probabilistic search misses subtle cross-repo callers.
 4. **Simple picture:** A city upgrading 10,000 old water meters uses an exact GIS utility map to locate every buried pipe, then sends skilled plumbers to adapt each quirky basement fitting.
 5. **Disproof test:** If a pure long-context LLM without deterministic AST/call-graph discovery achieved equal recall, build-pass rate, and migration speedup on a 100M+ LOC codebase, hybrid static+LLM migration pipelines would be unnecessary.
 

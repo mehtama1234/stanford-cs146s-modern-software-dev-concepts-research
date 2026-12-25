@@ -14,7 +14,7 @@
 
 1. **What changed:** In 2026, frontier labs and researchers moved away from static public leaderboards (OpenAI retired SWE-bench Verified after finding 59.4% flawed tests and rising contamination) toward continuously refreshed (SWE-bench-Live), history-sanitized offline (SWE-bench Pro V2), and private company-specific regression suites.
 2. **Why it helps:** Sanitizing git history, auditing grading harnesses, and testing on private unindexed repositories separates genuine problem-solving from memorized fixes or test-suite loopholes—preventing teams from deploying agents that ace public leaderboards while failing real internal PRs.
-3. **Why that matters (`incentive_or_proxy_gap` limit):** It confronts the incentive_or_proxy_gap and sample_support limits directly: when a public benchmark leaks into training data or has 20–32% defective verifiers, leaderboard gains stop tracking whether an agent's patches would actually be merged into main.
+3. **Why that matters (incentive or proxy gap limit):** It confronts the incentive or proxy gap and sample support limits directly: when a public benchmark leaks into training data or has 20–32% defective verifiers, leaderboard gains stop tracking whether an agent's patches would actually be merged into main.
 4. **Simple picture:** A driving school that posts the exact 10 exam turns online watches pass rates hit 95%, yet graduates still scrape bumpers on unfamiliar neighborhood streets.
 5. **Disproof test:** If scores on static public coding benchmarks correlated tightly with real maintainer merge rates on unindexed private repositories without git-history sanitization or verifier audits, private and live eval suites would be unnecessary.
 
@@ -30,7 +30,7 @@
 - **Familiar situation:** Think of a spelling bee that uses the same printed word list for five straight years; contestants memorize the list, so a perfect score stops telling you who can spell new words.
 - **What the analogy does NOT preserve:** A spelling bee word list has unambiguous right answers, whereas coding benchmarks also suffer from flawed test harnesses (like the 20–32% scoring defects found in 2026 audits) and leaked git commits inside Docker images.
 - **Unfamiliar transfer puzzle:** An engineering org picks a coding agent purely because it ranks #1 on a two-year-old public leaderboard. After rollout, developers reject 55% of its PRs for missing edge cases and violating internal conventions. How should the org redesign agent selection?
-- **Same mechanism:** Both cases hit the incentive_or_proxy_gap limit: an aging, contaminated public benchmark with loose tests diverges from maintainer mergeability, requiring a private, history-sanitized eval harness drawn from real internal PRs.
+- **Same mechanism:** Both cases hit the incentive or proxy gap limit: an aging, contaminated public benchmark with loose tests diverges from maintainer mergeability, requiring a private, history-sanitized eval harness drawn from real internal PRs.
 
 ### Transfer Rubric
 

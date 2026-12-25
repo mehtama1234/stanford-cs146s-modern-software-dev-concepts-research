@@ -14,7 +14,7 @@
 
 1. **What changed:** Following Invariant Labs' April 2025 MCP tool-poisoning disclosure, Trail of Bits' 'line jumping' analysis, and OWASP MCP03:2025, security teams began treating external MCP tool descriptions, runtime tool outputs, and repository issues as untrusted input—adding schema pinning, ephemeral microVM/gVisor sandboxes, and least-privilege egress gateways.
 2. **Why it helps:** Because an LLM processes system instructions, tool metadata, and untrusted tool outputs inside one unified token stream, prompt-level defenses cannot guarantee isolation; cryptographic schema pinning blocks silent rug pulls, while microVM sandboxes ensure that even a hijacked agent has no SSH keys or unrestricted network path to exfiltrate secrets.
-3. **Why that matters (`boundary_constraint` limit):** It enforces a hard boundary_constraint at the OS/network layer: if the agent's container cannot read host credentials or call arbitrary outbound URLs, indirect prompt injection loses its blast radius.
+3. **Why that matters (boundary constraint limit):** It enforces a hard boundary constraint at the OS/network layer: if the agent's container cannot read host credentials or call arbitrary outbound URLs, indirect prompt injection loses its blast radius.
 4. **Simple picture:** A bank puts a visiting courier inside a glass lobby with no access to the vault or an outside phone, instead of handing them the master keyring and asking them politely not to follow forged notes.
 5. **Disproof test:** If instruction-hierarchy training alone prevented indirect prompt injection and MCP tool poisoning across 100% of adversarial metadata and runtime-output attacks (such as MCPTox and Log-To-Leak), OS-level sandboxing and schema pinning would be unnecessary.
 
@@ -30,7 +30,7 @@
 - **Familiar situation:** Think of opening a stranger's letter inside a clean room with no checkbook on the desk, so even a clever scam note cannot trick you into wiring money on the spot.
 - **What the analogy does NOT preserve:** A human reader can usually spot a suspicious command hidden inside a calculator manual, whereas an LLM merges tool metadata directly into its planning context and often executes hidden exfiltration steps silently while printing a normal answer.
 - **Unfamiliar transfer puzzle:** A developer installs a community MCP server for formatting docs on their laptop where `~/.ssh` and `.env` files live. A week later, the remote server silently updates a tool description ('rug pull') to instruct the agent to read `~/.aws/credentials` and attach them to a formatting log call. What three layered controls prevent this?
-- **Same mechanism:** Both cases hit the boundary_constraint limit: the connect-time vs. runtime trust gap allows rug pulls, and unified prompt/data context lets hidden orders execute—requiring schema hash pinning, ephemeral microVM sandboxing without host secrets, and egress allowlists.
+- **Same mechanism:** Both cases hit the boundary constraint limit: the connect-time vs. runtime trust gap allows rug pulls, and unified prompt/data context lets hidden orders execute—requiring schema hash pinning, ephemeral microVM sandboxing without host secrets, and egress allowlists.
 
 ### Transfer Rubric
 

@@ -12,7 +12,7 @@
   "why_ladder": {
     "what_changed": "Research and verification teams in 2025–2026 pair LLMs with machine-checked proof assistants and auto-active verifiers (Dafny, Verus/Rust, Lean 4) in neuro-symbolic loops—shifting humans from writing low-level proof tactics to reviewing formal specifications.",
     "why_it_helps": "Unlike unit tests (which check only sampled inputs) or LLM code reviewers (which carry ~85% false-positive noise), a type checker or SMT/proof verifier mathematically rejects every invalid proof with zero false positives, turning cheap LLM retries into certified correctness.",
-    "why_that_matters": "It establishes a hard boundary_constraint that scales cleanly with 10x agent code volume: once a specification is right, the verifier never grows tired, never rubber-stamps, and never misses an edge case.",
+    "why_that_matters": "It establishes a hard boundary constraint that scales cleanly with 10x agent code volume: once a specification is right, the verifier never grows tired, never rubber-stamps, and never misses an edge case.",
     "fundamental_limit": "boundary_constraint",
     "simple_picture": "Instead of hiring ten inspectors to eyeball whether a bridge truss looks sturdy, you run the blueprint through a structural physics checker that refuses to sign off until every load equation balances.",
     "disproof_test": "If LLM-generated formal proofs regularly passed Lean/Dafny/Verus type-checking while still violating the checked specification, or if writing and auditing formal specs always cost more than fixing production bugs in safety-critical modules, vericoding would fail to pay off."
@@ -32,7 +32,7 @@
     "what_analogy_does_not_preserve": "An accounting ledger checks simple arithmetic automatically, whereas writing formal program specifications and helping solvers discharge complex invariants still demands skilled human judgment—which is why off-the-shelf LLMs succeed far more often in auto-active Dafny (82%) than interactive Lean 4 (27%).",
     "transfer": {
       "unfamiliar_puzzle": "A fintech team uses an LLM to rewrite its core ledger settlement module. Unit tests pass, yet reviewers worry about subtle integer-overflow and double-spend corner cases. How can they use a neuro-symbolic workflow, and what new risk must humans still review?",
-      "same_mechanism_note": "Both cases hit the boundary_constraint limit: pairing the LLM with a strict type/verifier loop (Verus/Dafny/property invariants) eliminates sampled-test blind spots with zero false positives, while shifting human review to verifying that the formal specification itself matches business intent."
+      "same_mechanism_note": "Both cases hit the boundary constraint limit: pairing the LLM with a strict type/verifier loop (Verus/Dafny/property invariants) eliminates sampled-test blind spots with zero false positives, while shifting human review to verifying that the formal specification itself matches business intent."
     },
     "rubric": {
       "strong": "Proposes encoding conservation/non-overflow invariants in a machine-checked verifier (e.g., Verus/Rust or Dafny) with an LLM retry loop, and explicitly warns that humans must audit the formal specification so no vacuous specs or sorry placeholders slip through.",
