@@ -14,7 +14,7 @@
 
 1. **What changed:** Week 2 shifts MCP server design from thin API wrappers to agent-ergonomic contracts: schema-level Literal constraints instead of prose, shaped minimal outputs, structured retryable vs. fatal errors, write-tool brakes (readOnlyHint, dry_run), and cached silent OAuth refresh.
 2. **Why it helps:** Because a coding agent only ever sees tool schemas, docstrings, and return payloads, putting constraints into typed schemas prevents silent parameter mismatches, shaping responses avoids flooding the context window with raw vendor JSON, and structured errors let the loop recover without crashing the turn.
-3. **Why that matters (`information` limit):** It addresses the waiting_or_movement and information limits simultaneously: raw API dumps waste context bandwidth, while unstructured tracebacks or browser-popup OAuth prompts stall autonomous tool chains mid-flight.
+3. **Why that matters (information limit):** It addresses the waiting or movement and information limits simultaneously: raw API dumps waste context bandwidth, while unstructured tracebacks or browser-popup OAuth prompts stall autonomous tool chains mid-flight.
 4. **Simple picture:** A control panel for a blindfolded operator replaces a 50-page manual with notched dials that only click into valid stops, short status lights, and a red safety cover over the launch switch.
 5. **Disproof test:** If passing raw vendor JSON and Python stack traces to a coding agent produced the same tool-chaining completion rate and token cost as typed schemas, shaped outputs, and structured errors, agent-ergonomic MCP design would add no value.
 

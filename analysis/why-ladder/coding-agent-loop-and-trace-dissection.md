@@ -14,7 +14,7 @@
 
 1. **What changed:** CS146S Fall 2026 replaced introductory prompting lectures with a 200-line coding agent loop and Week 1 reverse-proxy capture (mitmweb) of live POST /v1/messages traffic from Claude Code, forcing engineers to dissect system prompts, mid-turn <system-reminder> injections, tool inventories, and recovery turns directly.
 2. **Why it helps:** Reading the exact JSON payloads sent over the wire reveals which behaviors come from model weights versus harness scaffolding—such as reminder injections, tool descriptions acting as scar tissue, and task-state replay—so developers fix the actual control loop instead of guessing at hidden magic.
-3. **Why that matters (`information` limit):** It removes the information bottleneck of treating a production coding agent as an opaque chat box; every failure in tool selection or error recovery leaves a concrete trace in messages, tool schemas, and response turns.
+3. **Why that matters (information limit):** It removes the information bottleneck of treating a production coding agent as an opaque chat box; every failure in tool selection or error recovery leaves a concrete trace in messages, tool schemas, and response turns.
 4. **Simple picture:** Instead of guessing why a restaurant kitchen keeps burning steaks by tasting the final plate, you stand at the pass and read every written ticket moving between the waiter and the line cooks.
 5. **Disproof test:** If two coding agents with identical base models behaved identically regardless of system-prompt structure, tool schemas, and mid-turn reminders, or if inspecting raw HTTP traces never surfaced harness bugs that chat transcripts hid, trace dissection would not explain agent behavior.
 

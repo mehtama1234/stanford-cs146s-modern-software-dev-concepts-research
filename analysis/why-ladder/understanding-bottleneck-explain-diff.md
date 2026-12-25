@@ -14,7 +14,7 @@
 
 1. **What changed:** CS146S highlights Geoffrey Litt's thesis ('Understanding is the new bottleneck') and the `explain-diff` skill: turning an AI-written patch into a structured visual/behavioral walkthrough and actively quizzing the human author before merge.
 2. **Why it helps:** AI-written diffs look locally neat and idiomatic even when they violate subtle cross-module invariants; forcing the human owner to answer targeted behavioral questions about the diff exposes comprehension gaps *before* the code enters production.
-3. **Why that matters (`incentive_or_proxy_gap` limit):** It closes the incentive_or_proxy_gap between 'the diff looked clean when I skimmed it' and 'I actually know what this patch changes and what it could break when paged at 3 a.m.'
+3. **Why that matters (incentive or proxy gap limit):** It closes the incentive or proxy gap between 'the diff looked clean when I skimmed it' and 'I actually know what this patch changes and what it could break when paged at 3 a.m.'
 4. **Simple picture:** Before signing off on a contract drafted by an assistant, a lawyer must answer three pointed questions about what happens if the partner defaults—catching a hidden clause they skimmed past.
 5. **Disproof test:** If developers who skimmed AI diffs without behavioral walkthroughs diagnosed production regressions in that code just as accurately as developers who passed comprehension checks, understanding would not be a bottleneck.
 
@@ -30,7 +30,7 @@
 - **Familiar situation:** Think of nodding along while someone solves a math problem on a whiteboard—everything looks smooth until you try to explain step four yourself and realize a sign flipped.
 - **What the analogy does NOT preserve:** On a whiteboard, only one student is fooled, whereas merging uncomprehended code transfers silent maintenance debt to the entire on-call team.
 - **Unfamiliar transfer puzzle:** A junior engineer uses a coding agent to submit a 600-line caching layer. All unit tests pass, but during an outage two weeks later neither the author nor the reviewer can explain how cache invalidation behaves on partial failure. What pre-merge practice would have caught this gap?
-- **Same mechanism:** Both cases hit the incentive_or_proxy_gap limit: passing local tests and neat syntax create an illusion of competence that only an active behavioral walkthrough and comprehension quiz exposes.
+- **Same mechanism:** Both cases hit the incentive or proxy gap limit: passing local tests and neat syntax create an illusion of competence that only an active behavioral walkthrough and comprehension quiz exposes.
 
 ### Transfer Rubric
 

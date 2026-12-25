@@ -14,7 +14,7 @@
 
 1. **What changed:** Fall 2026 Week 8 replaces one-prompt demo app building with background coding agents (e.g., Stripe's Minions and Monaco's agent-developer workspaces) that run asynchronously in isolated sandboxes where the agent can boot the app, run tests, and open an engineer-reviewed PR from an issue.
 2. **Why it helps:** Moving agents from a developer's interactive laptop terminal into isolated, reproducible cloud workspaces lets multiple agents run in parallel without blocking the human, colliding on local files, or editing code blind without runtime feedback.
-3. **Why that matters (`waiting_or_movement` limit):** It breaks both the waiting_or_movement limit (humans no longer sit idle watching one synchronous chat stream) and the boundary_constraint limit (isolated sandboxes bound blast radius while providing real execution feedback).
+3. **Why that matters (waiting or movement limit):** It breaks both the waiting or movement limit (humans no longer sit idle watching one synchronous chat stream) and the boundary constraint limit (isolated sandboxes bound blast radius while providing real execution feedback).
 4. **Simple picture:** Instead of sharing one workbench with an apprentice and waiting while they saw each board, you give three apprentices their own locked workshops with test jigs and inspect the finished drawers when they arrive.
 5. **Disproof test:** If synchronous single-threaded laptop chat agents matched isolated background fleets in engineer throughput without workspace collisions or unverified runtime bugs, sandboxed background workspaces would be unnecessary.
 
@@ -30,7 +30,7 @@
 - **Familiar situation:** Think of a test kitchen giving each cook a separate station with identical ingredients and a working stove rather than having four cooks fight over one burner.
 - **What the analogy does NOT preserve:** Kitchen stations share one physical pantry, whereas software sandboxes must also manage isolated credentials, network egress rules, and merge conflicts when multiple PRs touch the same files.
 - **Unfamiliar transfer puzzle:** A team launches 10 background agents overnight against a shared staging database on ambiguous product tickets. By morning, tests cross-contaminate each other and 9 of 10 PRs conflict or miss the real requirement. What two prerequisites were missing?
-- **Same mechanism:** Both cases hit waiting_or_movement and boundary_constraint: parallel execution requires isolated per-agent sandboxes/databases and crisp executable specs so parallel throughput does not turn into parallel garbage.
+- **Same mechanism:** Both cases hit waiting or movement and boundary constraint: parallel execution requires isolated per-agent sandboxes/databases and crisp executable specs so parallel throughput does not turn into parallel garbage.
 
 ### Transfer Rubric
 

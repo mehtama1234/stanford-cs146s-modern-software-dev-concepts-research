@@ -14,7 +14,7 @@
 
 1. **What changed:** Week 4 defines a strict ~1-page quality bar for root AGENTS.md/CLAUDE.md files: domain summary, directory entry points, exact copy-pasteable build/test/lint commands, tacit repo conventions, and off-limits guardrails—explicitly banning generic coding advice and README restatements.
 2. **Why it helps:** Because root config files load into every single session turn, exact commands eliminate trial-and-error shell exploration while omitting generic filler preserves context budget and prevents rules from going stale and turning into context conflict.
-3. **Why that matters (`information` limit):** It optimizes the information and waiting_or_movement limits: every line in an always-loaded file pays a recurring token tax, so only repo-specific, non-obvious, executable facts earn their keep.
+3. **Why that matters (information limit):** It optimizes the information and waiting or movement limits: every line in an always-loaded file pays a recurring token tax, so only repo-specific, non-obvious, executable facts earn their keep.
 4. **Simple picture:** A one-page quick-start card taped inside a rented van lists the exact fuel type, mirror switch, and low-bridge height instead of a 20-page essay on how to drive safely.
 5. **Disproof test:** If a 10-page AGENTS.md full of generic style advice and duplicated README prose produced fewer agent errors and lower token usage than a 1-page file of exact commands and non-obvious guardrails, conciseness would not matter.
 

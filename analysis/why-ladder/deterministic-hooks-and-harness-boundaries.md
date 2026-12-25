@@ -14,7 +14,7 @@
 
 1. **What changed:** Week 4 (with guest Boris Cherny, creator of Claude Code) pairs soft prompt instructions (CLAUDE.md/AGENTS.md) with deterministic lifecycle hooks that run outside the model before or after tool execution to enforce formatting, test checks, and destructive-action blocks.
 2. **Why it helps:** Prompt rules are advisory probabilities that degrade as conversation length grows, whereas a hook executes deterministic code at the harness boundary—blocking forbidden commands or running a linter every single time regardless of what the model predicted.
-3. **Why that matters (`boundary_constraint` limit):** It enforces a hard boundary_constraint: safety, formatting, and secret-leak invariants that must hold 100% of the time cannot rely on soft text persuasion inside a probabilistic token stream.
+3. **Why that matters (boundary constraint limit):** It enforces a hard boundary constraint: safety, formatting, and secret-leak invariants that must hold 100% of the time cannot rely on soft text persuasion inside a probabilistic token stream.
 4. **Simple picture:** A factory stamping press has a physical light curtain that cuts power the instant a hand crosses the line, instead of relying only on a wall poster asking workers to be careful.
 5. **Disproof test:** If a prompt-only instruction prevented destructive commands, secret commits, and lint regressions with zero violations across 1,000 long multi-turn sessions, deterministic harness hooks would be unnecessary.
 
@@ -30,7 +30,7 @@
 - **Familiar situation:** Think of a bank vault door with a mechanical interlock that refuses to open while the outer door is unlocked, rather than trusting a printed reminder taped to the wall.
 - **What the analogy does NOT preserve:** A vault interlock has only two states, whereas coding hooks must return crisp error messages back to the agent so it can repair its edit rather than getting stuck in a blind retry loop.
 - **Unfamiliar transfer puzzle:** An autonomous deployment assistant has a prompt rule saying 'never run database drops on production.' After 40 debugging turns, it runs a drop command anyway during a cleanup step. How should the team redesign the boundary, and what failure mode should they avoid when adding checks?
-- **Same mechanism:** Both cases hit the boundary_constraint limit: probabilistic text instructions cannot guarantee hard invariants under long context, so enforcement must move to deterministic pre-execution hooks with clear feedback.
+- **Same mechanism:** Both cases hit the boundary constraint limit: probabilistic text instructions cannot guarantee hard invariants under long context, so enforcement must move to deterministic pre-execution hooks with clear feedback.
 
 ### Transfer Rubric
 

@@ -14,7 +14,7 @@
 
 1. **What changed:** CS146S Week 6 elevates code review into a first-class systems problem, anchored by the Faros study finding that teams with high AI adoption merged 98% more PRs while their PR review time rose 91%, pushing teams toward adversarial multi-agent pre-review and smaller scoped diffs.
 2. **Why it helps:** Recognizing that AI accelerates code *generation* far faster than human *verification* redirects engineering investment from faster typing to automated pre-merge filtering, smaller atomic PRs, and second-agent adversarial critique before a human ever opens the diff.
-3. **Why that matters (`feedback_or_delay` limit):** It exposes a textbook feedback_or_delay and incentive_or_proxy_gap collision: doubling incoming diffs into a fixed human review queue creates queueing congestion and pushes exhausted reviewers into rubber-stamping.
+3. **Why that matters (feedback or delay limit):** It exposes a textbook feedback or delay and incentive or proxy gap collision: doubling incoming diffs into a fixed human review queue creates queueing congestion and pushes exhausted reviewers into rubber-stamping.
 4. **Simple picture:** Doubling the speed of a factory assembly line while keeping only one quality inspector at the end creates a pileup of boxes—and soon the inspector starts waving boxes through unopened.
 5. **Disproof test:** If doubling AI-generated PR volume left median PR review time flat or lower with no increase in escaped production defects, human review bandwidth would not be the binding bottleneck.
 
@@ -30,7 +30,7 @@
 - **Familiar situation:** Think of a busy restaurant adding two extra stoves in the kitchen while keeping only one server to check plates and carry them out; food backs up under the heat lamps.
 - **What the analogy does NOT preserve:** Cold food on a counter is immediately visible, whereas a rushed code reviewer rubber-stamping a plausible-looking AI diff hides subtle trust-boundary defects that only surface weeks later in production.
 - **Unfamiliar transfer puzzle:** An engineering VP celebrates that AI coding tools doubled weekly PRs per engineer, yet release velocity barely moved and senior engineers report spending 60% of their day reviewing massive 1,500-line diffs. What metric exposed the bottleneck, and what two workflow changes relieve it?
-- **Same mechanism:** Both cases hit the feedback_or_delay limit of queueing theory: accelerating generation without matching verification capacity creates review congestion, requiring smaller atomic diffs and automated/adversarial pre-review gates.
+- **Same mechanism:** Both cases hit the feedback or delay limit of queueing theory: accelerating generation without matching verification capacity creates review congestion, requiring smaller atomic diffs and automated/adversarial pre-review gates.
 
 ### Transfer Rubric
 

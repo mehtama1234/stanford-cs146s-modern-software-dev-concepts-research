@@ -14,7 +14,7 @@
 
 1. **What changed:** Context engineering replaces ad-hoc prompt tweaking with diagnosing four named failure modes inside the working context window: poisoning (false premise stays in history), distraction (long irrelevant history drowns the active goal), confusion (excess tools/files trigger wrong calls), and conflict (contradictory docs or rules).
 2. **Why it helps:** Naming the exact failure mode tells an engineer which intervention actually fixes it—clearing or compacting history for distraction, pruning tools for confusion, resetting tainted state for poisoning, or establishing an authority hierarchy for conflict—instead of blindly adding more instructions that worsen bloat.
-3. **Why that matters (`information` limit):** It directly targets the information limit of finite attention: adding more words to a degraded context window lowers signal-to-noise ratio unless stale, irrelevant, or conflicting tokens are actively removed.
+3. **Why that matters (information limit):** It directly targets the information limit of finite attention: adding more words to a degraded context window lowers signal-to-noise ratio unless stale, irrelevant, or conflicting tokens are actively removed.
 4. **Simple picture:** A detective's evidence board stops helping when someone pins up a fake tip, last year's unrelated case files, ten extra maps, and two witness notes that contradict each other.
 5. **Disproof test:** If appending unlimited unrelated logs, conflicting rules, and prior wrong guesses to a coding agent's context never lowered its task accuracy, context-failure management would not matter.
 

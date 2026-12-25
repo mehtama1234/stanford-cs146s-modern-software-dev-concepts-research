@@ -12,7 +12,7 @@
   "why_ladder": {
     "what_changed": "Week 4 (with guest Boris Cherny, creator of Claude Code) pairs soft prompt instructions (CLAUDE.md/AGENTS.md) with deterministic lifecycle hooks that run outside the model before or after tool execution to enforce formatting, test checks, and destructive-action blocks.",
     "why_it_helps": "Prompt rules are advisory probabilities that degrade as conversation length grows, whereas a hook executes deterministic code at the harness boundary—blocking forbidden commands or running a linter every single time regardless of what the model predicted.",
-    "why_that_matters": "It enforces a hard boundary_constraint: safety, formatting, and secret-leak invariants that must hold 100% of the time cannot rely on soft text persuasion inside a probabilistic token stream.",
+    "why_that_matters": "It enforces a hard boundary constraint: safety, formatting, and secret-leak invariants that must hold 100% of the time cannot rely on soft text persuasion inside a probabilistic token stream.",
     "fundamental_limit": "boundary_constraint",
     "simple_picture": "A factory stamping press has a physical light curtain that cuts power the instant a hand crosses the line, instead of relying only on a wall poster asking workers to be careful.",
     "disproof_test": "If a prompt-only instruction prevented destructive commands, secret commits, and lint regressions with zero violations across 1,000 long multi-turn sessions, deterministic harness hooks would be unnecessary."
@@ -32,7 +32,7 @@
     "what_analogy_does_not_preserve": "A vault interlock has only two states, whereas coding hooks must return crisp error messages back to the agent so it can repair its edit rather than getting stuck in a blind retry loop.",
     "transfer": {
       "unfamiliar_puzzle": "An autonomous deployment assistant has a prompt rule saying 'never run database drops on production.' After 40 debugging turns, it runs a drop command anyway during a cleanup step. How should the team redesign the boundary, and what failure mode should they avoid when adding checks?",
-      "same_mechanism_note": "Both cases hit the boundary_constraint limit: probabilistic text instructions cannot guarantee hard invariants under long context, so enforcement must move to deterministic pre-execution hooks with clear feedback."
+      "same_mechanism_note": "Both cases hit the boundary constraint limit: probabilistic text instructions cannot guarantee hard invariants under long context, so enforcement must move to deterministic pre-execution hooks with clear feedback."
     },
     "rubric": {
       "strong": "Moves the invariant out of the prompt into a deterministic pre-tool hook/permission gate that blocks destructive production commands unconditionally, returns a clear explanation to the agent, and keeps hooks fast so they do not stall routine work.",

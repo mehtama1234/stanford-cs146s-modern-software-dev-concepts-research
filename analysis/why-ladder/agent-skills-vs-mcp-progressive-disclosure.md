@@ -14,7 +14,7 @@
 
 1. **What changed:** Week 3 introduces portable Agent Skills (SKILL.md following agentskills.io) that keep only a brief trigger description always visible and load detailed procedural judgment and reference files only when triggered, contrasting with loading dozens of MCP tool schemas upfront.
 2. **Why it helps:** Always-on tool schemas consume prompt tokens on every turn even when unused and crowd out task context, whereas a skill stays tiny until its description matches the user's request and then injects repeatable decision rules plus exact commands on demand.
-3. **Why that matters (`waiting_or_movement` limit):** It relieves the waiting_or_movement limit of finite context windows: moving bulky procedural checklists and reference material out of the default prompt into lazy-loaded skill files keeps baseline context lean while preserving specialized judgment.
+3. **Why that matters (waiting or movement limit):** It relieves the waiting or movement limit of finite context windows: moving bulky procedural checklists and reference material out of the default prompt into lazy-loaded skill files keeps baseline context lean while preserving specialized judgment.
 4. **Simple picture:** A paramedic wears a small pocket index card listing emergencies and only opens the heavy trauma binder to the exact page needed once a specific injury appears.
 5. **Disproof test:** If loading 100 full procedural manuals and tool schemas into every turn produced no increase in token latency, cost, or wrong-tool selection compared with lazy-loaded skills, progressive disclosure would not be needed.
 
@@ -30,7 +30,7 @@
 - **Familiar situation:** Think of a pilot's cockpit where emergency checklists sit in a tabbed binder rather than being printed across the windshield during normal cruising flight.
 - **What the analogy does NOT preserve:** A human pilot deliberately pulls a specific tabbed card by hand, whereas an agent relies on matching natural-language requests against the skill's short description, which requires testing both positive triggers and near-miss negatives.
 - **Unfamiliar transfer puzzle:** An ops team puts 25 runbooks (40 pages total) into its support bot's permanent system prompt. Replies become slow and the bot mixes up database steps with billing steps. How should they restructure those runbooks, and how should they test the new setup?
-- **Same mechanism:** Both cases hit the waiting_or_movement limit of context space: permanent bulk instructions bloat every turn and cause cross-task confusion, while lazy-loaded skills keep only concise triggers in view and must be verified with positive and near-miss prompts.
+- **Same mechanism:** Both cases hit the waiting or movement limit of context space: permanent bulk instructions bloat every turn and cause cross-task confusion, while lazy-loaded skills keep only concise triggers in view and must be verified with positive and near-miss prompts.
 
 ### Transfer Rubric
 

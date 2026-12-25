@@ -12,7 +12,7 @@
   "why_ladder": {
     "what_changed": "Week 5 (with guest Eno Reyes, CTO of Factory) audits real open-source repos across eight readiness pillars (Style & Validation, Build System, Testing, Documentation, Dev Environment, Code Quality, Observability, Security & Governance) and requires comparing three diverse repos to find the cheapest high-impact fix and critique where the scoring framework itself falls short.",
     "why_it_helps": "Most coding-agent failures blamed on 'weak models' are actually missing repository feedback loops—broken local builds, missing fast tests, or undocumented environment setup—so auditing repo infrastructure fixes root causes for every agent and human simultaneously.",
-    "why_that_matters": "It attacks the feedback_or_delay limit at the codebase level: an agent cannot self-correct if running a build or unit test takes 20 minutes or fails due to undocumented local dependencies.",
+    "why_that_matters": "It attacks the feedback or delay limit at the codebase level: an agent cannot self-correct if running a build or unit test takes 20 minutes or fails due to undocumented local dependencies.",
     "fundamental_limit": "feedback_or_delay",
     "simple_picture": "Before blaming a new chef for slow meals, you inspect the kitchen and find dull knives, unlabeled spice jars, and an oven with no temperature gauge.",
     "disproof_test": "If agents achieved identical PR merge rates on repos with broken builds, zero automated tests, and missing dev setup as on repos with fast deterministic tests and clean builds, repository readiness would not predict agent success."
@@ -32,7 +32,7 @@
     "what_analogy_does_not_preserve": "A home inspection is static, whereas repo readiness directly changes the speed and accuracy of an agent's live edit-test-repair loop on every task.",
     "transfer": {
       "unfamiliar_puzzle": "A company runs an automated readiness score on three services—a small CLI tool, a legacy monolith, and a web app. The tool flags 'missing Kubernetes dashboards' as top priority on all three, even though the monolith's unit tests cannot run locally at all. How should the engineering lead prioritize?",
-      "same_mechanism_note": "Both cases hit the feedback_or_delay limit while exposing checklist proxy gaps: restoring fast local test execution gives immediate feedback on every edit, whereas blindly chasing the checklist's top generic item wastes effort."
+      "same_mechanism_note": "Both cases hit the feedback or delay limit while exposing checklist proxy gaps: restoring fast local test execution gives immediate feedback on every edit, whereas blindly chasing the checklist's top generic item wastes effort."
     },
     "rubric": {
       "strong": "Prioritizes restoring fast local build/test feedback loops on the monolith as the cheapest high-impact fix, compares patterns across all three repos, and explicitly critiques why the generic checklist misweighted Kubernetes dashboards for a small CLI.",
@@ -46,7 +46,7 @@
       },
       {
         "term": "Cheapest High-Impact Fix",
-        "plain_meaning": "The smallest repository change (usually fast deterministic tests or reproducible build commands) that allows the biggest jump in agent self-correction."
+        "plain_meaning": "The smallest repository change (usually fast deterministic tests or reproducible build commands) that produces the largest gain in agent self-correction."
       }
     ],
     "evidence": {

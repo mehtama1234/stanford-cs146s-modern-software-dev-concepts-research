@@ -14,7 +14,7 @@
 
 1. **What changed:** Fall 2026 Weeks 9–10 frame the Software Factory (human-on-the-loop orchestration of issue → spec → agent build → automated checks → review → governance via MCP portals and LLM gateways) and shift 30% of grading to real PRs merged into 15 open-source partner repos.
 2. **Why it helps:** Moving humans from 'in the loop' (approving every keystroke) to 'on the loop' (setting intent, owning the quality bar, and governing high-risk boundaries) scales delivery only when real external acceptance gates—like OSS maintainers—prevent low-value AI slop from shipping.
-3. **Why that matters (`incentive_or_proxy_gap` limit):** It directly confronts the incentive_or_proxy_gap at the organizational layer: internal demos reward fast code volume, whereas real open-source maintainers enforce whether a patch is wanted, minimal, understood, and safe.
+3. **Why that matters (incentive or proxy gap limit):** It directly confronts the incentive or proxy gap at the organizational layer: internal demos reward fast code volume, whereas real open-source maintainers enforce whether a patch is wanted, minimal, understood, and safe.
 4. **Simple picture:** A modern bottling plant lets machines fill and cap thousands of bottles while engineers design the pressure gauges and reject gates—and the supermarket still refuses any crate that leaks.
 5. **Disproof test:** If unreviewed autonomous factories merged patches into mature open-source repositories at high acceptance rates without human intent-setting or maintainer rejection, human-on-the-loop governance would be unnecessary.
 
@@ -30,7 +30,7 @@
 - **Familiar situation:** Think of a magazine editor who no longer types every draft by hand, yet still chooses the story angle, enforces fact-checking rules, and holds final sign-off before printing.
 - **What the analogy does NOT preserve:** A magazine editor can read an entire 1,000-word article in five minutes, whereas a software factory can generate cross-service diffs whose runtime interactions require automated verification harnesses rather than reading alone.
 - **Unfamiliar transfer puzzle:** An open-source maintainer receives 40 AI-generated PRs in a week that all pass unit tests but add unrequested features, break undocumented conventions, and cannot be explained by their submitters. Why did the contributors' software factory fail, and what human-on-the-loop step was skipped?
-- **Same mechanism:** Both cases hit the incentive_or_proxy_gap limit: passing local CI is only a partial proxy for maintainer intent and codebase fit, so humans on the loop must align intent, enforce repo conventions, and own comprehension before opening a PR.
+- **Same mechanism:** Both cases hit the incentive or proxy gap limit: passing local CI is only a partial proxy for maintainer intent and codebase fit, so humans on the loop must align intent, enforce repo conventions, and own comprehension before opening a PR.
 
 ### Transfer Rubric
 

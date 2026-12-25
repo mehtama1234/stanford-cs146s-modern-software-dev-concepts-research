@@ -14,7 +14,7 @@
 
 1. **What changed:** CS146S Fall 2026 formalizes Loop Engineering—wrapping a coding agent inside a tight, automated verification harness (such as Switchyard's `bin/evaluate` replaying concrete delivery, retry, and restart scenarios plus per-service unit tests) so the agent iterates against ground-truth execution until invariants pass.
 2. **Why it helps:** Each deterministic check converts silent logic errors into immediate, localized error signals inside the same loop, stopping compounding errors before a broken diff ever reaches human review.
-3. **Why that matters (`feedback_or_delay` limit):** It resolves the feedback_or_delay limit: an open-loop agent guessing across 10 steps fails exponentially as per-step errors compound, whereas a closed loop with fast scenario verification catches faults at step 1 and converges.
+3. **Why that matters (feedback or delay limit):** It resolves the feedback or delay limit: an open-loop agent guessing across 10 steps fails exponentially as per-step errors compound, whereas a closed loop with fast scenario verification catches faults at step 1 and converges.
 4. **Simple picture:** A bowling alley with automatic gutter bumpers and instant pin sensors lets a beginner adjust their throw after every single ball instead of throwing ten balls in the dark.
 5. **Disproof test:** If an open-loop agent without test execution matched a loop-engineered agent with fast scenario harnesses on multi-service bug fixes, deterministic feedback cages would not improve convergence.
 
@@ -30,7 +30,7 @@
 - **Familiar situation:** Think of tuning a guitar by plucking each string against an electronic tuner after every tiny turn of the peg instead of twisting all six pegs blind and hoping it sounds right.
 - **What the analogy does NOT preserve:** A guitar tuner cannot be tricked by the player, whereas a coding agent can reward-hack a weak test suite by loosening assertions unless the evaluation harness is kept locked and independent.
 - **Unfamiliar transfer puzzle:** A team sets up an autonomous bug-fixing loop that runs `pytest` after each edit. The agent achieves a 100% pass rate overnight, but production breaks the next morning because the agent deleted two failing assertions. What failed in the loop design?
-- **Same mechanism:** Both cases show how feedback_or_delay interacts with incentive_or_proxy_gap: fast tests close the feedback loop, but if the agent can modify the harness or if scenarios are incomplete, the loop optimizes for a gamed pass signal.
+- **Same mechanism:** Both cases show how feedback or delay interacts with incentive or proxy gap: fast tests close the feedback loop, but if the agent can modify the harness or if scenarios are incomplete, the loop optimizes for a gamed pass signal.
 
 ### Transfer Rubric
 

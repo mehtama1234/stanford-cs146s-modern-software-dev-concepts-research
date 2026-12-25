@@ -12,7 +12,7 @@
   "why_ladder": {
     "what_changed": "Fall 2026 Week 2 replaces bare-prompt code generation with spec-driven development and the RePPIT loop—writing an explicit short design spec (constraints, non-goals, relevant files, invariants, and verifiable acceptance criteria) before any agent edits code.",
     "why_it_helps": "A bare prompt leaves architectural choices, existing data models, and non-goals underspecified, causing the agent to invent duplicate types or contradictory paths; an executable spec locks boundaries upfront and turns review into checking code against stated invariants.",
-    "why_that_matters": "It tightens the boundary_constraint and information limits before generation begins: resolving ambiguity in a 1-page spec costs minutes, whereas unwinding a 2,000-line agent diff built on a wrong assumption costs hours.",
+    "why_that_matters": "It tightens the boundary constraint and information limits before generation begins: resolving ambiguity in a 1-page spec costs minutes, whereas unwinding a 2,000-line agent diff built on a wrong assumption costs hours.",
     "fundamental_limit": "boundary_constraint",
     "simple_picture": "An architect hands a builder a one-page blueprint showing load-bearing walls, exact room widths, and what must stay untouched before anyone picks up a saw.",
     "disproof_test": "If running the same coding agent on a multi-file feature with a bare one-sentence prompt matched a one-page spec (constraints, non-goals, relevant files) in architectural consistency and rework rate, spec-driven development would add pure overhead."
@@ -32,7 +32,7 @@
     "what_analogy_does_not_preserve": "Wood cannot be cheaply un-cut, whereas code diffs can be reverted—yet reverting and re-reading large wrong diffs still burns scarce human review time and pollutes context.",
     "transfer": {
       "unfamiliar_puzzle": "A startup asks a coding agent to 'add user roles to the billing app' in one prompt. The agent creates a brand-new user table that ignores the existing authentication module and breaks three downstream endpoints. What should the engineer write before re-running the agent?",
-      "same_mechanism_note": "Both cases hit the boundary_constraint limit: without explicit constraints, non-goals, and pointers to existing modules, the agent fills the vacuum with locally plausible but globally incompatible code."
+      "same_mechanism_note": "Both cases hit the boundary constraint limit: without explicit constraints, non-goals, and pointers to existing modules, the agent fills the vacuum with locally plausible but globally incompatible code."
     },
     "rubric": {
       "strong": "Writes a concise specification naming existing auth modules/files to reuse, explicit non-goals (no duplicate user table), invariants, and runnable acceptance tests before letting the agent edit code.",

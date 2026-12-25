@@ -14,7 +14,7 @@
 
 1. **What changed:** Week 5 (with guest Eno Reyes, CTO of Factory) audits real open-source repos across eight readiness pillars (Style & Validation, Build System, Testing, Documentation, Dev Environment, Code Quality, Observability, Security & Governance) and requires comparing three diverse repos to find the cheapest high-impact fix and critique where the scoring framework itself falls short.
 2. **Why it helps:** Most coding-agent failures blamed on 'weak models' are actually missing repository feedback loops—broken local builds, missing fast tests, or undocumented environment setup—so auditing repo infrastructure fixes root causes for every agent and human simultaneously.
-3. **Why that matters (`feedback_or_delay` limit):** It attacks the feedback_or_delay limit at the codebase level: an agent cannot self-correct if running a build or unit test takes 20 minutes or fails due to undocumented local dependencies.
+3. **Why that matters (feedback or delay limit):** It attacks the feedback or delay limit at the codebase level: an agent cannot self-correct if running a build or unit test takes 20 minutes or fails due to undocumented local dependencies.
 4. **Simple picture:** Before blaming a new chef for slow meals, you inspect the kitchen and find dull knives, unlabeled spice jars, and an oven with no temperature gauge.
 5. **Disproof test:** If agents achieved identical PR merge rates on repos with broken builds, zero automated tests, and missing dev setup as on repos with fast deterministic tests and clean builds, repository readiness would not predict agent success.
 
@@ -30,7 +30,7 @@
 - **Familiar situation:** Think of a home inspection checklist that catches a missing smoke alarm and leaky shutoff valve, yet docks a small cabin for lacking a two-car garage.
 - **What the analogy does NOT preserve:** A home inspection is static, whereas repo readiness directly changes the speed and accuracy of an agent's live edit-test-repair loop on every task.
 - **Unfamiliar transfer puzzle:** A company runs an automated readiness score on three services—a small CLI tool, a legacy monolith, and a web app. The tool flags 'missing Kubernetes dashboards' as top priority on all three, even though the monolith's unit tests cannot run locally at all. How should the engineering lead prioritize?
-- **Same mechanism:** Both cases hit the feedback_or_delay limit while exposing checklist proxy gaps: restoring fast local test execution gives immediate feedback on every edit, whereas blindly chasing the checklist's top generic item wastes effort.
+- **Same mechanism:** Both cases hit the feedback or delay limit while exposing checklist proxy gaps: restoring fast local test execution gives immediate feedback on every edit, whereas blindly chasing the checklist's top generic item wastes effort.
 
 ### Transfer Rubric
 
@@ -43,7 +43,7 @@
 | Formal term | Everyday anchor |
 |---|---|
 | **Eight-Pillar Agent Readiness Framework** | Factory's 60+ criterion audit across Style & Validation, Build System, Testing, Documentation, Dev Environment, Code Quality, Observability, and Security & Governance. |
-| **Cheapest High-Impact Fix** | The smallest repository change (usually fast deterministic tests or reproducible build commands) that allows the biggest jump in agent self-correction. |
+| **Cheapest High-Impact Fix** | The smallest repository change (usually fast deterministic tests or reproducible build commands) that produces the largest gain in agent self-correction. |
 
 ### Evidence Boundaries
 
