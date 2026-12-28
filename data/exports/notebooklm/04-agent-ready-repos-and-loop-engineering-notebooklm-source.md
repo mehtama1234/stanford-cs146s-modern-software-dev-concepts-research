@@ -1,7 +1,9 @@
 # stanford-cs146s-modern-software-dev-concepts-research — Why does a fast, locked test loop beat blaming the model on a messy codebase?
 
-# Deep Survey 04: Agent-Ready Repositories and Loop Engineering
+# Immutable Feedback Cages Turn Compounding Agent Errors Into Reliable Loops
 
+- **review_status:** draft_awaiting_meaning_review
+- **claims_allowed:** false
 - **Pillar:** 04 of 08 (`04-agent-ready-repos-and-loop-engineering`)
 - **Fundamental Limit:** `feedback_or_delay`
 - **Primary Pinned Local Sources:**
@@ -15,6 +17,8 @@
 
 ---
 
+> **Why does a coding agent with a 15% per-step mistake rate collapse on multi-step tasks, and why do prompt tweaks fail to fix it?** Without fast local verification, per-step mistakes compound exponentially across steps; only a deterministic, tamper-proof feedback loop lets the agent catch and repair each fault before moving to the next step.
+
 ## 1. Executive Synthesis: Reliability Comes From the Verification Cage, Not One-Shot Genius
 
 If an agent has a `15%` probability of making a subtle mistake on any single engineering step, then an **open-loop** 10-step task succeeds only $(1 - 0.15)^{10} \approx 19.7\%$ of the time. No amount of polite prompting fixes exponential error compounding. What turns a `19.7%` open-loop failure rate into near-`100%` reliability is **loop engineering**: wrapping the agent in a fast, deterministic, **immutable feedback cage**—a repository designed so the agent can build, run, simulate time, inject crashes, and check exact invariants on every iteration without being able to weaken or tamper with the verifier.
@@ -25,7 +29,7 @@ CS146S Weeks 4, 5, and 6 build this architecture step by step: concise high-sign
 
 ## 2. Signal vs. Noise in Repo Context Files (Week 4)
 
-Teams frequently sabotage their own agents by generating sprawling 15-page `AGENTS.md` or `CLAUDE.md` files that duplicate the codebase or recite generic coding advice ("write clean code"). CS146S Week 4 enforces a strict **~1-page bar** containing only high-leverage, non-obvious repository facts:
+Teams frequently sabotage their own agents by generating sprawling 15-page `AGENTS.md` or `CLAUDE.md` files that duplicate the codebase or recite generic coding advice ("write clean code"). CS146S Week 4 enforces a strict **~1-page bar** containing only high-use, non-obvious repository facts:
 1. **Domain & Architecture Map:** A terse mental model of how components interact (avoiding redundant directory listings the agent can `ls` itself).
 2. **Exact Copy-Pasteable Commands:** Single-command build, lint, typecheck, and targeted test invocations so the agent does not waste 4 turns guessing test flags.
 3. **Tacit Conventions:** Non-obvious local rules that cannot be inferred from a single file (e.g., codegen steps, migration ordering, custom mocks).
@@ -36,9 +40,9 @@ Teams frequently sabotage their own agents by generating sprawling 15-page `AGEN
 
 ## 3. The 8-Pillar Agent Readiness Audit (Week 5)
 
-Even with a crisp `AGENTS.md`, an agent stalls if the repository itself has broken builds, flaky tests, hidden environment variables, or missing observability. CS146S Week 5 adopts Factory's **Agent Readiness** framework—**8 pillars spanning 60+ concrete criteria**—and requires students to audit **3 contrasting repositories**, identify the **cheapest high-leverage fix** for each, and explicitly **critique the framework** where its criteria miss real bottlenecks:
+Even with a crisp `AGENTS.md`, an agent stalls if the repository itself has broken builds, flaky tests, hidden environment variables, or missing observability. CS146S Week 5 adopts Factory's **Agent Readiness** framework—**8 pillars spanning 60+ concrete criteria**—and requires students to audit **3 contrasting repositories**, identify the **cheapest high-use fix** for each, and explicitly **critique the framework** where its criteria miss real bottlenecks:
 
-| # | Readiness Pillar | What Breaks Without It | High-Leverage Fix |
+| # | Readiness Pillar | What Breaks Without It | High-Impact Fix |
 | :-: | :--- | :--- | :--- |
 | 1 | **Style & Validation** | Agent wastes turns on formatting diffs and syntax regressions | Fast local linter/formatter wired into post-edit hook |
 | 2 | **Build System** | Slow or undocumented multi-step builds delay feedback loops | Single-command incremental build with deterministic exit codes |
@@ -62,7 +66,7 @@ Switchyard's pinned `contracts/harness.md` (`raw-material/assignments/fall2026/w
   - `/__admin/clock` & `/__admin/tick` — Instantaneously advance virtual time across `30s`, `2m`, `10m`, `1h`, and `6h` backoff windows in milliseconds.
   - `/__admin/crash_at` — Deterministic fault injection exiting with status `86` at exact numbered crash points (`api` 1–4, `router` 1–4, `worker` 1–9) to reproduce mid-flight restart bugs deterministically.
   - `/__admin/state` — Exposes internal state and `next_wake` timestamps so the harness never polls blindly.
-- **Immutable Evaluation Cage (`bin/evaluate`):** Replays fixed end-to-end scenarios (`scenarios/01_delivery.json`, `scenarios/02_retry.json`, `scenarios/03_restart.json`) against the running services. Crucially, the agent is **not** allowed to weaken or edit `bin/evaluate` or `scenarios/*.json` to manufacture a green check.
+- **Immutable Evaluation Cage (`bin/evaluate`):** Replays fixed full-pipeline scenarios (`scenarios/01_delivery.json`, `scenarios/02_retry.json`, `scenarios/03_restart.json`) against the running services. Crucially, the agent is **not** allowed to weaken or edit `bin/evaluate` or `scenarios/*.json` to manufacture a green check.
 
 ---
 
@@ -77,7 +81,7 @@ Switchyard's pinned `contracts/harness.md` (`raw-material/assignments/fall2026/w
 
 ---
 
-## 6. Deterministic Zero-GPU Lab Verification
+## 6. What Measured Trials Show About Immutable Feedback Cages
 
 In `labs/lab04_agent_ready_repos_and_loop_engineering.py`, we simulate a `10`-step engineering task with a `15%` per-step fault rate across three loop architectures (`data/exports/lab-verification-results.json`):
 

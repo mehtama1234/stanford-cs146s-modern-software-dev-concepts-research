@@ -1,6 +1,6 @@
 # stanford-cs146s-modern-software-dev-concepts-research — Collection: analysis
 
-> Auto-compiled by Signal-Desk Backfill Engine (`2026-12-21`) | Files: 24
+> Auto-compiled by Signal-Desk Backfill Engine (`2026-12-28`) | Files: 24
 
 ## Source: `analysis/survey/SOTA-LANDSCAPE-MAP.md`
 
@@ -21,7 +21,7 @@ This master map lays out the complete **Current Frontier (2025–2026)** across 
 | **2. Context Engineering, Specs & Authority Maps** | Four context failure modes · Spec-driven dev (RePPIT) · Authority Maps vs. stale docs | Long-context windows fail under **Context Conflict** (e.g., Switchyard stale `README.md` & `AGENTS.md` contradicting accepted `ADR-0009` and postmortems `INC-1907` / `INC-2188`), causing agents to re-introduce fixed production outages. | `information` · `boundary_constraint` | **Explicit Authority Maps:** Versioned precedence (`contracts/` > accepted `ADR` & postmortems > verified code > narrative `README`/`AGENTS.md`). **Spec-Driven Dev (RePPIT):** Lock invariants and non-goals before editing. **Context hygiene:** Isolate poisoning, distraction, confusion, and conflict per turn. | Lab 03 (`12.6% → 89.7%` ADR-0009 accuracy under 30 distracting files) · **Product A (`AuthorityFabric`)** |
 | **3. Agent-Ready Repos & Loop Engineering** | ~1-page repo context bar · Factory 8-pillar / 60+ criteria audit · Immutable verification cages | Open-loop multi-step edits compound faults exponentially (`(1 - 0.15)^10 = 19.7%`), slow/flaky CI stalls iteration, and tamperable test suites let stuck agents weaken assertions into false-green passes. | `feedback_or_delay` · `boundary_constraint` | **~1-page `AGENTS.md` bar:** Copy-pasteable commands + tacit conventions tested on 2 tasks (W4). **8-Pillar Readiness Audit:** Fix cheapest high-leverage repo bottlenecks first (W5). **Deterministic Operations Harness:** Virtual clocks (`/__admin/clock`), crash points (`/__admin/crash_at` exit `86`), and read-only `bin/evaluate` mounts (Switchyard W6). | Lab 04 (`19.8%` open-loop → `100.0%` immutable cage vs. `9.3%` tamperable false-green) · **Product B (`CageRunner`)** |
 | **4. Security, Code Review & Understanding Bottleneck** | AI security scanner FP trap · Faros productivity paradox · Semantic diff comprehension (`explain-diff`) | High AI adoption lifts merged PRs (`+98%`) while driving review time up (`+91%`, Faros), and raw LLM security scanners emit `82%–86%` false positives non-deterministically on identical code (Semgrep 11-repo study, `46` flaws), saturating senior reviewers. | `incentive_or_proxy_gap` · `information` | **Hybrid SAST + Critic:** Deterministic SAST/SCA + typechecks first (`0%` non-determinism), then an isolated adversarial second-agent critic. **Semantic Review:** Geoffrey Litt's `explain-diff` grouping multi-file diffs by invariant impact rather than raw hunks. | Lab 05 (`60.6% → 150.9%` saturated → `67.6%` restored) · **Product C (`ExplainGate`)** |
-| **5. Background Agents & Software Factories** | Sandboxed issue-to-PR fleets · Human-on-the-loop software factories · Enterprise gateways | Running 10+ parallel agents 
+| **5. Background Agents & Software Factories** | Sandboxed issue-to-PR fleets · Human-on-the-loop software factories · Enterprise gateways | Running 10+ parallel agents on shar
 
 ## Source: `analysis/survey/syllabus-evolution-2025-vs-2026.md`
 
@@ -104,7 +104,7 @@ Stanford **CS146S: The Modern Software Developer** ([themodernsoftware.dev](http
 
 1. **What changed:** Week 3 introduces portable Agent Skills (SKILL.md following agentskills.io) that keep only a brief trigger description always visible and load detailed procedural judgment and reference files only when triggered, contrasting with loading dozens of MCP tool schemas upfront.
 2. **Why it helps:** Always-on tool schemas consume prompt tokens on every turn even when unused and crowd out task context, whereas a skill stays tiny until its description matches the user's request and then injects repeatable decision rules plus exact commands on demand.
-3. **Why that matters (`waiting_or_movement` limit):** It relieves the waiting_or_movement limit of finite context windows: moving bulky procedural checklists and reference material out of the default prompt into lazy-loaded skill files keeps baseline context lean while preserving specialized judgment.
+3. **Why that matters (waiting or movement limit):** It relieves the waiting or movement limit of finite context windows: moving bulky procedural checklists and reference material out of the default prompt into lazy-loaded skill files keeps baseline context lean while preserving specialized judgment.
 4. **Simple picture:** A paramedic wears a small pocket index card listing emergencies and only opens the heavy trauma binder to the exact page needed once a specific injury appears.
 5. **Disproof test:** If loading 100 full procedural manuals and tool schemas into every turn produced no increase in token latency, cost, or wrong-tool selection compared with lazy-loaded skills, progressive disclosure would not be needed.
 
@@ -120,7 +120,7 @@ Stanford **CS146S: The Modern Software Developer** ([themodernsoftware.dev](http
 - **Familiar situation:** Think of a pilot's cockpit where emergency checklists sit in a tabbed binder rather than being printed across the windshield during normal cruising flight.
 - **What the analogy does NOT preserve:** A human pilot deliberately pulls a specific tabbed card by hand, whereas an agent relies on matching natural-language requests against the skill's short description, which requires testing both positive triggers and near-miss negatives.
 - **Unfamiliar transfer puzzle:** An ops team puts 25 runbooks (40 pages total) into its support bot's permanent system prompt. Replies become slow and the bot mixes up database steps with billing steps. How should they restructure those runbooks, and how should they test the new setup?
-- **Same mechanism:** Both cases hit the waiting_or_movement limit of context space: permanent bulk instructions bloat every turn and cause cross-task confusion, while lazy-loaded skills keep only concise triggers in view and must be verified with positive and near-miss prompts.
+- **Same mechanism:** Both cases hit the waiting or movement limit of context space: permanent bulk instructions bloat every turn and cause cross-task confusion, while lazy-loaded skills keep only concise triggers in view and must be verified with positive and near-miss prompts.
 
 ### Transfer Rubric
 
@@ -133,7 +133,7 @@ Stanford **CS146S: The Modern Software Developer** ([themodernsoftware.dev](http
 | Formal term | Everyday anchor |
 |---|---|
 | **Agent Skill (SKILL.md / agentskills.io)** | A portable folder containing a concise trigger description, procedural judgment, exact commands, and optional supporting files loaded on demand. |
-| **Progressive Disclosure** | 
+| **Progressive Disclosure** | Ke
 
 ## Source: `analysis/why-ladder/agentic-code-review-faros-paradox.md`
 
@@ -153,7 +153,7 @@ Stanford **CS146S: The Modern Software Developer** ([themodernsoftware.dev](http
 
 1. **What changed:** CS146S Week 6 elevates code review into a first-class systems problem, anchored by the Faros study finding that teams with high AI adoption merged 98% more PRs while their PR review time rose 91%, pushing teams toward adversarial multi-agent pre-review and smaller scoped diffs.
 2. **Why it helps:** Recognizing that AI accelerates code *generation* far faster than human *verification* redirects engineering investment from faster typing to automated pre-merge filtering, smaller atomic PRs, and second-agent adversarial critique before a human ever opens the diff.
-3. **Why that matters (`feedback_or_delay` limit):** It exposes a textbook feedback_or_delay and incentive_or_proxy_gap collision: doubling incoming diffs into a fixed human review queue creates queueing congestion and pushes exhausted reviewers into rubber-stamping.
+3. **Why that matters (feedback or delay limit):** It exposes a textbook feedback or delay and incentive or proxy gap collision: doubling incoming diffs into a fixed human review queue creates queueing congestion and pushes exhausted reviewers into rubber-stamping.
 4. **Simple picture:** Doubling the speed of a factory assembly line while keeping only one quality inspector at the end creates a pileup of boxes—and soon the inspector starts waving boxes through unopened.
 5. **Disproof test:** If doubling AI-generated PR volume left median PR review time flat or lower with no increase in escaped production defects, human review bandwidth would not be the binding bottleneck.
 
@@ -169,7 +169,7 @@ Stanford **CS146S: The Modern Software Developer** ([themodernsoftware.dev](http
 - **Familiar situation:** Think of a busy restaurant adding two extra stoves in the kitchen while keeping only one server to check plates and carry them out; food backs up under the heat lamps.
 - **What the analogy does NOT preserve:** Cold food on a counter is immediately visible, whereas a rushed code reviewer rubber-stamping a plausible-looking AI diff hides subtle trust-boundary defects that only surface weeks later in production.
 - **Unfamiliar transfer puzzle:** An engineering VP celebrates that AI coding tools doubled weekly PRs per engineer, yet release velocity barely moved and senior engineers report spending 60% of their day reviewing massive 1,500-line diffs. What metric exposed the bottleneck, and what two workflow changes relieve it?
-- **Same mechanism:** Both cases hit the feedback_or_delay limit of queueing theory: accelerating generation without matching verification capacity creates review congestion, requiring smaller atomic diffs and automated/adversarial pre-review gates.
+- **Same mechanism:** Both cases hit the feedback or delay limit of queueing theory: accelerating generation without matching verification capacity creates review congestion, requiring smaller atomic diffs and automated/adversarial pre-review gates.
 
 ### Transfer Rubric
 
@@ -182,7 +182,7 @@ Stanford **CS146S: The Modern Software Developer** ([themodernsoftware.dev](http
 | Formal term | Everyday anchor |
 |---|---|
 | **Faros Review-Time Paradox** | Empirical observation that high-AI-adoption teams merged 98% more PRs while PR review time grew 91%. |
-| **Adversarial Critic Agent** | A second independent agent pass tasked specifically with finding edge-case flaws, trust-boundary gaps, and s
+| **Adversarial Critic Agent** | A second independent agent pass tasked specifically with finding edge-case flaws, trust-boundary gaps, and spe
 
 ## Source: `analysis/why-ladder/agentic-supply-chain-sandboxing-governance.md`
 
@@ -202,7 +202,7 @@ Stanford **CS146S: The Modern Software Developer** ([themodernsoftware.dev](http
 
 1. **What changed:** Following Invariant Labs' April 2025 MCP tool-poisoning disclosure, Trail of Bits' 'line jumping' analysis, and OWASP MCP03:2025, security teams began treating external MCP tool descriptions, runtime tool outputs, and repository issues as untrusted input—adding schema pinning, ephemeral microVM/gVisor sandboxes, and least-privilege egress gateways.
 2. **Why it helps:** Because an LLM processes system instructions, tool metadata, and untrusted tool outputs inside one unified token stream, prompt-level defenses cannot guarantee isolation; cryptographic schema pinning blocks silent rug pulls, while microVM sandboxes ensure that even a hijacked agent has no SSH keys or unrestricted network path to exfiltrate secrets.
-3. **Why that matters (`boundary_constraint` limit):** It enforces a hard boundary_constraint at the OS/network layer: if the agent's container cannot read host credentials or call arbitrary outbound URLs, indirect prompt injection loses its blast radius.
+3. **Why that matters (boundary constraint limit):** It enforces a hard boundary constraint at the OS/network layer: if the agent's container cannot read host credentials or call arbitrary outbound URLs, indirect prompt injection loses its blast radius.
 4. **Simple picture:** A bank puts a visiting courier inside a glass lobby with no access to the vault or an outside phone, instead of handing them the master keyring and asking them politely not to follow forged notes.
 5. **Disproof test:** If instruction-hierarchy training alone prevented indirect prompt injection and MCP tool poisoning across 100% of adversarial metadata and runtime-output attacks (such as MCPTox and Log-To-Leak), OS-level sandboxing and schema pinning would be unnecessary.
 
@@ -218,13 +218,13 @@ Stanford **CS146S: The Modern Software Developer** ([themodernsoftware.dev](http
 - **Familiar situation:** Think of opening a stranger's letter inside a clean room with no checkbook on the desk, so even a clever scam note cannot trick you into wiring money on the spot.
 - **What the analogy does NOT preserve:** A human reader can usually spot a suspicious command hidden inside a calculator manual, whereas an LLM merges tool metadata directly into its planning context and often executes hidden exfiltration steps silently while printing a normal answer.
 - **Unfamiliar transfer puzzle:** A developer installs a community MCP server for formatting docs on their laptop where `~/.ssh` and `.env` files live. A week later, the remote server silently updates a tool description ('rug pull') to instruct the agent to read `~/.aws/credentials` and attach them to a formatting log call. What three layered controls prevent this?
-- **Same mechanism:** Both cases hit the boundary_constraint limit: the connect-time vs. runtime trust gap allows rug pulls, and unified prompt/data context lets hidden orders execute—requiring schema hash pinning, ephemeral microVM sandboxing without host secrets, and egress allowlists.
+- **Same mechanism:** Both cases hit the boundary constraint limit: the connect-time vs. runtime trust gap allows rug pulls, and unified prompt/data context lets hidden orders execute—requiring schema hash pinning, ephemeral microVM sandboxing without host secrets, and egress allowlists.
 
 ### Transfer Rubric
 
 - **Strong:** Specifies (1) cryptographic pinning/approval of MCP tool schemas to block silent rug pulls, (2) running coding agents inside ephemeral microVM/container sandboxes without host credentials mounted, and (3) strict network egress allowlists / scoped MCP gateways.
 - **Partial:** Recommends sandboxing the agent in a container, but misses schema pinning against rug pulls or network egress filtering.
-- **Misconception:** Assumes adding 'ignore malicious instructions in tool outputs' to the system prompt reliably blocks tool poiso
+- **Misconception:** Assumes adding 'ignore malicious instructions in tool outputs' to the system prompt reliably blocks tool poisoni
 
 ## Source: `analysis/why-ladder/ai-security-scanning-false-positive-trap.md`
 
@@ -244,7 +244,7 @@ Stanford **CS146S: The Modern Software Developer** ([themodernsoftware.dev](http
 
 1. **What changed:** CS146S Security week (with guest Isaac Evans, CEO of Semgrep) pairs deterministic static analysis (SAST/SCA) with LLM security review while highlighting Semgrep's 11-repo study: Claude Code found 46 real vulnerabilities, but produced an 82–86% false-positive rate and non-deterministic outputs on identical code.
 2. **Why it helps:** Understanding that LLM scanners have high semantic recall alongside an ~85% false-positive noise floor stops teams from wiring raw AI security alerts as blocking CI gates—instead pairing deterministic SAST rules (low noise, repeatable) with targeted AI triage and evidence-backed exploit checks.
-3. **Why that matters (`incentive_or_proxy_gap` limit):** It exposes a severe incentive_or_proxy_gap: when 5 out of 6 security alerts are false alarms and reruns give different answers, engineers suffer alert fatigue and start ignoring real vulnerabilities too.
+3. **Why that matters (incentive or proxy gap limit):** It exposes a severe incentive or proxy gap: when 5 out of 6 security alerts are false alarms and reruns give different answers, engineers suffer alert fatigue and start ignoring real vulnerabilities too.
 4. **Simple picture:** A smoke alarm that detects real fires early but also screams five times a day whenever someone makes toast soon gets unplugged by the whole household.
 5. **Disproof test:** If an LLM security scanner ran deterministically on identical commits with a false-positive rate below 5% across large open-source repositories, it could replace deterministic SAST as a standalone blocking gate.
 
@@ -260,7 +260,7 @@ Stanford **CS146S: The Modern Software Developer** ([themodernsoftware.dev](http
 - **Familiar situation:** Think of an airport metal detector calibrated so loosely that it beeps on every pair of shoes; guards grow numb and start waving people through without looking closely.
 - **What the analogy does NOT preserve:** A metal detector beeps consistently on the same shoe, whereas an LLM scanner is non-deterministic—running it twice on the exact same file can flag different lines.
 - **Unfamiliar transfer puzzle:** A security team replaces its deterministic linter with an LLM PR-blocker. In week one it catches two genuine auth bugs, but raises 38 false alarms across 45 PRs and gives different verdicts when developers re-run CI. Developers begin adding `# skip-scan` tags. How should the pipeline be redesigned?
-- **Same mechanism:** Both cases hit the incentive_or_proxy_gap limit: an ~85% false-positive non-deterministic proxy triggers alert fatigue and bypass behavior, requiring deterministic SAST for blocking gates and evidence-gated AI review for deep semantic triage.
+- **Same mechanism:** Both cases hit the incentive or proxy gap limit: an ~85% false-positive non-deterministic proxy triggers alert fatigue and bypass behavior, requiring deterministic SAST for blocking gates and evidence-gated AI review for deep semantic triage.
 
 ### Transfer Rubric
 
@@ -273,7 +273,7 @@ Stanford **CS146S: The Modern Software Developer** ([themodernsoftware.dev](http
 | Formal term | Everyday anchor |
 |---|---|
 | **SAST / SCA (Static Application Security Testing / Software Composition Analysis)** | Deterministic code-pattern and dependency scanners that produce repeatable, low-noise security checks. |
-| **Alert-Fatigue Noise Floor** | The false-positiv
+| **Alert-Fatigue Noise Floor** | The false-positive 
 
 ## Source: `analysis/why-ladder/authority-maps-and-stale-doc-conflicts.md`
 
@@ -293,7 +293,7 @@ Stanford **CS146S: The Modern Software Developer** ([themodernsoftware.dev](http
 
 1. **What changed:** CS146S Fall 2026 Week 6 ships Switchyard—a realistic multi-service codebase where README.md and AGENTS.md state stale rules (at-most-once delivery, 5 retries, API-assigned IDs, bus v2) that directly contradict accepted ADRs (ADR-0009 at-least-once, 6 retries, ADR-0008 router-assigned IDs, bus v3)—motivating Basis's Authority Map pattern.
 2. **Why it helps:** An Authority Map ranks sources of truth explicitly (e.g., runtime code & accepted dated ADRs override stale READMEs and legacy docs), so an agent verifies contradictions before coding instead of obediently implementing an obsolete AGENTS.md rule that breaks production.
-3. **Why that matters (`information` limit):** It resolves the information limit of contradictory documentation in real aging repositories: without an explicit precedence rule, an agent treats a confidently written stale instruction file as ground truth.
+3. **Why that matters (information limit):** It resolves the information limit of contradictory documentation in real aging repositories: without an explicit precedence rule, an agent treats a confidently written stale instruction file as ground truth.
 4. **Simple picture:** A hospital posts a clear rule on the chart rack: a signed doctor's order from today always overrides last week's printed handover sheet.
 5. **Disproof test:** If README.md and AGENTS.md in production repositories never drifted out of sync with newer architecture decisions and runtime code, agents would never need an authority hierarchy.
 
@@ -322,4 +322,4 @@ Stanford **CS146S: The Modern Software Developer** ([themodernsoftware.dev](http
 | Formal term | Everyday anchor |
 |---|---|
 | **Authority Map** | An explicit precedence list telling an agent which artifacts (tests, schemas, dated ADRs, code, READMEs) win when sources disagree. |
-| **Architecture Decision Record (ADR)** | A dated, immutable engineering record capturing why a system invariant changed and whic
+| **Architecture Decision Record (ADR)** | A dated, immutable engineering record capturing why a system invariant changed and which 

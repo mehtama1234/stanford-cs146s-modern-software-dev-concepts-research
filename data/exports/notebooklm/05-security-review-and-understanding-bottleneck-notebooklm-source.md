@@ -1,12 +1,14 @@
 # stanford-cs146s-modern-software-dev-concepts-research — Why does doubling AI pull requests double review time while noisy AI scanners get ignored?
 
-# Deep Survey 05: AI Security Scanning, Code Review, and the Understanding Bottleneck
+# Human Comprehension and False-Positive Noise Are the Real AI Code Bottleneck
 
+- **review_status:** draft_awaiting_meaning_review
+- **claims_allowed:** false
 - **Pillar:** 05 of 08 (`05-security-review-and-understanding-bottleneck`)
 - **Fundamental Limit:** `incentive_or_proxy_gap`
 - **Primary Pinned Local Sources:**
   - `raw-material/readings/curated-studies-and-readings.md` (Semgrep 11-repo study, Faros AI Productivity Paradox, Geoffrey Litt `explain-diff`)
-  - `raw-material/readings/end-to-end-sdlc-multi-lens-survey.md`
+  - `raw-material/readings/` (the multi-lens SDLC survey)
   - `raw-material/syllabus/cs146s-syllabus-2025-2026.json`
   - `analysis/why-ladder/ai-security-scanning-false-positive-trap.md`
   - `analysis/why-ladder/agentic-code-review-faros-paradox.md`
@@ -15,9 +17,11 @@
 
 ---
 
+> **Why does doubling code-generation speed with AI often slow down or break software delivery?** Teams measure lines written instead of human comprehension and verified security, flooding senior reviewers with oversized pull requests and 82%–86% false-positive security alerts until review queues saturate.
+
 ## 1. Executive Synthesis: Generating Code Is Cheap; Trusting and Reviewing It Is the Bottleneck
 
-When engineering organizations adopt coding agents, code-generation throughput surges immediately—yet end-to-end delivery speed often stalls or degrades. The reason is an **`incentive_or_proxy_gap`**: teams optimize the easy-to-measure local proxy (*lines of code or pull requests generated per developer*) while ignoring the downstream conserved resource (*human reviewer comprehension and verified security*).
+When engineering organizations adopt coding agents, code-generation throughput surges immediately—yet full-pipeline delivery speed often stalls or degrades. The reason is an **`incentive_or_proxy_gap`**: teams optimize the easy-to-measure local proxy (*lines of code or pull requests generated per developer*) while ignoring the downstream conserved resource (*human reviewer comprehension and verified security*).
 
 Three empirical pillars anchored in CS146S expose this bottleneck from complementary angles:
 1. **The Faros AI Productivity Paradox:** High AI adoption lifts merged PR volume by **`+98%`**, but drives PR review time up by **`+91%`**—creating a queueing pileup at human review.
@@ -66,7 +70,7 @@ Rather than choosing between "no AI review" and "unbounded LLM noise," productio
 
 ---
 
-## 5. Deterministic Zero-GPU Lab Verification
+## 5. What Measured Trials Show About Reviewer Load and False Positives
 
 In `labs/lab05_security_review_and_understanding_bottleneck.py`, we model a senior engineering review queue under three regimes (`data/exports/lab-verification-results.json`):
 

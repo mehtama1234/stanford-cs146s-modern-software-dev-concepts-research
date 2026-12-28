@@ -3,44 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sheet 00 · Model · ForgeOS Course Guide</title>
+<title>Sheet 00 · Model · ForgeOS Drawing Set</title>
 <meta name="description" content="Modern AI tools can write thousands of lines of code in minutes. Speed is no longer the bottleneck. Software breaks when tools read outdated rules, make ten edits without running a check, or flood human reviewers with noisy alerts.">
 <meta name="theme-color" content="#3a2e26">
-<link rel="preload" href="fonts/fraunces-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/inter-tight-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/jetbrains-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="kit/guide-palette.css">
-<link rel="stylesheet" href="kit/guide-platform.css">
-<style id="s2s-house-kit">
-@font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 400; font-display: swap; src: url('../guide/fonts/fraunces-latin-400-normal.woff2') format('woff2'); }
-@font-face { font-family: 'Fraunces'; font-style: italic; font-weight: 400; font-display: swap; src: url('../guide/fonts/fraunces-latin-400-italic.woff2') format('woff2'); }
-@font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 400; font-display: swap; src: url('../guide/fonts/inter-tight-latin-400-normal.woff2') format('woff2'); }
-@font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 500 600; font-display: swap; src: url('../guide/fonts/inter-tight-latin-500-normal.woff2') format('woff2'); }
-@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url('../guide/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2'); }
-@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 500 600; font-display: swap; src: url('../guide/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2'); }
-:root {
-  --font-display: 'Fraunces', Georgia, serif;
-  --font-body: 'Inter Tight', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
-  --bg: #f4ede1;
-  --surface: #fbf8f2;
-  --sand: #ece4d5;
-  --line: #dccfba;
-  --ink: #211a16;
-  --muted: #54493f;
-  --control: #8f7d69;
-  --espresso: #3a2e26;
-  --peach: #e3b98f;
-  --rust: #9b4019;
-}
-</style>
+<link rel="stylesheet" href="../house-kit/fonts.css">
+<link rel="stylesheet" href="../house-kit/tokens.css">
+<link rel="stylesheet" href="kit/platform.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="hd dk">
   <div class="wrap">
     <a class="brand" href="index.html">
-      <span class="brand-badge">Guide</span>
+      <span class="brand-badge">DWG</span>
       <span>FORGEOS</span>
     </a>
     <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
@@ -63,70 +38,70 @@
         <h1 id="h1-model">Why writing code fast breaks software — and how locked checks fix it</h1>
         <p class="lead">Modern AI tools can write thousands of lines of code in minutes. Speed is no longer the bottleneck. Software breaks when tools read outdated rules, make ten edits without running a check, or flood human reviewers with noisy alerts.</p>
       </div>
-      <ul class="hero-legend" aria-label="Key course findings">
-        <li><span>Syllabus replaced in 1 year</span><strong class="guide-num">60%–85%</strong></li>
-        <li><span>Shaped MCP completion</span><strong class="guide-num">53% → 90%</strong></li>
-        <li><span>Lazy skill overhead cut</span><strong class="guide-num">−83.4%</strong></li>
-        <li><span>Immutable cage (10 steps)</span><strong class="guide-num">100% pass</strong></li>
-        <li class="focus"><span>Prefix cache + routing</span><strong class="guide-num">−89.7% cost</strong></li>
-        <li><span>Real PR grade share</span><strong class="guide-num">30%</strong></li>
+      <ul class="hero-legend" aria-label="Scale model live readings">
+        <li><span>Verified sources</span><strong class="ds-num">16 files</strong></li>
+        <li><span>Core bottlenecks</span><strong class="ds-num">5 of 6</strong></li>
+        <li><span>Passing experiments</span><strong class="ds-num">8 of 8</strong></li>
+        <li><span>Practical tools</span><strong class="ds-num">4 built</strong></li>
+        <li class="focus"><span>Human review gate</span><strong class="ds-num">8 waiting</strong></li>
+        <li><span>Public approval</span><strong class="ds-num">Pending</strong></li>
       </ul>
     </div>
 
-    <div class="card focus" style="margin-bottom:20px"><div style="display:flex;align-items:center;gap:8px;color:var(--guide-rust)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span class="eyebrow">Start From Zero · No Background Needed</span></div><p style="font-size:16.5px;line-height:1.65;color:var(--guide-ink)">Software is a collection of written instructions stored in folders of text files. An AI coding assistant reads those files, suggests edits, and runs small programs to check its work. The hard part is no longer writing new lines quickly — it is making sure the changes follow current rules and actually work.</p></div>
+    <div class="card focus" style="margin-bottom:20px"><div style="display:flex;align-items:center;gap:8px;color:var(--rust)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span class="eyebrow">Start From Zero · No Background Needed</span></div><p style="font-size:16.5px;line-height:1.65;color:var(--ink)">Software is a collection of written instructions stored in folders of text files. An AI coding assistant reads those files, suggests edits, and runs small programs to check its work. The hard part is no longer writing new lines quickly — it is making sure the changes follow current rules and actually work.</p></div>
 
     <div class="sheet sheet--drawing">
-      <svg class="guide-floor" viewBox="0 0 880 510" role="img" aria-labelledby="guide-model-title">
-<title id="guide-model-title">ForgeOS 2.5D architectural scale model: five stacked evidence layers supporting four product towers, with the Meaning Review Gate highlighted in rust.</title>
-<defs><pattern id="guide-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#fbf8f2"/><path d="M0 0V8" stroke="#8f7d69" stroke-width="1"/></pattern></defs>
+      <svg class="ds-floor" viewBox="0 0 880 510" role="img" aria-labelledby="ds-model-title">
+<title id="ds-model-title">ForgeOS 2.5D architectural scale model: five stacked evidence layers supporting four product towers, with the Meaning Review Gate highlighted in rust.</title>
+<defs><pattern id="ds-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#fbf8f2"/><path d="M0 0V8" stroke="#8f7d69" stroke-width="1"/></pattern></defs>
 <path d="M200.0 276.0L432.1 410.0L265.0 506.5L32.9 372.5Z" fill="rgba(58,46,38,.08)"/>
-<a class="guide-st" href="evidence.html" data-station="sources">
-<g class="guide-drop" style="animation-delay:0ms">
+<a class="ds-st" href="evidence.html" data-station="sources">
+<g class="ds-drop" style="animation-delay:0ms">
 <path d="M57.1 356.5L265.0 476.5L265.0 492.5L57.1 372.5Z" fill="#ece4d5" stroke="#211a16" stroke-width="1.5" stroke-linejoin="round"/><path d="M407.8 394.0L265.0 476.5L265.0 492.5L407.8 410.0Z" fill="#dccfba" stroke="#211a16" stroke-width="1.5" stroke-linejoin="round"/><path d="M200.0 274.0L407.8 394.0L265.0 476.5L57.1 356.5Z" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5" stroke-linejoin="round"/>
-<g class="guide-leaders"><polyline points="407.8,402.0 429.8,402.0 467.8,402.0" fill="none" stroke="#211a16" stroke-width="1.25"/><circle cx="407.8" cy="402.0" r="2.8" fill="#211a16"/></g>
-<g class="guide-lbl"><text x="475.8" y="399.0" font-family="Fraunces,Georgia,serif" font-size="16" fill="#211a16">L0 · Pinned Sources</text><text x="475.8" y="416.0" font-family="JetBrains Mono,monospace" font-size="12" fill="#54493f">Course + field evidence</text></g>
+<g class="ds-leaders"><polyline points="407.8,402.0 429.8,402.0 467.8,402.0" fill="none" stroke="#211a16" stroke-width="1.25"/><circle cx="407.8" cy="402.0" r="2.8" fill="#211a16"/></g>
+<g class="ds-lbl"><text x="475.8" y="399.0" font-family="Fraunces,Georgia,serif" font-size="16" fill="#211a16">L0 · Pinned Sources</text><text x="475.8" y="416.0" font-family="JetBrains Mono,monospace" font-size="12" fill="#54493f">16 SHA-256 files</text></g>
 </g></a>
-<a class="guide-st" href="how.html#limits" data-station="limits">
-<g class="guide-drop" style="animation-delay:65ms">
+<a class="ds-st" href="how.html#limits" data-station="limits">
+<g class="ds-drop" style="animation-delay:65ms">
 <path d="M57.1 316.5L265.0 436.5L265.0 452.5L57.1 332.5Z" fill="#ece4d5" stroke="#211a16" stroke-width="1.5" stroke-linejoin="round"/><path d="M407.8 354.0L265.0 436.5L265.0 452.5L407.8 370.0Z" fill="#dccfba" stroke="#211a16" stroke-width="1.5" stroke-linejoin="round"/><path d="M200.0 234.0L407.8 354.0L265.0 436.5L57.1 316.5Z" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5" stroke-linejoin="round"/>
-<g class="guide-leaders"><polyline points="407.8,362.0 429.8,362.0 467.8,362.0" fill="none" stroke="#211a16" stroke-width="1.25"/><circle cx="407.8" cy="362.0" r="2.8" fill="#211a16"/></g>
-<g class="guide-lbl"><text x="475.8" y="359.0" font-family="Fraunces,Georgia,serif" font-size="16" fill="#211a16">L1 · Fundamental Limits</text><text x="475.8" y="376.0" font-family="JetBrains Mono,monospace" font-size="12" fill="#54493f">First-principles bottlenecks</text></g>
+<g class="ds-leaders"><polyline points="407.8,362.0 429.8,362.0 467.8,362.0" fill="none" stroke="#211a16" stroke-width="1.25"/><circle cx="407.8" cy="362.0" r="2.8" fill="#211a16"/></g>
+<g class="ds-lbl"><text x="475.8" y="359.0" font-family="Fraunces,Georgia,serif" font-size="16" fill="#211a16">L1 · Fundamental Limits</text><text x="475.8" y="376.0" font-family="JetBrains Mono,monospace" font-size="12" fill="#54493f">5 of 6 active</text></g>
 </g></a>
-<a class="guide-st" href="evidence.html#labs" data-station="labs">
-<g class="guide-drop" style="animation-delay:130ms">
+<a class="ds-st" href="evidence.html#labs" data-station="labs">
+<g class="ds-drop" style="animation-delay:130ms">
 <path d="M57.1 276.5L265.0 396.5L265.0 412.5L57.1 292.5Z" fill="#ece4d5" stroke="#211a16" stroke-width="1.5" stroke-linejoin="round"/><path d="M407.8 314.0L265.0 396.5L265.0 412.5L407.8 330.0Z" fill="#dccfba" stroke="#211a16" stroke-width="1.5" stroke-linejoin="round"/><path d="M200.0 194.0L407.8 314.0L265.0 396.5L57.1 276.5Z" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5" stroke-linejoin="round"/>
-<g class="guide-leaders"><polyline points="407.8,322.0 429.8,322.0 467.8,322.0" fill="none" stroke="#211a16" stroke-width="1.25"/><circle cx="407.8" cy="322.0" r="2.8" fill="#211a16"/></g>
-<g class="guide-lbl"><text x="475.8" y="319.0" font-family="Fraunces,Georgia,serif" font-size="16" fill="#211a16">L2 · Measured Experiments</text><text x="475.8" y="336.0" font-family="JetBrains Mono,monospace" font-size="12" fill="#54493f">Reproducible simulations</text></g>
+<g class="ds-leaders"><polyline points="407.8,322.0 429.8,322.0 467.8,322.0" fill="none" stroke="#211a16" stroke-width="1.25"/><circle cx="407.8" cy="322.0" r="2.8" fill="#211a16"/></g>
+<g class="ds-lbl"><text x="475.8" y="319.0" font-family="Fraunces,Georgia,serif" font-size="16" fill="#211a16">L2 · Zero-GPU Labs</text><text x="475.8" y="336.0" font-family="JetBrains Mono,monospace" font-size="12" fill="#54493f">8 deterministic PASS</text></g>
 </g></a>
-<a class="guide-st" href="how.html#core" data-station="core">
-<g class="guide-drop" style="animation-delay:195ms">
+<a class="ds-st" href="how.html#kernel" data-station="kernel">
+<g class="ds-drop" style="animation-delay:195ms">
 <path d="M57.1 236.5L265.0 356.5L265.0 372.5L57.1 252.5Z" fill="#ece4d5" stroke="#211a16" stroke-width="1.5" stroke-linejoin="round"/><path d="M407.8 274.0L265.0 356.5L265.0 372.5L407.8 290.0Z" fill="#dccfba" stroke="#211a16" stroke-width="1.5" stroke-linejoin="round"/><path d="M200.0 154.0L407.8 274.0L265.0 356.5L57.1 236.5Z" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5" stroke-linejoin="round"/>
-<g class="guide-leaders"><polyline points="407.8,282.0 429.8,282.0 467.8,282.0" fill="none" stroke="#211a16" stroke-width="1.25"/><circle cx="407.8" cy="282.0" r="2.8" fill="#211a16"/></g>
-<g class="guide-lbl"><text x="475.8" y="279.0" font-family="Fraunces,Georgia,serif" font-size="16" fill="#211a16">L3 · Shared core routine</text><text x="475.8" y="296.0" font-family="JetBrains Mono,monospace" font-size="12" fill="#54493f">Core reliability controls</text></g>
+<g class="ds-leaders"><polyline points="407.8,282.0 429.8,282.0 467.8,282.0" fill="none" stroke="#211a16" stroke-width="1.25"/><circle cx="407.8" cy="282.0" r="2.8" fill="#211a16"/></g>
+<g class="ds-lbl"><text x="475.8" y="279.0" font-family="Fraunces,Georgia,serif" font-size="16" fill="#211a16">L3 · Shared Kernel</text><text x="475.8" y="296.0" font-family="JetBrains Mono,monospace" font-size="12" fill="#54493f">4 interlocking specs</text></g>
 </g></a>
-<a class="guide-st" href="app.html" data-station="gate">
-<g class="guide-drop" style="animation-delay:260ms">
+<a class="ds-st" href="app.html" data-station="gate">
+<g class="ds-drop" style="animation-delay:260ms">
 <path d="M57.1 196.5L265.0 316.5L265.0 332.5L57.1 212.5Z" fill="#ece4d5" stroke="#9b4019" stroke-width="2" stroke-linejoin="round"/><path d="M407.8 234.0L265.0 316.5L265.0 332.5L407.8 250.0Z" fill="#dccfba" stroke="#9b4019" stroke-width="2" stroke-linejoin="round"/><path d="M200.0 114.0L407.8 234.0L265.0 316.5L57.1 196.5Z" fill="#fbf8f2" stroke="#9b4019" stroke-width="2" stroke-linejoin="round"/><path d="M200.0 114.0L407.8 234.0L265.0 316.5L57.1 196.5ZM57.1 196.5L265.0 316.5L265.0 332.5L57.1 212.5ZM407.8 234.0L265.0 316.5L265.0 332.5L407.8 250.0Z" fill="rgba(155,64,25,.12)"/>
-<g class="guide-leaders"><polyline points="407.8,242.0 429.8,242.0 467.8,242.0" fill="none" stroke="#9b4019" stroke-width="1.25"/><circle cx="407.8" cy="242.0" r="2.8" fill="#9b4019"/></g>
-<g class="guide-lbl"><text x="475.8" y="239.0" font-family="Fraunces,Georgia,serif" font-size="16" fill="#9b4019">L4 · Meaning Review Gate</text><text x="475.8" y="256.0" font-family="JetBrains Mono,monospace" font-size="12" fill="#9b4019">Human sign-off required</text></g>
+<g class="ds-leaders"><polyline points="407.8,242.0 429.8,242.0 467.8,242.0" fill="none" stroke="#9b4019" stroke-width="1.25"/><circle cx="407.8" cy="242.0" r="2.8" fill="#9b4019"/></g>
+<g class="ds-lbl"><text x="475.8" y="239.0" font-family="Fraunces,Georgia,serif" font-size="16" fill="#9b4019">L4 · Meaning Review Gate</text><text x="475.8" y="256.0" font-family="JetBrains Mono,monospace" font-size="12" fill="#9b4019">8 of 8 held (draft)</text></g>
 </g></a>
-<a class="guide-st" href="how.html#product-A" style="text-decoration:none">
-<g class="guide-drop" style="animation-delay:225ms">
+<a class="ds-st" href="how.html#product-A">
+<g class="ds-drop" style="animation-delay:225ms">
 <path d="M151.5 120.0L227.7 164.0L227.7 192.0L151.5 148.0Z" fill="#ece4d5" stroke="#211a16" stroke-width="1.5" stroke-linejoin="round"/><path d="M276.2 136.0L227.7 164.0L227.7 192.0L276.2 164.0Z" fill="#dccfba" stroke="#211a16" stroke-width="1.5" stroke-linejoin="round"/><path d="M200.0 92.0L276.2 136.0L227.7 164.0L151.5 120.0Z" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5" stroke-linejoin="round"/>
 <rect x="142.3" y="110.0" width="143.2" height="18" rx="3" fill="#fbf8f2" stroke="#211a16" stroke-width="1"/><text x="213.9" y="122.5" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="500" fill="#211a16">A · AuthorityFabric</text>
 </g></a>
-<a class="guide-st" href="how.html#product-B" style="text-decoration:none">
-<g class="guide-drop" style="animation-delay:270ms">
+<a class="ds-st" href="how.html#product-B">
+<g class="ds-drop" style="animation-delay:270ms">
 <path d="M248.5 176.0L324.7 220.0L324.7 248.0L248.5 204.0Z" fill="#ece4d5" stroke="#211a16" stroke-width="1.5" stroke-linejoin="round"/><path d="M373.2 192.0L324.7 220.0L324.7 248.0L373.2 220.0Z" fill="#dccfba" stroke="#211a16" stroke-width="1.5" stroke-linejoin="round"/><path d="M297.0 148.0L373.2 192.0L324.7 220.0L248.5 176.0Z" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5" stroke-linejoin="round"/>
 <rect x="256.3" y="166.0" width="109.2" height="18" rx="3" fill="#fbf8f2" stroke="#211a16" stroke-width="1"/><text x="310.9" y="178.5" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="500" fill="#211a16">B · CageRunner</text>
 </g></a>
-<a class="guide-st" href="how.html#product-C" style="text-decoration:none">
-<g class="guide-drop" style="animation-delay:315ms">
+<a class="ds-st" href="how.html#product-C">
+<g class="ds-drop" style="animation-delay:315ms">
 <path d="M84.0 159.0L160.2 203.0L160.2 231.0L84.0 187.0Z" fill="#ece4d5" stroke="#211a16" stroke-width="1.5" stroke-linejoin="round"/><path d="M208.7 175.0L160.2 203.0L160.2 231.0L208.7 203.0Z" fill="#dccfba" stroke="#211a16" stroke-width="1.5" stroke-linejoin="round"/><path d="M132.5 131.0L208.7 175.0L160.2 203.0L84.0 159.0Z" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5" stroke-linejoin="round"/>
 <rect x="88.3" y="149.0" width="116.0" height="18" rx="3" fill="#fbf8f2" stroke="#211a16" stroke-width="1"/><text x="146.3" y="161.5" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="500" fill="#211a16">C · ExplainGate</text>
 </g></a>
-<a class="guide-st" href="how.html#product-D" style="text-decoration:none">
-<g class="guide-drop" style="animation-delay:360ms">
+<a class="ds-st" href="how.html#product-D">
+<g class="ds-drop" style="animation-delay:360ms">
 <path d="M180.9 215.0L257.2 259.0L257.2 287.0L180.9 243.0Z" fill="#ece4d5" stroke="#211a16" stroke-width="1.5" stroke-linejoin="round"/><path d="M305.7 231.0L257.2 259.0L257.2 287.0L305.7 259.0Z" fill="#dccfba" stroke="#211a16" stroke-width="1.5" stroke-linejoin="round"/><path d="M229.4 187.0L305.7 231.0L257.2 259.0L180.9 215.0Z" fill="#fbf8f2" stroke="#211a16" stroke-width="1.5" stroke-linejoin="round"/>
 <rect x="198.9" y="205.0" width="88.8" height="18" rx="3" fill="#fbf8f2" stroke="#211a16" stroke-width="1"/><text x="243.3" y="217.5" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="500" fill="#211a16">D · PinGate</text>
 </g></a>
@@ -141,7 +116,7 @@
           <a class="cta ghost" href="deck.html">6-Slide Deck</a>
           <a class="cta ghost" href="evidence.html">Evidence (16)</a>
           <a class="cta ghost" href="app.html">Review Queue (8)</a>
-          <button class="cta ghost" id="copy-handoff" type="button" data-b64="eyJmdW5kYW1lbnRhbF9saW1pdCI6ImZlZWRiYWNrX29yX2RlbGF5IiwibWF4X2J1ZGdldF91c2QiOjI1LjAsIm1heF9sYXRlbmN5X21zIjo1MDAwLCJtaXNzaW9uX2lkIjoibWlzc2lvbi1mb3JnZW9zLXMycyIsIm9iamVjdGl2ZSI6IkFjcm9zcyBTdGFuZm9yZCBDUzE0NlMgKEZhbGwgMjAyNSBcdTIxOTIgRmFsbCAyMDI2KSBhbmQgdGhlIDE2IHByaW1hcnkgc3R1ZGllcyBwaW5uZWQgaW4gcGFwZXJzL2ZpbmRpbmdzLWxlZGdlci5qc29uLCBvbmUgc3RydWN0dXJhbCBsYXcgcmVwZWF0cyBhdCBldmVyeSBsYXllciBvZiBtb2Rlcm4gc29mdHdhcmUgZW5naW5lZXJpbmc6IHJhdyBjb2RlIGdlbmVyYXRpb24gaXMgbm8gbG9uZ2VyIHRoZSBib3R0bGVuZWNrXHUyMDE0dmVyaWYiLCJwYXlsb2FkX3NoYTI1NiI6IjliNDFmZTkxZWM4MTUxYWEzYTdmODc1NGUwZTExMGU0NzJlMjU3N2E1MmJmNjI5ZmE3M2I0NjllYmIzOGM1NjciLCJzY2hlbWFfdmVyc2lvbiI6Im1pc3Npb24tc3BlYy1oYW5kb2ZmLnYxIiwic291cmNlX3BhdGgiOiJwYXBlcnMvZmluZGluZ3MtbGVkZ2VyLmpzb24iLCJzb3VyY2VfcmVwbyI6InN0YW5mb3JkLWNzMTQ2cy1tb2Rlcm4tc29mdHdhcmUtZGV2LWNvbmNlcHRzLXJlc2VhcmNoIiwic291cmNlX3NoYTI1NiI6IjNjNWQyMWQ2MDdmM2UzYjVmZGFiMWU1NGU5YTc2M2FmNjFiMmMxMzBlOWNjZmE1MjE4YjFmOGE3YTcwMjM4MWIiLCJ0YXJnZXRfcHJvZHVjdCI6ImZvcmdlcHJvb2YifQ==" title="Copy signed handoff link for forgeproof">Copy Signed Handoff</button>
+          <button class="cta ghost" id="copy-handoff" type="button" data-b64="eyJmdW5kYW1lbnRhbF9saW1pdCI6ImZlZWRiYWNrX29yX2RlbGF5IiwibWF4X2J1ZGdldF91c2QiOjI1LjAsIm1heF9sYXRlbmN5X21zIjo1MDAwLCJtaXNzaW9uX2lkIjoibWlzc2lvbi1mb3JnZW9zLWRyYXdpbmctc2V0Iiwib2JqZWN0aXZlIjoiQWNyb3NzIFN0YW5mb3JkIENTMTQ2UyAoRmFsbCAyMDI1IFx1MjE5MiBGYWxsIDIwMjYpIGFuZCB0aGUgMTYgcHJpbWFyeSBzdHVkaWVzIHBpbm5lZCBpbiBwYXBlcnMvZmluZGluZ3MtbGVkZ2VyLmpzb24sIG9uZSBzdHJ1Y3R1cmFsIGxhdyByZXBlYXRzIGF0IGV2ZXJ5IGxheWVyIG9mIG1vZGVybiBzb2Z0d2FyZSBlbmdpbmVlcmluZzogcmF3IGNvZGUgZ2VuZXJhdGlvbiBpcyBubyBsb25nZXIgdGhlIGJvdHRsZW5lY2tcdTIwMTR2ZXJpZiIsInBheWxvYWRfc2hhMjU2IjoiMWJiNGYxMTBkYjYxMGMyMjQ4ZDUyMjg5N2Y2ZDIwMzdlNTA5MDcxMGEwOTNiN2MwY2NkNmVhNmFjMzllYzBkZiIsInNjaGVtYV92ZXJzaW9uIjoibWlzc2lvbi1zcGVjLWhhbmRvZmYudjEiLCJzb3VyY2VfcGF0aCI6InBhcGVycy9maW5kaW5ncy1sZWRnZXIuanNvbiIsInNvdXJjZV9yZXBvIjoic3RhbmZvcmQtY3MxNDZzLW1vZGVybi1zb2Z0d2FyZS1kZXYtY29uY2VwdHMtcmVzZWFyY2giLCJzb3VyY2Vfc2hhMjU2IjoiM2M1ZDIxZDYwN2YzZTNiNWZkYWIxZTU0ZTlhNzYzYWY2MWIyYzEzMGU5Y2NmYTUyMThiMWY4YTdhNzAyMzgxYiIsInRhcmdldF9wcm9kdWN0IjoiZm9yZ2Vwcm9vZiJ9" title="Copy signed handoff link for forgeproof">Copy Signed Handoff</button>
         </div>
       </div>
     </div>
@@ -171,7 +146,7 @@
     <p class="eyebrow">Four Practical Tools · Plain-Language Guide</p>
     <h2 id="h2-products" style="margin:6px 0 18px">What ForgeOS actually builds — <em>and the proof behind each part</em></h2>
     <div class="grid g4">
-      <article class="card"><div style="display:flex;align-items:center;gap:8px;color:var(--guide-rust)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg><span class="eyebrow">Tool A</span></div><h3>Rule Map</h3><p>Ranks which files and decisions win when two documents disagree, and loads tools only when needed.</p><p class="mono" style="font-size:12.5px;color:var(--guide-rust);margin-top:auto"><strong>Measured result:</strong> 89.7% rule accuracy vs. 12.6% without ranking</p></article><article class="card"><div style="display:flex;align-items:center;gap:8px;color:var(--guide-rust)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><span class="eyebrow">Tool B</span></div><h3>Locked Test Box</h3><p>Runs every code change inside an isolated test box that the AI cannot modify or bypass.</p><p class="mono" style="font-size:12.5px;color:var(--guide-rust);margin-top:auto"><strong>Measured result:</strong> 100% clean completion vs. 19.8% without checks</p></article><article class="card"><div style="display:flex;align-items:center;gap:8px;color:var(--guide-rust)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><rect x="7" y="10" width="3" height="7" rx="1"/><rect x="13" y="6" width="3" height="11" rx="1"/><rect x="19" y="13" width="3" height="4" rx="1"/></svg><span class="eyebrow">Tool C</span></div><h3>Clear Review Desk</h3><p>Removes noisy false alerts and writes a plain summary of what behavior actually changed before a human approves.</p><p class="mono" style="font-size:12.5px;color:var(--guide-rust);margin-top:auto"><strong>Measured result:</strong> Brings review load from 150.9% down to 67.6%</p></article><article class="card"><div style="display:flex;align-items:center;gap:8px;color:var(--guide-rust)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span class="eyebrow">Tool D</span></div><h3>Pinned Tool Gate</h3><p>Locks every external tool connection with a fixed digital seal and blocks unsafe writes by default.</p><p class="mono" style="font-size:12.5px;color:var(--guide-rust);margin-top:auto"><strong>Measured result:</strong> Tool chains finish 89.8% of the time vs. 53.4%</p></article>
+      <article class="card"><div style="display:flex;align-items:center;gap:8px;color:var(--rust)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg><span class="eyebrow">Tool A</span></div><h3>Rule Map</h3><p>Ranks which files and decisions win when two documents disagree, and loads tools only when needed.</p><p class="mono" style="font-size:12.5px;color:var(--rust);margin-top:auto"><strong>Measured result:</strong> 89.7% rule accuracy vs. 12.6% without ranking</p></article><article class="card"><div style="display:flex;align-items:center;gap:8px;color:var(--rust)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><span class="eyebrow">Tool B</span></div><h3>Locked Test Box</h3><p>Runs every code change inside an isolated test box that the AI cannot modify or bypass.</p><p class="mono" style="font-size:12.5px;color:var(--rust);margin-top:auto"><strong>Measured result:</strong> 100% clean completion vs. 19.8% without checks</p></article><article class="card"><div style="display:flex;align-items:center;gap:8px;color:var(--rust)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><rect x="7" y="10" width="3" height="7" rx="1"/><rect x="13" y="6" width="3" height="11" rx="1"/><rect x="19" y="13" width="3" height="4" rx="1"/></svg><span class="eyebrow">Tool C</span></div><h3>Clear Review Desk</h3><p>Removes noisy false alerts and writes a plain summary of what behavior actually changed before a human approves.</p><p class="mono" style="font-size:12.5px;color:var(--rust);margin-top:auto"><strong>Measured result:</strong> Brings review load from 150.9% down to 67.6%</p></article><article class="card"><div style="display:flex;align-items:center;gap:8px;color:var(--rust)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span class="eyebrow">Tool D</span></div><h3>Pinned Tool Gate</h3><p>Locks every external tool connection with a fixed digital seal and blocks unsafe writes by default.</p><p class="mono" style="font-size:12.5px;color:var(--rust);margin-top:auto"><strong>Measured result:</strong> Tool chains finish 89.8% of the time vs. 53.4%</p></article>
     </div>
   </div>
 </section>
@@ -181,12 +156,12 @@
   <div class="wrap">
     <div>
       <p class="eyebrow">ForgeOS · Plain-Language Architecture Guide</p>
-      <p style="margin:8px 0 0;max-width:56ch">Every chart, number, and tool description is built directly from verified local files in Stanford CS146S. All drafts stay held for human review before public approval.</p>
+      <p style="margin:8px 0 0;max-width:56ch">Every chart, number, and tool description is built directly from verified local files in <code>stanford-cs146s-modern-software-dev-concepts-research</code>. All drafts stay held for human review before public approval.</p>
     </div>
     <nav aria-label="Footer"><ul><li><a href="index.html">Model</a></li><li><a href="how.html">How it works</a></li><li><a href="topics.html">Topics</a></li><li><a href="whitepaper.html">Whitepaper</a></li><li><a href="deck.html">Deck</a></li><li><a href="evidence.html">Evidence</a></li><li><a href="app.html">Review queue</a></li><li><a href="test.html">Test</a></li><li><a href="../studio.html">5-Tab Studio</a></li><li><a href="../learn.html">Workbench</a></li><li><a href="../index.html">Course Home</a></li><li><a href="404.html">404 Sheet</a></li></ul></nav>
   </div>
 </footer>
-<script src="kit/guide-platform.js" defer></script>
+<script src="kit/platform.js" defer></script>
 <script>
 (function(){
   const btn = document.getElementById("copy-handoff");
