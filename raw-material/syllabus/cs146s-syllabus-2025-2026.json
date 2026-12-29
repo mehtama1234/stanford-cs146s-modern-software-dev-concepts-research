@@ -3,12 +3,18 @@
   "title": "CS146S: The Modern Software Developer",
   "institution": "Stanford University",
   "instructor": "Mihail Eric",
+  "staff": [
+    {"name": "Mihail Eric", "role": "Instructor"},
+    {"name": "Isaac Kan", "role": "Head TA"},
+    {"name": "Vijay Daita", "role": "TA"},
+    {"name": "Patrick Hua", "role": "TA"}
+  ],
   "site_url": "https://themodernsoftware.dev/",
   "fall2025_url": "https://themodernsoftware.dev/fall2025",
   "assignments_repo": "https://github.com/mihail911/modern-software-dev-assignments",
   "units": 3,
   "prerequisites": "CS111/CS161 equivalent programming experience; CS221/229 recommended",
-  "lecture_video_availability": "No official public lecture videos (Canvas-only for enrolled students). Public artifacts: syllabus, linked readings, assignments repository (master + fall2025 branches), and practitioner interviews/talks.",
+  "lecture_video_availability": "No official public lecture videos (Canvas-only for enrolled students). Public artifacts: full syllabus, Google Slides links, 3 public Fall 2026 lecture transcripts (9-24-26, 9-29-26, 10-1-26) on themodernsoftware.dev/materials/, linked readings, assignments repository (master + fall2025 branches), and practitioner interviews/talks.",
   "open_source_partners": [
     "Browserbase",
     "HeyGen",
@@ -28,7 +34,13 @@
   ],
   "fall_2026": {
     "dates": "2026-09-22 to 2026-12-03",
-    "schedule": "Tue/Thu 5:30-6:20 PM",
+    "schedule": "Tue/Thu 5:30-6:20 PM (Tue: 370-370, Thu: STLC 111)",
+    "grading": {
+      "final_project_pct": 50,
+      "open_source_contributions_pct": 30,
+      "weekly_assignments_pct": 15,
+      "class_participation_pct": 5
+    },
     "core_pillars": [
       "MCP (Model Context Protocol)",
       "Agent Skills",
@@ -39,73 +51,242 @@
     "weeks": [
       {
         "week": 1,
-        "topic": "Coding Agent Internals (Build Claude Code in 200 Lines)",
+        "topic": "The Internals of Coding Agents",
         "guest": null,
         "assignment": "Week 1: Trace Dissection of a Real Claude Code Session",
-        "theme_id": "agent_harnesses_tools_skills"
+        "theme_id": "agent_harnesses_tools_skills",
+        "lectures": [
+          {
+            "date": "2026-09-22",
+            "title": "Course intro + build Claude Code in 200 lines",
+            "slides": "https://docs.google.com/presentation/d/1uztIhjHAG6O_9QOD1N_3wdhwhABml1fANXEN2dGwdbg/edit?usp=drive_link",
+            "code": "https://drive.google.com/file/d/1DxKa_autBOu9s8DvItodgUAwH_pBg7aR/view?usp=drive_link"
+          },
+          {
+            "date": "2026-09-24",
+            "title": "How state-of-the-art coding agents are designed: deep dive into the system prompts that define the agent",
+            "slides": "https://docs.google.com/presentation/d/1RZu-p18Qybbgm8WVP2RH04ESc4Bn377B-T9j5-TBFdQ/edit?usp=drive_link",
+            "transcript": "https://themodernsoftware.dev/materials/9-24-26-transcript.txt"
+          }
+        ],
+        "readings": [
+          {"title": "Building a Coding Agent", "url": "https://youtube.com/watch?v=s7ZzkdvCMDY"},
+          {"title": "Lessons from Building Claude Code", "url": "https://x.com/trq212/status/2027463795355095314?s=20"},
+          {"title": "Dive into Claude Code", "url": "https://arxiv.org/pdf/2604.14228"}
+        ]
       },
       {
         "week": 2,
-        "topic": "Advanced Context Engineering, RePPIT & Spec-Driven Development",
+        "topic": "Advanced Context Engineering",
         "guest": null,
         "assignment": "Week 2: Build an MCP Server for a Third-Party API (Agent Ergonomics + OAuth)",
-        "theme_id": "context_engineering_and_specs"
+        "theme_id": "context_engineering_and_specs",
+        "lectures": [
+          {
+            "date": "2026-09-29",
+            "title": "Advanced prompting + agentic dev frameworks (RePPIT, spec-driven development)",
+            "slides": "https://docs.google.com/presentation/d/17brqoQQZHF3K82WgYaV6urAV3Q7iIwyGUBYRvSuY8QY/edit?usp=sharing",
+            "transcript": "https://themodernsoftware.dev/materials/9-29-26-transcript.txt"
+          },
+          {
+            "date": "2026-10-01",
+            "title": "Full introduction to MCP and tool-calling (theory, setup, and advanced tool design)",
+            "slides": "https://docs.google.com/presentation/d/1q2cB1a7P4XsR0UJqE0RmtZFeggNOLdPaSnOpbBVewHA/edit?usp=sharing",
+            "transcript": "https://themodernsoftware.dev/materials/10-1-26-transcript.txt"
+          }
+        ],
+        "readings": [
+          {"title": "The Context Tax: When to Compact", "url": "https://langwatch.ai/blog/context-tax-when-to-compact"},
+          {"title": "OpenSpec", "url": "https://openspec.dev/"},
+          {"title": "Superpowers", "url": "https://github.com/obra/superpowers"},
+          {"title": "Enterprise MCP (Cloudflare)", "url": "https://blog.cloudflare.com/enterprise-mcp"}
+        ]
       },
       {
         "week": 3,
-        "topic": "Agent Skills & CLI (Including Web Skills)",
-        "guest": "Lee Robinson (VP DevRel, Cursor)",
+        "topic": "Agent Skills and CLI",
+        "guest": "Lee Robinson (Model Behavior @ SpaceX)",
         "assignment": "Week 3: Author a Skill (Trigger Reliability + Encoding Judgment)",
-        "theme_id": "agent_harnesses_tools_skills"
+        "theme_id": "agent_harnesses_tools_skills",
+        "lectures": [
+          {
+            "date": "2026-10-06",
+            "title": "All about agent skills (including web skills)",
+            "slides": "https://docs.google.com/presentation/d/15bPu5c-i8D8McTh6l7SpUPk2n9M_Y-CdDQLfyzL8RD8/edit?usp=sharing"
+          },
+          {
+            "date": "2026-10-08",
+            "title": "Guest: Lee Robinson (Model Behavior @ SpaceX)",
+            "slides": "https://drive.google.com/file/d/1b8WiBk_lcB3ue-jZMLijSUMLj6SDiF6Z/view?usp=drive_link"
+          }
+        ],
+        "readings": [
+          {"title": "pstack", "url": "https://github.com/cursor/plugins/tree/main/pstack"},
+          {"title": "Matt Pocock's Skills", "url": "https://github.com/mattpocock/skills"},
+          {"title": "browse.sh", "url": "https://browse.sh/"}
+        ]
       },
       {
         "week": 4,
-        "topic": "Customizing Your Agent & Repository (CLAUDE.md, AGENTS.md, Hooks)",
-        "guest": "Boris Cherny (Creator of Claude Code, Anthropic)",
+        "topic": "Customizing Your Agent and Repository",
+        "guest": "Boris Cherny (Creator of Claude Code @ Anthropic)",
         "assignment": "Week 4: Make a Messy Repo Agent-Ready",
-        "theme_id": "agent_ready_repos_and_loops"
+        "theme_id": "agent_ready_repos_and_loops",
+        "lectures": [
+          {
+            "date": "2026-10-13",
+            "title": "Customizing your agentic setup (CLAUDE.md, AGENTS.md, hooks)",
+            "slides": "https://docs.google.com/presentation/d/152VaUifBKH4T6hxd6fCKKM9kJTSAuBmkF8zSYwuTYAo/edit?usp=sharing"
+          },
+          {
+            "date": "2026-10-15",
+            "title": "Guest: Boris Cherny (Creator of Claude Code @ Anthropic)"
+          }
+        ],
+        "readings": [
+          {"title": "I Still Prefer MCP Over Skills", "url": "https://david.coffee/i-still-prefer-mcp-over-skills"},
+          {"title": "AGENTS.md (Factory Docs)", "url": "https://docs.factory.com/harness/agents-md"},
+          {"title": "Steering Claude Code: Skills, Hooks, Rules, Subagents, and More", "url": "https://claude.com/resources/articles/steering-claude-code-skills-hooks-rules-subagents-and-more"},
+          {"title": "Writing a Good CLAUDE.md", "url": "https://hlyr.dev/blog/writing-a-good-claude-md"}
+        ]
       },
       {
         "week": 5,
-        "topic": "Agent-Ready Repositories",
-        "guest": "Eno Reyes (CTO, Factory)",
+        "topic": "Agent-Ready Codebases",
+        "guest": "Eno Reyes (CTO @ Factory)",
         "assignment": "Week 5: Agent-Readiness Report Across Three Open-Source Repos",
-        "theme_id": "agent_ready_repos_and_loops"
+        "theme_id": "agent_ready_repos_and_loops",
+        "lectures": [
+          {
+            "date": "2026-10-20",
+            "title": "Agent readiness in your repos (structure, docs, and checks that make repos agent-friendly)",
+            "slides": "https://docs.google.com/presentation/d/1yCxocmUrGIN7IrC42WB6NW08PtYYFLe1ombDj3Ay6_8/edit?usp=drive_link"
+          },
+          {
+            "date": "2026-10-22",
+            "title": "Guest: Eno Reyes (CTO @ Factory)",
+            "slides": "https://drive.google.com/file/d/1Nbi1QEdiLXFBFAu1lRKkTkd85QRGpWOx/view?usp=drive_link"
+          }
+        ],
+        "readings": [
+          {"title": "Making Codebases Agent Ready", "url": "https://www.youtube.com/watch?v=ShuJ_CN6zr4"},
+          {"title": "Making Ergonomic Repositories", "url": "https://x.com/trybasis/status/2056881705269580023"}
+        ]
       },
       {
         "week": 6,
-        "topic": "Agentic Code Review, Best Practices & Architectures",
-        "guest": "Silas Alberti (SVP Research, Cognition)",
-        "assignment": "Week 6: Switchyard Multi-Service Webhook System (Authority Conflicts, Contracts, Evaluation Harness)",
-        "theme_id": "verification_security_understanding"
+        "topic": "Agentic Code Review",
+        "guest": "Silas Alberti (Chief Research Officer @ Cognition)",
+        "assignment": "Week 6: Switchyard Multi-Service Webhook System (Authority Conflicts, Contracts, Evaluation Harness, INC-2207 Blast Radius)",
+        "theme_id": "verification_security_understanding",
+        "lectures": [
+          {
+            "date": "2026-10-27",
+            "title": "Agentic code review: best practices and architectures",
+            "slides": "https://docs.google.com/presentation/d/1u8WYtFj0O9yc4H4JX9D4URYKhDzvrAGKLzn38DXSrak/edit?usp=drive_link"
+          },
+          {
+            "date": "2026-10-29",
+            "title": "Guest: Silas Alberti (Chief Research Officer @ Cognition)"
+          }
+        ],
+        "readings": [
+          {"title": "Layered Code Review and Risk-Based Human Oversight", "url": "https://x.com/addyosmani/status/2114604912520921136"},
+          {"title": "Coordinating Specialist Review Agents at Scale", "url": "https://blog.cloudflare.com/ai-code-review"},
+          {"title": "Beyond the Diff: Context, Testing, and Model Selection", "url": "https://greptile.com/blog/how-to-build-a-code-review-agent"}
+        ]
       },
       {
         "week": 7,
-        "topic": "Security in AI Codebases (SAST/SCA, Prompt Injection, Agent-Assisted Remediation)",
-        "guest": "Isaac Evans (CEO, Semgrep)",
+        "topic": "Security",
+        "guest": "Isaac Evans (CEO @ Semgrep)",
         "assignment": "Security & static analysis evaluation",
-        "theme_id": "verification_security_understanding"
+        "theme_id": "verification_security_understanding",
+        "lectures": [
+          {
+            "date": "2026-11-03",
+            "title": "No class - University holiday"
+          },
+          {
+            "date": "2026-11-05",
+            "title": "Guest: Isaac Evans (CEO @ Semgrep)"
+          }
+        ],
+        "readings": []
       },
       {
         "week": 8,
-        "topic": "Background Agents, Fleets & Issue-to-PR Workspaces",
-        "guest": "Practitioners (e.g., Monaco / Stripe Minions patterns)",
+        "topic": "Background Agents",
+        "guest": "Rajesh Bhatia (Senior Director @ Cloudflare)",
         "assignment": "Background agent & sandboxed workspace workflows",
-        "theme_id": "background_agents_software_factories"
+        "theme_id": "background_agents_software_factories",
+        "lectures": [
+          {
+            "date": "2026-11-10",
+            "title": "Background agents: launching tasks asynchronously",
+            "slides": "https://docs.google.com/presentation/d/1R8Pr3RNAFQiw8mHKbXopOhxi_h9zuEeUKrJkxCZ5Fio/edit?usp=sharing"
+          },
+          {
+            "date": "2026-11-12",
+            "title": "Guest: Rajesh Bhatia (Senior Director @ Cloudflare)",
+            "slides": "https://off-the-laptop.rajesh.workers.dev/"
+          }
+        ],
+        "readings": [
+          {"title": "Spotify: From Migration Scripts to Agent Fleets", "url": "https://engineering.atspotify.com/2025/11/spotifys-background-coding-agent-part-1"},
+          {"title": "Stripe: From Slack Message to Review-Ready PR", "url": "https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents"},
+          {"title": "Ramp: Giving Agents the Tools to Prove Their Work", "url": "https://builders.ramp.com/post/why-we-built-our-background-agent"},
+          {"title": "LangChain: Inside an Open-Source Software Factory", "url": "https://github.com/langchain-ai/open-swe"}
+        ]
       },
       {
         "week": 9,
-        "topic": "The Software Factory (Self-Running, Self-Improving Software Systems)",
-        "guest": null,
+        "topic": "The Software Factory",
+        "guest": "Michele Catasta (President @ Replit)",
         "assignment": "Open-source PR contribution & factory pipeline",
-        "theme_id": "background_agents_software_factories"
+        "theme_id": "background_agents_software_factories",
+        "lectures": [
+          {
+            "date": "2026-11-17",
+            "title": "The Software Factory and self-improving software systems",
+            "slides": "https://docs.google.com/presentation/d/1hxlLspHQ2WOs2tZmCN3gdDi7dfbbRorxzPr65HyyE6Y/edit?usp=sharing"
+          },
+          {
+            "date": "2026-11-19",
+            "title": "Guest: Michele Catasta (President @ Replit)"
+          }
+        ],
+        "readings": [
+          {"title": "From Issue to Pull Request: A Warp Factory Example", "url": "https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/02-sdlc-issue-to-pr"},
+          {"title": "The Software Factory", "url": "https://software-factory.dev/"},
+          {"title": "OpenInspect", "url": "https://openinspect.dev/"},
+          {"title": "WarpBench: Evaluating Coding Agents", "url": "https://warp.dev/factories/benchmarks/warpbench"}
+        ]
       },
       {
         "week": 10,
-        "topic": "The AI-Native Team & The Future (MCP Portals, LLM Gateways, Human Judgment)",
+        "topic": "The AI-Native Team + The Future",
         "guest": null,
         "assignment": "Final capstone & OSS contributions",
-        "theme_id": "background_agents_software_factories"
+        "theme_id": "background_agents_software_factories",
+        "lectures": [
+          {
+            "date": "2026-12-01",
+            "title": "Building the AI-native team (MCP portals, LLM gateways, org patterns, cost optimization, and model routing)",
+            "slides": "https://docs.google.com/presentation/d/1_IFHgkackR6CIrV-emKKN65FD-1GJxvT0fmifVgSf-8/edit?usp=drive_link"
+          },
+          {
+            "date": "2026-12-03",
+            "title": "Software taste and what's left for humans",
+            "slides": "https://docs.google.com/presentation/d/1aNInh2nx8cvw5hy3qW6Nt3RfKoiw2oIMXml9min_H5I/edit?usp=sharing"
+          }
+        ],
+        "readings": [
+          {"title": "SlopCodeBench: Measuring Code Quality Over Time", "url": "https://scbench.ai/"},
+          {"title": "Does AI Spending Translate to Faster Shipping?", "url": "https://substack.com/home/post/p-221357696"},
+          {"title": "Steps of AI Adoption", "url": "https://claude.ai/artifact/QhDZmzvWmorjQD65d1Emxa"},
+          {"title": "Uber Engineering: Managing AI Coding Costs", "url": "https://x.com/ubereng/status/2093444169037762840?s=43"}
+        ]
       }
     ]
   },

@@ -26,20 +26,38 @@ FALL2026_FILES = [
     "week4/writeup.md",
     "week5/assignment.md",
     "week5/writeup.md",
+    "week6/assignment.md",
+    "week6/task.md",
+    "week6/writeup.md",
+    "week6/rate_card.json",
     "week6/app/README.md",
     "week6/app/AGENTS.md",
     "week6/app/CLAUDE.md",
     "week6/app/contracts/delivery.md",
     "week6/app/contracts/harness.md",
     "week6/app/contracts/evidence.md",
+    "week6/app/docs/adr/0001-single-process-dispatcher.md",
     "week6/app/docs/adr/0003-at-most-once-delivery.md",
+    "week6/app/docs/adr/0004-split-into-services.md",
     "week6/app/docs/adr/0006-api-assigns-delivery-ids.md",
     "week6/app/docs/adr/0008-router-owns-delivery-identity.md",
     "week6/app/docs/adr/0009-at-least-once-delivery.md",
+    "week6/app/docs/adr/0010-standard-webhooks-signing.md",
     "week6/app/docs/adr/0011-derived-attempt-ids.md",
     "week6/app/docs/adr/0013-idempotency-keys-in-memory.md",
     "week6/app/docs/postmortems/2026-03-INC-1907-missing-deliveries-after-restart.md",
     "week6/app/docs/postmortems/2026-08-INC-2188-duplicate-deliveries-after-endpoint-change.md",
+    "week6/app/docs/runbooks/attempt-lookup.md",
+    "week6/app/docs/runbooks/dead-letters.md",
+    "week6/app/docs/runbooks/endpoint-changes.md",
+    "week6/app/docs/runbooks/log-collection.md",
+    "week6/app/docs/runbooks/worker-restart.md",
+]
+
+FALL2026_TRANSCRIPTS = [
+    ("9-24-26-transcript.txt", "https://themodernsoftware.dev/materials/9-24-26-transcript.txt"),
+    ("9-29-26-transcript.txt", "https://themodernsoftware.dev/materials/9-29-26-transcript.txt"),
+    ("10-1-26-transcript.txt", "https://themodernsoftware.dev/materials/10-1-26-transcript.txt"),
 ]
 
 FALL2025_FILES = [
@@ -96,12 +114,37 @@ def fetch_branch_files(branch: str, paths: list[str], dest_dir: Path) -> list[di
     return records
 
 
+def fetch_transcripts(dest_dir: Path) -> list[dict]:
+    records = []
+    dest_dir.mkdir(parents=True, exist_ok=True)
+    for filename, url in FALL2026_TRANSCRIPTS:
+        res = subprocess.run(
+            ["curl", "-fsSL", url],
+            capture_output=True,
+            check=False,
+        )
+        if res.returncode != 0 or not res.stdout:
+            continue
+        out_path = dest_dir / filename
+        out_path.write_bytes(res.stdout)
+        records.append({
+            "local_path": str(out_path.relative_to(ROOT)),
+            "source_url": url,
+            "sha256": sha256_bytes(res.stdout),
+            "bytes": len(res.stdout),
+            "inspection_scope": "complete_source_read",
+        })
+    return records
+
+
 def main() -> int:
     all_records = []
     print("Fetching Fall 2026 assignments (master)...")
     all_records.extend(fetch_branch_files("master", FALL2026_FILES, RAW / "assignments" / "fall2026"))
     print("Fetching Fall 2025 assignments (fall2025)...")
     all_records.extend(fetch_branch_files("fall2025", FALL2025_FILES, RAW / "assignments" / "fall2025"))
+    print("Fetching Fall 2026 public lecture transcripts (themodernsoftware.dev)...")
+    all_records.extend(fetch_transcripts(RAW / "transcripts"))
 
     # Also hash any locally curated syllabus/reading reference files if present
     for subdir in ["syllabus", "readings"]:

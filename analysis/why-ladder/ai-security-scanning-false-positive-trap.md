@@ -7,7 +7,7 @@
 - **Packet ID:** `course_concept:ai-security-scanning-false-positive-trap`
 - **Kind:** `course_concept`
 - **Source:** `raw-material/readings/curated-studies-and-readings.md`
-- **SHA-256:** `5c6e9385540fdedd5e802b1af8266af8239d5a5e079f42e29fb56a004993d7fc`
+- **SHA-256:** `985d7a85f5d6bff0b5f45ee40e0f42517fef3a702f893fc13c172aebf7f83570`
 - **Inspection scope:** `selected_sections_read`
 
 ## 5-Rung Why-Ladder

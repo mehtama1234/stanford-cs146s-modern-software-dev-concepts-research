@@ -4,7 +4,7 @@
   "kind": "course_concept",
   "provenance": {
     "source": "raw-material/syllabus/cs146s-syllabus-2025-2026.json",
-    "sha256": "ec090946609b0712af021874945dc71f841e755cc71cb53e986fec184dfb7667",
+    "sha256": "343373d9257850dde73d54db2e1a1d3a5ab60020271cc6461b69f9cbc392d829",
     "inspection_scope": "selected_sections_read"
   },
   "review_status": "draft_awaiting_meaning_review",

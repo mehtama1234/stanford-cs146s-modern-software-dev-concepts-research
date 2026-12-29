@@ -7,7 +7,7 @@
 - **Packet ID:** `course_concept:deterministic-hooks-and-harness-boundaries`
 - **Kind:** `course_concept`
 - **Source:** `raw-material/syllabus/cs146s-syllabus-2025-2026.json`
-- **SHA-256:** `ec090946609b0712af021874945dc71f841e755cc71cb53e986fec184dfb7667`
+- **SHA-256:** `343373d9257850dde73d54db2e1a1d3a5ab60020271cc6461b69f9cbc392d829`
 - **Inspection scope:** `selected_sections_read`
 
 ## 5-Rung Why-Ladder
