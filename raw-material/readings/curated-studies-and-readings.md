@@ -39,3 +39,21 @@ This file pins the primary empirical studies, essays, and practitioner talks sur
 - **Stanford CS329A (Self-Improving AI Agents):** Test-time compute scaling, verifier selection gaps, self-play/RLVR, and iterative self-improvement of the *agent itself*.
 - **Stanford CS329Z (Diyi Yang — Engineering AI Agents):** System design and evaluation of AI agents.
 - **CMU 11-768 (Graham Neubig & Daniel Fried — AI Agents):** Publicly recorded lectures covering agent architectures, tool use, and evaluation benchmarks.
+
+## 8. Official Fall 2026 Syllabus Readings & Public Transcripts (`themodernsoftware.dev`)
+- **Public Lecture Transcripts (SHA-256 pinned under `raw-material/transcripts/`):**
+  - `9-24-26-transcript.txt` (Week 1 Thu — System prompts & coding agent design)
+  - `9-29-26-transcript.txt` (Week 2 Tue — Advanced prompting, RePPIT, spec-driven development)
+  - `10-1-26-transcript.txt` (Week 2 Thu — Full introduction to MCP and tool-calling)
+- **Key Fall 2026 Readings by Week:**
+  - **Week 1:** *Building a Coding Agent*, *Lessons from Building Claude Code* (`@trq212`), *Dive into Claude Code* (`arXiv:2604.14228`).
+  - **Week 2:** *The Context Tax: When to Compact* (LangWatch), *OpenSpec*, *Superpowers* (`obra/superpowers`), *Enterprise MCP* (Cloudflare).
+  - **Week 3 (Guest: Lee Robinson, SpaceX):** *pstack* (Cursor), *Matt Pocock's Skills*, *browse.sh*.
+  - **Week 4 (Guest: Boris Cherny, Anthropic):** *I Still Prefer MCP Over Skills*, *AGENTS.md* (Factory Docs), *Steering Claude Code*, *Writing a Good CLAUDE.md*.
+  - **Week 5 (Guest: Eno Reyes, Factory):** *Making Codebases Agent Ready*, *Making Ergonomic Repositories* (`@trybasis`).
+  - **Week 6 (Guest: Silas Alberti, Cognition):** *Layered Code Review and Risk-Based Human Oversight*, *Coordinating Specialist Review Agents at Scale* (Cloudflare), *Beyond the Diff* (Greptile).
+  - **Week 7 (Guest: Isaac Evans, Semgrep):** SAST/SCA, prompt injection, agent-assisted triage & remediation.
+  - **Week 8 (Guest: Rajesh Bhatia, Cloudflare):** *Spotify: From Migration Scripts to Agent Fleets*, *Stripe: Minions*, *Ramp: Giving Agents the Tools to Prove Their Work*, *LangChain: Open SWE*.
+  - **Week 9 (Guest: Michele Catasta, Replit):** *Warp Factory Example (02-sdlc-issue-to-pr)*, *The Software Factory*, *OpenInspect*, *WarpBench*.
+  - **Week 10:** *SlopCodeBench*, *Does AI Spending Translate to Faster Shipping?*, *Steps of AI Adoption*, *Uber Engineering: Managing AI Coding Costs*.
+
