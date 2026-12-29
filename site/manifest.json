@@ -1,5 +1,5 @@
 {
-  "file_count": 114,
+  "file_count": 117,
   "files": {
     "deck.html": "96518adbfa9091e58e6aeb21cde0519bb1930e32b51f78bfe104904151ec6bde",
     "earlier-index.html": "db86f9d8dfb146d4af4a26c117b70a50861f0364c5e2f987ef9a21b138f8a084",
@@ -82,10 +82,13 @@
     "packets/human-on-the-loop-software-factories.html": "d4301999cbfbb237c77baec6bd235ed045480375368478c0f5f9e040bdbb5eab",
     "packets/large-scale-legacy-migration-codebase-indexing.html": "fbe7aaac3a9cf2a38cdd2b4431ea0c28d0591f726c168b4c35116f99b0f9998b",
     "packets/loop-engineering-feedback-cages.html": "6d6b243b40d64f772277becfefa265e5bdda49dbee0b74c77df2b04abfcf82fa",
+    "packets/mcp-code-mode-and-outcome-tools.html": "7ae4ee2a2ab5d7258d300cb944d2ce0b9e036eba4bdbc3fbd54913cadc6e357a",
     "packets/mcp-tool-ergonomics-and-oauth.html": "8df49a94bbf4b7170c7ca03337c5af6efd47a3961a005edbaf54337bb7cd1ab9",
+    "packets/minimalist-harness-and-system-prompt-shrinkage.html": "e9ca7407df0d0f0ac899de916ff29f28dfa0ec17d9422bc016b25b8b99b1ec82",
     "packets/post-deployment-ai-sre-self-healing-ops.html": "ebc67dbe49b09857a92bd21250b9d4672d742a21e1b13c5bd232f92821f82e82",
     "packets/repo-context-files-signal-vs-noise.html": "b4d3064650a2d85648af81060ebadde2d39998c62def52f286eaee4f7375781e",
     "packets/sandboxed-background-agents-issue-to-pr.html": "f38d3a84f0cb28f8e8b6aa6bdc45d572978e2ec7211ae10408794a32fc6c21d1",
+    "packets/smart-tokens-compaction-and-context-clearing.html": "d12737f1593a0f0a49b896190210b104f198407ed8f9ac597610199caeec2dba",
     "packets/spec-driven-development-reppit.html": "d458eda1aa2933894a86ae5993e420b08cc2d0ddc2dd1b7adc6a28cab8d4de16",
     "packets/understanding-bottleneck-explain-diff.html": "980a87b5611ef792eacd38f0cb55b939cc6d05c9218fdc4dbd2476b45ed0440a",
     "reader.css": "90153213118f75bf40e16d340bbaa617d49bdb897ccb3568fc4bd3dc7ba6baf5",

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCP Code Mode (Search + Execute) &amp; Outcome-Oriented Tools — Stanford CS146S First-Principles Research</title>
+<link rel="stylesheet" href="../kit/palette.css">
+<style id="s2s-house-kit">
+@font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 400; font-display: swap; src: url('../guide/fonts/fraunces-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Fraunces'; font-style: italic; font-weight: 400; font-display: swap; src: url('../guide/fonts/fraunces-latin-400-italic.woff2') format('woff2'); }
+@font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 400; font-display: swap; src: url('../guide/fonts/inter-tight-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 500 600; font-display: swap; src: url('../guide/fonts/inter-tight-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url('../guide/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 500 600; font-display: swap; src: url('../guide/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2'); }
+:root {
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Inter Tight', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --bg: #f4ede1;
+  --surface: #fbf8f2;
+  --sand: #ece4d5;
+  --line: #dccfba;
+  --ink: #211a16;
+  --muted: #54493f;
+  --control: #8f7d69;
+  --espresso: #3a2e26;
+  --peach: #e3b98f;
+  --rust: #9b4019;
+}
+</style>
+<link rel="stylesheet" href="../reader.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="../index.html">CS146S · Signal Desk</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html" class="">Start</a><a href="../themes.html" class="active">Themes</a><a href="../survey.html" class="">2025→2026 Survey</a><a href="../labs.html" class="">Verified Experiments</a>
+      <button type="button" class="theme-btn" data-toggle-theme>Theme</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+
+<div class="kicker">Draft Explanation · waiting_or_movement · claims_allowed: false</div>
+<h1>MCP Code Mode (Search + Execute) &amp; Outcome-Oriented Tools</h1>
+<div class="callout"><strong>Everyday Puzzle:</strong> When an agent connects to dozens of company apps, how can it use hundreds of actions without drowning in giant tool menus?<br><br>
+<strong>Layer 1 Plain Answer:</strong> Loading every button from every app into one giant menu fills the agent&#x27;s head before work begins. Instead, give it goal-shaped actions or just two buttons: search and run. It searches for the few actions it needs, then runs one short script to finish in fewer trips.<br><br>
+<strong>Answer-Changing Condition:</strong> If your agent only talks to one tiny service with three simple actions, adding a search-and-run code gateway adds extra moving parts without saving meaningful space.</div>
+<h2>5-Rung Why-Ladder</h2>
+<ol>
+  <li><strong>What changed:</strong> Modern MCP design replaces naive 1-to-1 REST-to-tool wrappers (which dumped 120-150 granular tools per server and ~9,300 lines of schemas into a 10,000-line trace) with two patterns: outcome-oriented tool consolidation (strict Pydantic types + specific error classes) and &#x27;code mode&#x27;, a meta-MCP server exposing only two tools—search and execute—that discovers relevant tools on demand and runs generated deterministic code inside a sandboxed VM.</li>
+  <li><strong>Why it helps:</strong> Consolidating three chained lookup-and-pay calls into one outcome tool eliminates multi-turn round trips and argument mismatches, while code mode keeps the full multi-server tool catalog out of the model&#x27;s context window and lets deterministic VM code chain cross-service calls—cutting tool-definition text piece overhead by over 90%.</li>
+  <li><strong>Why that matters (waiting_or_movement):</strong> It removes the waiting-or-movement and information limits simultaneously: instead of paying to ship hundreds of unused JSON schemas across the wire on every turn and waiting on serial LLM round trips for trivial glue steps, the agent fetches only matching schemas and executes the multi-step glue in one deterministic pass.</li>
+  <li><strong>Simple picture:</strong> Instead of carrying the entire hardware store catalog in your backpack on every errand, you carry a pocket search card to look up the two parts you need and a single work order that assembles them in one trip.</li>
+  <li><strong>Disproof test:</strong> If exposing 150 raw 1-to-1 REST endpoints directly in an agent&#x27;s context window achieved equal task accuracy, latency, and text piece cost as a two-tool search-and-execute code-mode gateway across five connected services, code mode would provide no net benefit.</li>
+</ol>
+<h2>Layer 2 — Analogy, Break Point &amp; Transfer Puzzle</h2>
+<p><strong>Familiar situation:</strong> Think of a librarian who hands you an index terminal to locate three exact books rather than wheeling all ten thousand library shelves into your study room.</p>
+<p><strong>What the analogy does not preserve:</strong> A library index only finds books for you to read, whereas code mode also generates and runs a sandboxed script that chains multiple remote services together in one pass.</p>
+<p><strong>Transfer puzzle:</strong> An internal engineering assistant connects to Jira, GitHub, Slack, PagerDuty, and Google Drive, loading 210 individual API tools into every chat turn. Users complain that simple cross-app tasks take 8 slow turns and frequently fail with wrong argument types. How should the platform team redesign the MCP layer?</p>
+<details><summary>Show Transfer Rubric</summary>
+  <ul>
+    <li><strong>Strong:</strong> Replaces the 210 always-loaded endpoints with a code-mode meta-MCP layer (search + execute in a sandboxed VM) or consolidated outcome tools with strict typed schemas and specific custom error types.</li>
+    <li><strong>Partial:</strong> Suggests hiding some tools behind search, but keeps loose untyped kwargs or still forces the model to orchestrate every single API hop in separate chat turns.</li>
+    <li><strong>Misconception:</strong> Assumes every REST endpoint in Jira, GitHub, and Drive must be mapped 1-to-1 to an always-loaded MCP tool so the model has full coverage.</li>
+  </ul>
+</details>
+<h2>Layer 3 — Precise Terms &amp; Pinned Provenance</h2>
+<ul><li><strong>MCP Code Mode (Search + Execute)</strong>: A meta-MCP pattern exposing only two tools—search to locate relevant tool definitions and execute to run dynamically generated code in a VM—reported to cut text piece usage by over 90%.</li><li><strong>Outcome-Oriented Tool Consolidation</strong>: Wrapping multi-step API plumbing (e.g., user ID -&gt; email -&gt; account -&gt; payment) into a single semantic tool with strict Pydantic types and specific exception classes.</li><li><strong>M x N to M + N Protocol Collapse</strong>: Standardizing client-server tool interfaces over JSON (stdio or HTTP) so each host and service implements MCP once instead of building pairwise custom connectors.</li></ul>
+<p><strong>Source:</strong> <code>raw-material/transcripts/10-1-26-transcript.txt</code> · SHA-256: <code>2d9e7eda8f8e8659…</code> · Scope: <code>complete_source_read</code></p>
+<ul><li>10-1-26-transcript.txt lines 43-59 &amp; 103-131: MCP collapses M x N connectors to M + N, but naive 1-to-1 wrappers (e.g., GitHub&#x27;s 120-150 tools vs. Cursor&#x27;s early 88-tool limit) inflated a live trace to ~10,000 JSONL lines for ~600-700 lines of conversation.</li><li>10-1-26-transcript.txt lines 139-158: Option 1 designs tools around outcomes (1 payment call vs. 3 granular lookups), uses strict Pydantic/type annotations instead of *args/**kwargs, and raises specific custom exceptions.</li><li>10-1-26-transcript.txt lines 191-220: Option 2 (&#x27;code mode&#x27;) puts a meta-MCP server exposing only search and execute in front of arbitrary servers, dynamically generating VM-executed code for &gt;90% text piece reduction.</li></ul>
+<p><strong>Evidence boundaries:</strong> Captures Mihail Eric&#x27;s Week 2 Thursday lecture on MCP architecture, live trace measurements, and code-mode mechanics; the &#x27;&gt;90% text piece reduction&#x27; figure is cited from studies referenced in lecture rather than benchmarked in this repo&#x27;s labs.</p>
+
+</main>
+<footer class="wrap footer">
+  Stanford CS146S: The Modern Software Developer (Fall 2026 + Fall 2025 delta) · Source-pinned plain-language explanations (`claims_allowed: false` until human Meaning Review).
+</footer>
+<script src="../theme.js"></script>
+</body>
+</html>

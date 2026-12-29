@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minimalist Harnesses, System Prompt Shrinkage &amp; Flat-File Memory — Stanford CS146S First-Principles Research</title>
+<link rel="stylesheet" href="../kit/palette.css">
+<style id="s2s-house-kit">
+@font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 400; font-display: swap; src: url('../guide/fonts/fraunces-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Fraunces'; font-style: italic; font-weight: 400; font-display: swap; src: url('../guide/fonts/fraunces-latin-400-italic.woff2') format('woff2'); }
+@font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 400; font-display: swap; src: url('../guide/fonts/inter-tight-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 500 600; font-display: swap; src: url('../guide/fonts/inter-tight-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url('../guide/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 500 600; font-display: swap; src: url('../guide/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2'); }
+:root {
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Inter Tight', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --bg: #f4ede1;
+  --surface: #fbf8f2;
+  --sand: #ece4d5;
+  --line: #dccfba;
+  --ink: #211a16;
+  --muted: #54493f;
+  --control: #8f7d69;
+  --espresso: #3a2e26;
+  --peach: #e3b98f;
+  --rust: #9b4019;
+}
+</style>
+<link rel="stylesheet" href="../reader.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="../index.html">CS146S · Signal Desk</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html" class="">Start</a><a href="../themes.html" class="active">Themes</a><a href="../survey.html" class="">2025→2026 Survey</a><a href="../labs.html" class="">Verified Experiments</a>
+      <button type="button" class="theme-btn" data-toggle-theme>Theme</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+
+<div class="kicker">Draft Explanation · information · claims_allowed: false</div>
+<h1>Minimalist Harnesses, System Prompt Shrinkage &amp; Flat-File Memory</h1>
+<div class="callout"><strong>Everyday Puzzle:</strong> Why are modern coding agent builders cutting their hidden instruction files and tool lists shorter instead of packing in more rules?<br><br>
+<strong>Layer 1 Plain Answer:</strong> Every hidden rule and tool card sits on the helper&#x27;s desk on every single turn. When a thick stack of rules fills the desk before you even speak, there is less space left for your real problem. Keeping only a few general tools and short flat notes leaves room to think.<br><br>
+<strong>Answer-Changing Condition:</strong> If an older or smaller model truly does not know basic shell or version-control steps from training, cutting those explicit rules out of the prompt will cause basic command failures.</div>
+<h2>5-Rung Why-Ladder</h2>
+<ol>
+  <li><strong>What changed:</strong> Production coding harnesses like Claude Code (Opus 5.5) shrunk their system prompt from 200-250 lines down to roughly 50-80 lines, consolidated around ~40 native tools anchored by general primitives like Bash and SQL instead of 110+ narrow API wrappers, and store project-level implicit memory in flat text files rather than heavy RAG or GraphRAG pipelines.</li>
+  <li><strong>Why it helps:</strong> Every hidden system instruction and tool schema is re-sent in every request before the user&#x27;s first word; trimming boilerplate the model already learned during training frees working space for actual code, avoids overconstraining the model onto rigid scripts, and lets flat-file reads match retrieval benchmarks without extra indexing layers.</li>
+  <li><strong>Why that matters (information):</strong> It relieves the information limit inside the fixed working window: bloated standing instructions and 100+ narrow tool schemas push the model into the dumb zone where irrelevant text pieces drown out the real task.</li>
+  <li><strong>Simple picture:</strong> A mechanic clears a workbench covered in a hundred single-purpose gadgets and a thick rulebook, leaving only a sturdy wrench set, a clean notepad, and the broken engine part right in front of them.</li>
+  <li><strong>Disproof test:</strong> If adding 150 lines of boilerplate Git rules and 110 granular tool definitions to a coding agent harness matched or beat a 50-line prompt with 5 general CLI tools on multi-file coding tasks at equal text piece cost, minimalist harness design would be unnecessary.</li>
+</ol>
+<h2>Layer 2 — Analogy, Break Point &amp; Transfer Puzzle</h2>
+<p><strong>Familiar situation:</strong> Consider a short kitchen prep card posted above a seasoned chef&#x27;s station that lists only tonight&#x27;s specials instead of a fifty-page manual explaining how to boil water.</p>
+<p><strong>What the analogy does not preserve:</strong> A human chef can ignore a poster on the wall without losing mental space, whereas an agent re-reads every standing instruction and tool card into its active window on every turn.</p>
+<p><strong>Transfer puzzle:</strong> A support team builds an agent with a 300-line policy prompt, 95 narrow CRM tools, and a custom graph database for customer history. After upgrading to a newer frontier model, accuracy drops and answers miss obvious details from the customer&#x27;s latest message. What should the team simplify first?</p>
+<details><summary>Show Transfer Rubric</summary>
+  <ul>
+    <li><strong>Strong:</strong> Trims rules the upgraded model already follows by default, consolidates the 95 narrow CRM tools into a few general query/action primitives, and tests flat-file notes against the graph index on real tickets.</li>
+    <li><strong>Partial:</strong> Suggests shortening the prompt or removing a few tools, but leaves the 95-tool catalog or unbenchmarked retrieval layer intact.</li>
+    <li><strong>Misconception:</strong> Assumes adding even more explicit instructions and edge-case warnings to the system prompt will force the model to pay closer attention.</li>
+  </ul>
+</details>
+<h2>Layer 3 — Precise Terms &amp; Pinned Provenance</h2>
+<ul><li><strong>System Prompt Shrinkage</strong>: Cutting standing harness instructions (e.g., 200-250 lines down to ~50-80 lines in Claude Code with Opus 5.5) as frontier models internalize routine workflows in their weights.</li><li><strong>Swiss Army Knife Tools</strong>: General, expressive primitives like Bash and SQL that replace dozens of narrow single-endpoint wrappers without bloating the active tool list.</li><li><strong>Flat-File Implicit Memory</strong>: Storing learned project-level notes as plain text files on disk that the agent reads directly instead of maintaining a separate vector or graph retrieval stack.</li></ul>
+<p><strong>Source:</strong> <code>raw-material/transcripts/9-24-26-transcript.txt</code> · SHA-256: <code>c19a165345967e26…</code> · Scope: <code>complete_source_read</code></p>
+<ul><li>9-24-26-transcript.txt lines 188-196: Roughly 40 native tools in Claude Code vs. ~110 tools in early GitHub MCP servers; industry trend toward fewer Swiss Army knife tools like Bash and SQL.</li><li>9-24-26-transcript.txt lines 212-234: Opus 5.5 system prompt shrunk from ~200-250 lines to ~50-80 lines (including an ~8% cut the prior month) to reduce hidden text piece overhead and avoid overconstraining the model.</li><li>9-24-26-transcript.txt lines 253-265: Project-level implicit memory stored as flat files; Mihail notes benchmarks and his own production sales agent favor flat files over RAG/GraphRAG complexity.</li></ul>
+<p><strong>Evidence boundaries:</strong> Captures Mihail Eric&#x27;s live Week 1 Thursday lecture dissection of a Claude Code (Opus 5.5) trace and industry observations; exact internal Anthropic prompt-pruning benchmarks are not published in the transcript.</p>
+
+</main>
+<footer class="wrap footer">
+  Stanford CS146S: The Modern Software Developer (Fall 2026 + Fall 2025 delta) · Source-pinned plain-language explanations (`claims_allowed: false` until human Meaning Review).
+</footer>
+<script src="../theme.js"></script>
+</body>
+</html>
