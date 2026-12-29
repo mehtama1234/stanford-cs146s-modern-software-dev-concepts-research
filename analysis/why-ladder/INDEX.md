@@ -1,12 +1,12 @@
 # Why-Ladder & MML First-Principles Briefs
 
-- **Total briefs:** 24
-- **Review status:** `draft_awaiting_meaning_review` (24)
-- **Fundamental limits:** `information` (8), `waiting_or_movement` (4), `feedback_or_delay` (4), `boundary_constraint` (4), `incentive_or_proxy_gap` (4)
+- **Total briefs:** 25
+- **Review status:** `draft_awaiting_meaning_review` (25)
+- **Fundamental limits:** `information` (8), `incentive_or_proxy_gap` (5), `waiting_or_movement` (4), `feedback_or_delay` (4), `boundary_constraint` (4)
 
 > Draft briefs remain `draft_awaiting_meaning_review` (`claims_allowed: false`) until a human runs `python3 scripts/why_ladder.py review <packet.json> --decision accept`.
 
-## Flagship (24)
+## Flagship (25)
 
 | Topic | Brief | Fundamental Limit | Source | Status |
 |---|---|---|---|---|
@@ -28,6 +28,7 @@
 | MCP Code Mode (Search + Execute) & Outcome-Oriented Tools | [mcp-code-mode-and-outcome-tools.md](mcp-code-mode-and-outcome-tools.md) | `waiting_or_movement` | `raw-material/transcripts/10-1-26-transcript.txt` | `draft_awaiting_meaning_review` |
 | MCP Tool Ergonomics, Structured Errors & OAuth Lifecycles | [mcp-tool-ergonomics-and-oauth.md](mcp-tool-ergonomics-and-oauth.md) | `information` | `raw-material/assignments/fall2026/week2/assignment.md` | `draft_awaiting_meaning_review` |
 | Minimalist Harnesses, System Prompt Shrinkage & Flat-File Memory | [minimalist-harness-and-system-prompt-shrinkage.md](minimalist-harness-and-system-prompt-shrinkage.md) | `information` | `raw-material/transcripts/9-24-26-transcript.txt` | `draft_awaiting_meaning_review` |
+| Multi-Agent Loop Guardrails, Mutation Gates & Breaking Approval Cascades | [multi-agent-loop-guardrails-and-approval-cascades.md](multi-agent-loop-guardrails-and-approval-cascades.md) | `incentive_or_proxy_gap` | `raw-material/readings/google-cloud-2026-designing-better-loops.md` | `draft_awaiting_meaning_review` |
 | Post-Deployment AI SRE, Observability & Bounded Incident Remediation | [post-deployment-ai-sre-self-healing-ops.md](post-deployment-ai-sre-self-healing-ops.md) | `feedback_or_delay` | `raw-material/readings/end-to-end-sdlc-multi-lens-survey.md` | `draft_awaiting_meaning_review` |
 | AGENTS.md & CLAUDE.md: High-Signal Repo Context vs. Padding | [repo-context-files-signal-vs-noise.md](repo-context-files-signal-vs-noise.md) | `information` | `raw-material/assignments/fall2026/week4/assignment.md` | `draft_awaiting_meaning_review` |
 | Sandboxed Background Agents & Issue-to-PR Workspaces | [sandboxed-background-agents-issue-to-pr.md](sandboxed-background-agents-issue-to-pr.md) | `waiting_or_movement` | `raw-material/readings/curated-studies-and-readings.md` | `draft_awaiting_meaning_review` |
