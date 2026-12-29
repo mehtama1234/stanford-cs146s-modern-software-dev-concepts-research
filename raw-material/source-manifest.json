@@ -2,8 +2,8 @@
   "course": "Stanford CS146S: The Modern Software Developer",
   "site_url": "https://themodernsoftware.dev/",
   "assignments_repo": "https://github.com/mihail911/modern-software-dev-assignments",
-  "harvested_at_utc": "2026-12-29T06:42:38.057642+00:00",
-  "total_pinned_files": 47,
+  "harvested_at_utc": "2026-12-29T07:27:09.120903+00:00",
+  "total_pinned_files": 48,
   "files": [
     {
       "local_path": "raw-material/assignments/fall2026/README.md",
@@ -456,6 +456,13 @@
       "sha256": "e67c2737edc068bd2ce790845b512accf9472502bdf898de3f5f2c54346d7fb5",
       "bytes": 7223,
       "inspection_scope": "selected_sections_read"
+    },
+    {
+      "local_path": "raw-material/readings/google-cloud-2026-designing-better-loops.md",
+      "source_url": "https://cloud.google.com/blog/topics/developers-practitioners/designing-better-loops-how-to-build-reliable-guardrails-for-multi-agent-coding",
+      "sha256": "f0b401ca8e657b03dbd72ee51891cc80b86cfc070537cc3ccb58effb22667fdc",
+      "bytes": 5565,
+      "inspection_scope": "complete_source_read"
     }
   ]
 }

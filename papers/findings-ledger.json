@@ -19,7 +19,10 @@
       "source_sha256": "690229137e566f4bd81ee591c71711ca6a965a089a2a5eb518d6a030d47e0ff8",
       "linked_mml_slug": "01-agent-harness-trace-and-tools",
       "linked_lab_id": "lab01_agent_harness_trace_and_tools",
-      "unlocks_products": ["D-PinGate", "A-AuthorityFabric"]
+      "unlocks_products": [
+        "D-PinGate",
+        "A-AuthorityFabric"
+      ]
     },
     {
       "paper_id": "cs146s-2026-w2-fastmcp-oauth-ergonomics",
@@ -36,7 +39,9 @@
       "source_sha256": "ea590fa307a23f2768067f3bb594432ecb07e14ab9093488fcc4873df2d69651",
       "linked_mml_slug": "01-agent-harness-trace-and-tools",
       "linked_lab_id": "lab01_agent_harness_trace_and_tools",
-      "unlocks_products": ["D-PinGate"]
+      "unlocks_products": [
+        "D-PinGate"
+      ]
     },
     {
       "paper_id": "agentskills-2026-progressive-disclosure",
@@ -53,7 +58,10 @@
       "source_sha256": "2e942e8a4a915fbb956fadf691215d6ab57e0f141992cec72836dce63aec02b7",
       "linked_mml_slug": "02-skills-hooks-and-progressive-disclosure",
       "linked_lab_id": "lab02_skills_hooks_and_progressive_disclosure",
-      "unlocks_products": ["A-AuthorityFabric", "D-PinGate"]
+      "unlocks_products": [
+        "A-AuthorityFabric",
+        "D-PinGate"
+      ]
     },
     {
       "paper_id": "cherny-2026-deterministic-hooks-context-bar",
@@ -70,7 +78,10 @@
       "source_sha256": "f807f34e31c0e58b9d77bd2409be8774108e8847dd2c7c246eb985cae057cc99",
       "linked_mml_slug": "02-skills-hooks-and-progressive-disclosure",
       "linked_lab_id": "lab02_skills_hooks_and_progressive_disclosure",
-      "unlocks_products": ["A-AuthorityFabric", "D-PinGate"]
+      "unlocks_products": [
+        "A-AuthorityFabric",
+        "D-PinGate"
+      ]
     },
     {
       "paper_id": "factory-2026-eight-pillar-agent-readiness",
@@ -87,7 +98,10 @@
       "source_sha256": "28ffeae940d00a12fa534e51169dcdf17d45f627b70d8b6201c6102b6d37df0f",
       "linked_mml_slug": "04-agent-ready-repos-and-loop-engineering",
       "linked_lab_id": "lab04_agent_ready_repos_and_loop_engineering",
-      "unlocks_products": ["A-AuthorityFabric", "B-CageRunner"]
+      "unlocks_products": [
+        "A-AuthorityFabric",
+        "B-CageRunner"
+      ]
     },
     {
       "paper_id": "switchyard-2026-adr0009-authority-conflict",
@@ -104,7 +118,9 @@
       "source_sha256": "4039e755dafdd8c5f6f71b31854ea334bcec4cce1f0128dc3918cb4c18fa91e5",
       "linked_mml_slug": "03-context-engineering-specs-and-authority-maps",
       "linked_lab_id": "lab03_context_engineering_specs_and_authority_maps",
-      "unlocks_products": ["A-AuthorityFabric"]
+      "unlocks_products": [
+        "A-AuthorityFabric"
+      ]
     },
     {
       "paper_id": "switchyard-2026-deterministic-ops-harness",
@@ -121,7 +137,9 @@
       "source_sha256": "f8ac96ecc987c543d89f92302c83f02248861258daca2b7185ee9212e6cc154b",
       "linked_mml_slug": "04-agent-ready-repos-and-loop-engineering",
       "linked_lab_id": "lab04_agent_ready_repos_and_loop_engineering",
-      "unlocks_products": ["B-CageRunner"]
+      "unlocks_products": [
+        "B-CageRunner"
+      ]
     },
     {
       "paper_id": "semgrep-2025-ai-security-fp-study",
@@ -135,10 +153,12 @@
       "measured_delta": "Raw LLM scanners exhibited 82%-86% false-positive rates and non-deterministic findings across identical commits, driving alert fatigue.",
       "where_it_breaks": "Pure deterministic SAST misses novel business-logic flaws, so production security requires hybrid SAST/SCA pre-filtering plus targeted adversarial LLM triage.",
       "source_path": "raw-material/readings/curated-studies-and-readings.md",
-      "source_sha256": "5c6e9385540fdedd5e802b1af8266af8239d5a5e079f42e29fb56a004993d7fc",
+      "source_sha256": "985d7a85f5d6bff0b5f45ee40e0f42517fef3a702f893fc13c172aebf7f83570",
       "linked_mml_slug": "05-security-review-and-understanding-bottleneck",
       "linked_lab_id": "lab05_security_review_and_understanding_bottleneck",
-      "unlocks_products": ["C-ExplainGate"]
+      "unlocks_products": [
+        "C-ExplainGate"
+      ]
     },
     {
       "paper_id": "faros-litt-2025-review-understanding-bottleneck",
@@ -152,10 +172,12 @@
       "measured_delta": "Faros telemetry showed +98% merged PRs accompanied by +91% PR review time; Lab 05 shows 2x volume + 85% FP scanner saturates review load at 150.9% while SAST + scoped diffs restore 67.6%.",
       "where_it_breaks": "AI-generated explanations can themselves omit subtle bugs if not anchored to executable tests and verified invariant diffs.",
       "source_path": "raw-material/readings/curated-studies-and-readings.md",
-      "source_sha256": "5c6e9385540fdedd5e802b1af8266af8239d5a5e079f42e29fb56a004993d7fc",
+      "source_sha256": "985d7a85f5d6bff0b5f45ee40e0f42517fef3a702f893fc13c172aebf7f83570",
       "linked_mml_slug": "05-security-review-and-understanding-bottleneck",
       "linked_lab_id": "lab05_security_review_and_understanding_bottleneck",
-      "unlocks_products": ["C-ExplainGate"]
+      "unlocks_products": [
+        "C-ExplainGate"
+      ]
     },
     {
       "paper_id": "cs146s-2026-software-factories-syllabus-shift",
@@ -169,10 +191,13 @@
       "measured_delta": "Lab 06 shows 10 parallel agents jump from 16.8% maintainer merge rate (shared env + vague specs) to 78.2% with ephemeral sandboxes + pre-aligned specs (+61.4 pp).",
       "where_it_breaks": "Background parallelism amplifies rework whenever ticket specs are ambiguous or repository test suites are slow/flaky.",
       "source_path": "raw-material/syllabus/cs146s-syllabus-2025-2026.json",
-      "source_sha256": "ec090946609b0712af021874945dc71f841e755cc71cb53e986fec184dfb7667",
+      "source_sha256": "343373d9257850dde73d54db2e1a1d3a5ab60020271cc6461b69f9cbc392d829",
       "linked_mml_slug": "06-background-agents-and-software-factories",
       "linked_lab_id": "lab06_background_agents_and_software_factories",
-      "unlocks_products": ["B-CageRunner", "D-PinGate"]
+      "unlocks_products": [
+        "B-CageRunner",
+        "D-PinGate"
+      ]
     },
     {
       "paper_id": "swebench-2026-contamination-pro-v2-metr",
@@ -189,7 +214,9 @@
       "source_sha256": "e67c2737edc068bd2ce790845b512accf9472502bdf898de3f5f2c54346d7fb5",
       "linked_mml_slug": "07-eval-contamination-and-formal-vericoding",
       "linked_lab_id": "lab07_eval_contamination_and_formal_vericoding",
-      "unlocks_products": ["B-CageRunner"]
+      "unlocks_products": [
+        "B-CageRunner"
+      ]
     },
     {
       "paper_id": "vericoding-2026-dafny-veribench-verina-atlas",
@@ -206,7 +233,9 @@
       "source_sha256": "e67c2737edc068bd2ce790845b512accf9472502bdf898de3f5f2c54346d7fb5",
       "linked_mml_slug": "07-eval-contamination-and-formal-vericoding",
       "linked_lab_id": "lab07_eval_contamination_and_formal_vericoding",
-      "unlocks_products": ["B-CageRunner"]
+      "unlocks_products": [
+        "B-CageRunner"
+      ]
     },
     {
       "paper_id": "google-fse-2025-hybrid-ast-llm-migrations",
@@ -223,7 +252,10 @@
       "source_sha256": "e67c2737edc068bd2ce790845b512accf9472502bdf898de3f5f2c54346d7fb5",
       "linked_mml_slug": "08-migrations-ai-sre-cache-and-supply-chain-security",
       "linked_lab_id": "lab08_migrations_ai_sre_cache_and_supply_chain_security",
-      "unlocks_products": ["B-CageRunner", "A-AuthorityFabric"]
+      "unlocks_products": [
+        "B-CageRunner",
+        "A-AuthorityFabric"
+      ]
     },
     {
       "paper_id": "aiopslab-itbench-2025-post-alert-ai-sre",
@@ -240,7 +272,10 @@
       "source_sha256": "e67c2737edc068bd2ce790845b512accf9472502bdf898de3f5f2c54346d7fb5",
       "linked_mml_slug": "08-migrations-ai-sre-cache-and-supply-chain-security",
       "linked_lab_id": "lab08_migrations_ai_sre_cache_and_supply_chain_security",
-      "unlocks_products": ["D-PinGate", "B-CageRunner"]
+      "unlocks_products": [
+        "D-PinGate",
+        "B-CageRunner"
+      ]
     },
     {
       "paper_id": "kv-cache-2026-quadratic-agent-economics",
@@ -257,7 +292,10 @@
       "source_sha256": "e67c2737edc068bd2ce790845b512accf9472502bdf898de3f5f2c54346d7fb5",
       "linked_mml_slug": "08-migrations-ai-sre-cache-and-supply-chain-security",
       "linked_lab_id": "lab08_migrations_ai_sre_cache_and_supply_chain_security",
-      "unlocks_products": ["A-AuthorityFabric", "D-PinGate"]
+      "unlocks_products": [
+        "A-AuthorityFabric",
+        "D-PinGate"
+      ]
     },
     {
       "paper_id": "owasp-mcp03-2025-supply-chain-security",
@@ -274,7 +312,109 @@
       "source_sha256": "e67c2737edc068bd2ce790845b512accf9472502bdf898de3f5f2c54346d7fb5",
       "linked_mml_slug": "08-migrations-ai-sre-cache-and-supply-chain-security",
       "linked_lab_id": "lab08_migrations_ai_sre_cache_and_supply_chain_security",
-      "unlocks_products": ["D-PinGate"]
+      "unlocks_products": [
+        "D-PinGate"
+      ]
+    },
+    {
+      "paper_id": "google-cloud-2026-designing-better-loops",
+      "title": "Google Cloud (Dec 2026): Designing Better Loops — Reliable Guardrails for Multi-Agent Coding",
+      "year": 2026,
+      "institution_type": "industrial_lab",
+      "theme": "Loop Engineering & Multi-Agent Review",
+      "subtheme": "Mutation Gates, Asymmetric Approval Cascades & Swarms on Rails",
+      "fundamental_limit": "incentive_or_proxy_gap",
+      "what_changed": "Across 1,300+ graded coding runs and 90 FlowBench-100 security simulations (18,000 decisions), replaced self-written tests, prompt checklists, same-family reviewers, and 20-worker identical swarms with 1 Tech Lead + 3-4 specialized roles in ephemeral containers, cross-family low-agreeableness Sentinel review, hidden answer keys + CI mutation-repair + Zero-Mock/Ratchet merge gates, AST outlines, Jujutsu snapshots, and 3-tier disk memory.",
+      "measured_delta": "Self-passing runs failed hidden keys 27/37 times (~86% surviving mutants; 8x checklist overclaim); same-family Officer 2 passed 87%-100% of missed attacks. Sentinel persona cut rubber-stamping 72% and missed attacks >50%; Gemini 3.8 + Claude Opus 5 hit 85% hands-off resolution; CI mutation cut weak-test gaps 14%; 4 controls reached 12/12 planted faults & 255/255 hidden checks vs. 0/12 for 20 identical workers.",
+      "where_it_breaks": "Evaluated on self-contained Python repos and FlowBench-100; multi-language production repos, full 18-job SWE-bench replication, subtle spec rewording, and sandboxing the host-side Inspector remain open.",
+      "source_path": "raw-material/readings/google-cloud-2026-designing-better-loops.md",
+      "source_sha256": "f0b401ca8e657b03dbd72ee51891cc80b86cfc070537cc3ccb58effb22667fdc",
+      "linked_mml_slug": "04-agent-ready-repos-and-loop-engineering",
+      "linked_lab_id": "lab04_agent_ready_repos_and_loop_engineering",
+      "unlocks_products": [
+        "B-CageRunner",
+        "C-ExplainGate",
+        "A-AuthorityFabric"
+      ]
+    },
+    {
+      "paper_id": "cs146s-2026-w1-minimalist-harness-transcript",
+      "title": "CS146S Fall 2026 Week 1 Thu Lecture: Minimalist Harnesses, Prompt Shrinkage & Flat-File Memory",
+      "year": 2026,
+      "institution_type": "academia",
+      "theme": "Agent Harness Traces & Tool Ergonomics",
+      "subtheme": "Minimalist Harnesses & System Prompt Shrinkage",
+      "fundamental_limit": "information",
+      "what_changed": "Live trace dissection of Claude Code (Opus 5.5) showing system prompt shrinkage from ~200-250 lines to ~50-80 lines, ~40 native Swiss Army knife tools (Bash, SQL) vs. 110+ MCP tools, and project-level flat-file implicit memory.",
+      "measured_delta": "Cuts hidden pre-turn token tax (~8% recent prompt reduction on top of 200-250 -> ~50-80 lines), avoids overconstraining frontier models, and matches retrieval benchmarks without RAG/GraphRAG complexity.",
+      "where_it_breaks": "Smaller or older models lacking built-in CLI/Git priors still require explicit standing instructions.",
+      "source_path": "raw-material/transcripts/9-24-26-transcript.txt",
+      "source_sha256": "c19a165345967e2668c0273345e2eac2b42cc9386eede015ce6a0c36c5f5549b",
+      "linked_mml_slug": "01-agent-harness-trace-and-tools",
+      "linked_lab_id": "lab01_agent_harness_trace_and_tools",
+      "unlocks_products": [
+        "A-AuthorityFabric",
+        "D-PinGate"
+      ]
+    },
+    {
+      "paper_id": "cs146s-2026-w2-reppit-smart-tokens-transcript",
+      "title": "CS146S Fall 2026 Week 2 Tue Lecture: RePPIT, Smart Tokens & Proposal-Boundary Clearing",
+      "year": 2026,
+      "institution_type": "academia",
+      "theme": "Context Engineering, Specs & Authority Maps",
+      "subtheme": "Smart Tokens, Compaction & Proposal-Boundary Context Clearing",
+      "fundamental_limit": "information",
+      "what_changed": "Structured five-stage RePPIT workflow (Research -> 2 orthogonal Proposals -> clear session -> scoped Plan with non-goals -> Implement/Test) paired with proactive compaction at 250k-450k smart tokens and strong-early / light-late model routing.",
+      "measured_delta": "Prevents rejected proposal tokens from contaminating downstream implementation and keeps reasoning inside the ~250k-450k smart-token band (half to three-quarters of 1M advertised capacity).",
+      "where_it_breaks": "Overkill for single-file copy tweaks or trivial bug fixes where vanilla prompting is faster.",
+      "source_path": "raw-material/transcripts/9-29-26-transcript.txt",
+      "source_sha256": "c7ad161830111a6c599abb60634e88406d0a506ccf323ca480f1c4e601ce1704",
+      "linked_mml_slug": "03-context-engineering-specs-and-authority-maps",
+      "linked_lab_id": "lab03_context_engineering_specs_and_authority_maps",
+      "unlocks_products": [
+        "A-AuthorityFabric",
+        "D-PinGate"
+      ]
+    },
+    {
+      "paper_id": "cs146s-2026-w2-mcp-code-mode-transcript",
+      "title": "CS146S Fall 2026 Week 2 Thu Lecture: MCP Code Mode (Search + Execute) & Outcome Tools",
+      "year": 2026,
+      "institution_type": "academia",
+      "theme": "Agent Harness Traces & Tool Ergonomics",
+      "subtheme": "MCP Code Mode & Outcome-Oriented Tool Consolidation",
+      "fundamental_limit": "waiting_or_movement",
+      "what_changed": "Replaces 1-to-1 REST-to-MCP wrappers (120-150 tools/server; ~9,300/10,000 JSONL trace lines) with semantic outcome tools (strict Pydantic types + custom exceptions) and Code Mode: a 2-tool meta-MCP server (search + VM execute).",
+      "measured_delta": "Cited studies report >90% token reduction while scaling across arbitrary MCP servers and eliminating multi-turn LLM round trips for cross-service glue.",
+      "where_it_breaks": "Adds VM execution and gateway complexity that is unnecessary for a single 3-tool local service.",
+      "source_path": "raw-material/transcripts/10-1-26-transcript.txt",
+      "source_sha256": "2d9e7eda8f8e8659d34ad4ae38cbbf19373517468fd8550b76f014e0cba3cd03",
+      "linked_mml_slug": "01-agent-harness-trace-and-tools",
+      "linked_lab_id": "lab01_agent_harness_trace_and_tools",
+      "unlocks_products": [
+        "D-PinGate"
+      ]
+    },
+    {
+      "paper_id": "switchyard-2026-cost-bounded-grader-inc2207",
+      "title": "CS146S Fall 2026 Week 6: Switchyard Cost-Bounded Cold-Container Grader (INC-2207)",
+      "year": 2026,
+      "institution_type": "academia",
+      "theme": "Agent-Ready Repos & Loop Engineering",
+      "subtheme": "Cost-Bounded Cold-Container Harness Grading",
+      "fundamental_limit": "boundary_constraint",
+      "what_changed": "Grades submitted agent setups (./run.sh task.md) inside an unprivileged cold container with a 10-minute wall-clock cap and $2.00 metered gateway budget across 4 rate-card models, replacing app/, incident/, and task.md before scoring hidden repair scenarios and exact out/impact.json blast radius.",
+      "measured_delta": "Forces genuine harness engineering (prompt caching, small/medium model routing, deterministic impact scripts) rather than hardcoding patches inside app/ or overspending frontier tokens.",
+      "where_it_breaks": "Cold-start 10-minute / $2.00 constraints penalize exploratory multi-agent loops that lack fast local evaluation or structured routing.",
+      "source_path": "raw-material/assignments/fall2026/week6/assignment.md",
+      "source_sha256": "30d1e5fadeca95a164313dd6004143e2825611ce688106c9e2a0556c8c67db0e",
+      "linked_mml_slug": "04-agent-ready-repos-and-loop-engineering",
+      "linked_lab_id": "lab04_agent_ready_repos_and_loop_engineering",
+      "unlocks_products": [
+        "B-CageRunner",
+        "D-PinGate"
+      ]
     }
   ]
 }

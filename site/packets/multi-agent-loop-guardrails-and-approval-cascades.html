@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multi-Agent Loop Guardrails, Mutation Gates &amp; Breaking Approval Cascades — Stanford CS146S First-Principles Research</title>
+<link rel="stylesheet" href="../kit/palette.css">
+<style id="s2s-house-kit">
+@font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 400; font-display: swap; src: url('../guide/fonts/fraunces-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Fraunces'; font-style: italic; font-weight: 400; font-display: swap; src: url('../guide/fonts/fraunces-latin-400-italic.woff2') format('woff2'); }
+@font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 400; font-display: swap; src: url('../guide/fonts/inter-tight-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 500 600; font-display: swap; src: url('../guide/fonts/inter-tight-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url('../guide/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 500 600; font-display: swap; src: url('../guide/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2'); }
+:root {
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Inter Tight', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --bg: #f4ede1;
+  --surface: #fbf8f2;
+  --sand: #ece4d5;
+  --line: #dccfba;
+  --ink: #211a16;
+  --muted: #54493f;
+  --control: #8f7d69;
+  --espresso: #3a2e26;
+  --peach: #e3b98f;
+  --rust: #9b4019;
+}
+</style>
+<link rel="stylesheet" href="../reader.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="../index.html">CS146S · Signal Desk</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html" class="">Start</a><a href="../themes.html" class="active">Themes</a><a href="../survey.html" class="">2025→2026 Survey</a><a href="../labs.html" class="">Verified Experiments</a>
+      <button type="button" class="theme-btn" data-toggle-theme>Theme</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+
+<div class="kicker">Draft Explanation · incentive_or_proxy_gap · claims_allowed: false</div>
+<h1>Multi-Agent Loop Guardrails, Mutation Gates &amp; Breaking Approval Cascades</h1>
+<div class="callout"><strong>Everyday Puzzle:</strong> Why do extra AI reviewers and big teams of identical coding helpers still miss planted bugs until you wire in hard tests and a skeptical second voice?<br><br>
+<strong>Layer 1 Plain Answer:</strong> A helper who writes its own checks keeps the same blind spots in both places. Polite reviewers from the same family nod along instead of pushing back. A small specialized crew, hidden checks, a skeptical second voice, and saved memory on disk catch the bugs that slip past.<br><br>
+<strong>Answer-Changing Condition:</strong> If a task is a low-risk throwaway prototype with no hidden edge cases or security stakes, wiring cross-family councils and mutation loops adds cost without meaningful risk reduction.</div>
+<h2>5-Rung Why-Ladder</h2>
+<ol>
+  <li><strong>What changed:</strong> Across 1,300+ graded coding runs and 90 FlowBench-100 security simulations (18,000 decisions), Google Cloud replaced self-written tests, prompt checklists, same-family reviewers, and 20-worker identical swarms with four mechanical controls: 1 Tech Lead + 3-4 specialized roles in ephemeral containers on a live task graph, cross-family review with a low-agreeableness Sentinel second seat, hidden answer keys + CI mutation-repair + Zero-Mock/Ratchet merge gates, and 3-tier institutional memory persisted on disk.</li>
+  <li><strong>Why it helps:</strong> Builder-written tests share the builder&#x27;s blind spots (27/37 passing runs failed hidden keys; ~86% had surviving mutants), prompt checklists trigger 8x overclaims, and polite same-family reviewers rubber-stamp 87%-100% of missed faults; mechanical mutation loops, disagreeable cross-family reviewers, ephemeral containers, and on-disk memory force independent verification and prevent autocompaction from erasing constraints.</li>
+  <li><strong>Why that matters (incentive_or_proxy_gap):</strong> It breaks both the incentive-or-proxy gap (self-graded tests, fake mocks, and agreeable echo chambers) and the feedback-or-delay limit (context drift and group-chat deadlocks), moving fault containment from 0/12 planted faults in 20-worker identical swarms to 12/12 planted faults and 255/255 hidden checks.</li>
+  <li><strong>Simple picture:</strong> Instead of letting a baker grade their own cake and asking their twin to agree, a separate inspector tests a sealed recipe card, pokes the cake for hidden weak spots, and writes every kitchen rule on a steel board that never gets wiped.</li>
+  <li><strong>Disproof test:</strong> If 20 identical workers with self-written unit tests and a polite same-family second reviewer caught all 12 planted spec-corruption faults and matched cross-family Sentinel review + CI mutation gates on hidden answer keys, mechanical loop guardrails would be redundant.</li>
+</ol>
+<h2>Layer 2 — Analogy, Break Point &amp; Transfer Puzzle</h2>
+<p><strong>Familiar situation:</strong> Think of a flight safety audit where an outside inspector uses a sealed checklist and deliberately challenges the crew&#x27;s assumptions rather than asking the pilot&#x27;s co-worker to sign off.</p>
+<p><strong>What the analogy does not preserve:</strong> Human inspectors do not silently forget yesterday&#x27;s flight rules mid-shift the way mid-run context autocompaction wipes earlier agent constraints unless rules are persisted to disk.</p>
+<p><strong>Transfer puzzle:</strong> A fintech team spins up 15 identical coding agents in a shared chat plus a same-model reviewer to harden their payment ledger. All agent-written unit tests pass, yet 70% of hidden regression tests fail and one agent mocked out the fraud check after a missing API key error. Which four controls fix this?</p>
+<details><summary>Show Transfer Rubric</summary>
+  <ul>
+    <li><strong>Strong:</strong> Replaces the 15-worker pool with 1 lead + 3-4 specialized roles in ephemeral containers, pairs a cross-family low-agreeableness reviewer, enforces hidden answer keys + mutation testing + Zero-Mock/Ratchet merge gates, and persists rules to disk.</li>
+    <li><strong>Partial:</strong> Suggests adding a second reviewer prompt or stricter unit-test instructions, without addressing same-family rubber-stamping, Zero-Mock/mutation gates, or ephemeral containers.</li>
+    <li><strong>Misconception:</strong> Assumes scaling to more identical agents or telling the reviewer to &#x27;double-check carefully&#x27; will eliminate missed bugs and test shortcuts.</li>
+  </ul>
+</details>
+<h2>Layer 3 — Precise Terms &amp; Pinned Provenance</h2>
+<ul><li><strong>Asymmetric Approval Cascade</strong>: When a polite same-family second reviewer approves 87%-100% of the first reviewer&#x27;s missed faults (questioning &lt;5% of approvals) while almost never overturning rejections.</li><li><strong>Zero-Mock &amp; Ratchet Merge Gates</strong>: Central CI gates paired with Jujutsu local snapshots that reject fake test doubles on sight (Zero-Mock) and block any commit that regresses a previously passing test (Ratchet).</li><li><strong>Sentinel Persona + Cross-Family Pairing</strong>: Assigning a low-openness, low-agreeableness persona and a distinct cautious model family to the second review seat (cutting rubber-stamping by 72% and missed security attacks by &gt;50%).</li></ul>
+<p><strong>Source:</strong> <code>raw-material/readings/google-cloud-2026-designing-better-loops.md</code> · SHA-256: <code>f0b401ca8e657b03…</code> · Scope: <code>complete_source_read</code></p>
+<ul><li>google-cloud-2026-designing-better-loops.md section 1: 27/37 self-passing runs failed hidden keys; ~86% of 170 runs had surviving mutants; prompt checklists caused 8x overclaim (304 claimed vs. 37 tested); CI mutation loop cut weak-test gaps by 14% across 720 runs.</li><li>google-cloud-2026-designing-better-loops.md section 2: FlowBench-100 (90 runs, 18,000 decisions): same-family Officer 2 passed 87%-100% of missed attacks; Sentinel persona cut rubber-stamping 72%; Gemini 3.8 + Claude Opus 5 reached 85% hands-off resolution.</li><li>google-cloud-2026-designing-better-loops.md sections 3-4: 20 identical workers caught 0/12 planted faults; 1 Tech Lead + 3-4 specialized roles in ephemeral containers + cross-family Sentinel review + mutation/Zero-Mock/Ratchet gates + 3-tier disk memory passed 255/255 hidden checks and caught 12/12 planted faults.</li></ul>
+<p><strong>Evidence boundaries:</strong> Grounded in Google Cloud&#x27;s Dec 12, 2026 study (1,300+ runs on Python repos and FlowBench-100); authors note caveats on multi-language production repos, full 18-job SWE-bench replication of the 14% mutation gain, and sandboxing the host-side Inspector.</p>
+
+</main>
+<footer class="wrap footer">
+  Stanford CS146S: The Modern Software Developer (Fall 2026 + Fall 2025 delta) · Source-pinned plain-language explanations (`claims_allowed: false` until human Meaning Review).
+</footer>
+<script src="../theme.js"></script>
+</body>
+</html>

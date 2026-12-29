@@ -1,5 +1,5 @@
 {
-  "file_count": 117,
+  "file_count": 118,
   "files": {
     "deck.html": "96518adbfa9091e58e6aeb21cde0519bb1930e32b51f78bfe104904151ec6bde",
     "earlier-index.html": "db86f9d8dfb146d4af4a26c117b70a50861f0364c5e2f987ef9a21b138f8a084",
@@ -85,6 +85,7 @@
     "packets/mcp-code-mode-and-outcome-tools.html": "7ae4ee2a2ab5d7258d300cb944d2ce0b9e036eba4bdbc3fbd54913cadc6e357a",
     "packets/mcp-tool-ergonomics-and-oauth.html": "8df49a94bbf4b7170c7ca03337c5af6efd47a3961a005edbaf54337bb7cd1ab9",
     "packets/minimalist-harness-and-system-prompt-shrinkage.html": "e9ca7407df0d0f0ac899de916ff29f28dfa0ec17d9422bc016b25b8b99b1ec82",
+    "packets/multi-agent-loop-guardrails-and-approval-cascades.html": "9b201ca689bb6ff36837037e7ccd0b7310196f3b2df80ee727d6e6fc8e584df2",
     "packets/post-deployment-ai-sre-self-healing-ops.html": "ebc67dbe49b09857a92bd21250b9d4672d742a21e1b13c5bd232f92821f82e82",
     "packets/repo-context-files-signal-vs-noise.html": "b4d3064650a2d85648af81060ebadde2d39998c62def52f286eaee4f7375781e",
     "packets/sandboxed-background-agents-issue-to-pr.html": "f38d3a84f0cb28f8e8b6aa6bdc45d572978e2ec7211ae10408794a32fc6c21d1",

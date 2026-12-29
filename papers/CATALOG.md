@@ -3,7 +3,7 @@
 review_status: "draft_awaiting_meaning_review"
 claims_allowed: false
 
-All **16 primary sources** below are SHA-256 pinned in [`papers/findings-ledger.json`](findings-ledger.json) to verified local files inside `raw-material/`, mapped across **8 course themes**, **6 fundamental limits**, **8 deterministic Zero-GPU labs**, and **4 ForgeOS Product North Stars** (`A-AuthorityFabric`, `B-CageRunner`, `C-ExplainGate`, `D-PinGate`).
+All **21 primary sources** below are SHA-256 pinned in [`papers/findings-ledger.json`](findings-ledger.json) to verified local files inside `raw-material/`, mapped across **6 course themes (25 subthemes)**, **6 fundamental limits**, **8 deterministic Zero-GPU labs**, and **4 ForgeOS Product North Stars** (`A-AuthorityFabric`, `B-CageRunner`, `C-ExplainGate`, `D-PinGate`).
 
 ---
 
@@ -27,8 +27,13 @@ All **16 primary sources** below are SHA-256 pinned in [`papers/findings-ledger.
 | 14 | `aiopslab-itbench-2025-post-alert-ai-sre` | 2025 | `academia` | Production SDLC · Post-Alert AI SRE | `feedback_or_delay` | AIOpsLab (MLSys 2025) & ITBench (ICML 2025) fault-injected SRE triage | `D-PinGate`, `B-CageRunner` |
 | 15 | `kv-cache-2026-quadratic-agent-economics` | 2026 | `industrial_lab` | Production SDLC · KV Prefix Cache | `waiting_or_movement` | ~90% cache discount; Lab 08 `-89.7%` cost over 80 turns (`$22.88 -> $2.36`) | `A-AuthorityFabric`, `D-PinGate` |
 | 16 | `owasp-mcp03-2025-supply-chain-security` | 2025 | `industry` | Production SDLC · MCP Supply-Chain Security | `boundary_constraint` | Invariant Labs SSH exfil, Trail of Bits line jumping, `MCP03:2025` rug pulls, `20` safety classes | `D-PinGate` |
+| 17 | `google-cloud-2026-designing-better-loops` | 2026 | `industrial_lab` | Loop Engineering & Multi-Agent Review · Guardrails & Approval Cascades | `incentive_or_proxy_gap` | 1,300+ runs / 18,000 decisions: `27/37` self-passing fail hidden keys; `Sentinel` cuts rubber-stamping `-72%`; 4 controls hit `12/12` planted faults & `255/255` hidden checks | `B-CageRunner`, `C-ExplainGate`, `A-AuthorityFabric` |
+| 18 | `cs146s-2026-w1-minimalist-harness-transcript` | 2026 | `academia` | Harness Traces · Minimalist Harness & Flat-File Memory | `information` | Opus 5.5 prompt shrunk `200–250 -> ~50–80` lines; ~40 native tools vs. 110+ MCP; flat-file memory beats RAG complexity | `A-AuthorityFabric`, `D-PinGate` |
+| 19 | `cs146s-2026-w2-reppit-smart-tokens-transcript` | 2026 | `academia` | Context Engineering · Smart Tokens & Proposal Clearing | `information` | `250k–450k` smart-token compaction band inside 1M window; proposal-boundary clearing prevents draft mixups; strong-early / light-late routing | `A-AuthorityFabric`, `D-PinGate` |
+| 20 | `cs146s-2026-w2-mcp-code-mode-transcript` | 2026 | `academia` | Harness Traces · MCP Code Mode (`search` + `execute`) | `waiting_or_movement` | `M x N -> M + N`; 10k-line trace bloat; 2-tool meta-MCP Code Mode (`search` + VM `execute`) cuts token overhead `>90%` | `D-PinGate` |
+| 21 | `switchyard-2026-cost-bounded-grader-inc2207` | 2026 | `academia` | Loop Engineering · Cost-Bounded Cold-Container Grader | `boundary_constraint` | `./run.sh task.md` in 10-min cold container with `$2.00` gateway cap across 4 models (`INC-2207` repair + exact `out/impact.json`) | `B-CageRunner`, `D-PinGate` |
 
 ---
 
 ## Verification Gate
-Run `python3 vision/verify_claims_gate.py` to verify that `papers/findings-ledger.json` and every `vision/*.md` document remain in `draft_awaiting_meaning_review` (`claims_allowed: false`) and that all 16 pinned `source_sha256` hashes match the local files on disk.
+Run `python3 vision/verify_claims_gate.py` to verify that `papers/findings-ledger.json` remains in `draft_awaiting_meaning_review` (`claims_allowed: false`) and that all **21 pinned `source_sha256` hashes** match the local files on disk.
