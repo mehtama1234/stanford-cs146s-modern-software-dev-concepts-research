@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart text pieces, Context Compaction &amp; Proposal-Clearing in RePPIT — Stanford CS146S First-Principles Research</title>
+<link rel="stylesheet" href="../kit/palette.css">
+<style id="s2s-house-kit">
+@font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 400; font-display: swap; src: url('../guide/fonts/fraunces-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Fraunces'; font-style: italic; font-weight: 400; font-display: swap; src: url('../guide/fonts/fraunces-latin-400-italic.woff2') format('woff2'); }
+@font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 400; font-display: swap; src: url('../guide/fonts/inter-tight-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 500 600; font-display: swap; src: url('../guide/fonts/inter-tight-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url('../guide/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 500 600; font-display: swap; src: url('../guide/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2'); }
+:root {
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Inter Tight', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --bg: #f4ede1;
+  --surface: #fbf8f2;
+  --sand: #ece4d5;
+  --line: #dccfba;
+  --ink: #211a16;
+  --muted: #54493f;
+  --control: #8f7d69;
+  --espresso: #3a2e26;
+  --peach: #e3b98f;
+  --rust: #9b4019;
+}
+</style>
+<link rel="stylesheet" href="../reader.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="../index.html">CS146S · Signal Desk</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html" class="">Start</a><a href="../themes.html" class="active">Themes</a><a href="../survey.html" class="">2025→2026 Survey</a><a href="../labs.html" class="">Verified Experiments</a>
+      <button type="button" class="theme-btn" data-toggle-theme>Theme</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+
+<div class="kicker">Draft Explanation · information · claims_allowed: false</div>
+<h1>Smart text pieces, Context Compaction &amp; Proposal-Clearing in RePPIT</h1>
+<div class="callout"><strong>Everyday Puzzle:</strong> If a coding model claims a million-text piece window, why should you clear the chat right after choosing a design plan?<br><br>
+<strong>Layer 1 Plain Answer:</strong> Not every word in a huge window stays sharp. Once you pick one draft, leaving the rejected draft on the table invites a mixup during building. Saving the winning choice to a file and starting fresh keeps the work focused on one clear path.<br><br>
+<strong>Answer-Changing Condition:</strong> For a tiny single-file copy tweak or one-line fix, spinning up separate research, proposal, and fresh-session steps costs more time than a direct one-turn edit.</div>
+<h2>5-Rung Why-Ladder</h2>
+<ol>
+  <li><strong>What changed:</strong> In Week 2&#x27;s live RePPIT workflow (Research, Propose two orthogonal solutions, Plan, Implement, Test), practitioners treat only ~250k-450k text pieces (roughly half to three-quarters of a 1M window) as useful &#x27;smart text pieces&#x27;, compact proactively before hitting that ceiling, clear the session after picking one proposal so rejected alternatives do not linger, and route strong models to early design stages while using lighter models for implementation and testing.</li>
+  <li><strong>Why it helps:</strong> Writing the chosen spec to disk and opening a clean session removes abandoned design branches and stale exploration turns that otherwise pull attention away from the winning plan; matching heavy models to architecture and lighter models to well-specified edits concentrates reasoning budget where ambiguity actually lives.</li>
+  <li><strong>Why that matters (information):</strong> It removes the information and feedback-or-delay limits caused by stale working memory: an advertised 1M window still degrades past its smart-text piece threshold, and leftover rejected proposals silently steer implementation toward the wrong branch.</li>
+  <li><strong>Simple picture:</strong> After comparing two kitchen blueprints on a table, you roll up the rejected drawing and lock it in a drawer before the builder starts cutting cabinets from the chosen sheet.</li>
+  <li><strong>Disproof test:</strong> If keeping both accepted and rejected design proposals plus 800,000 text pieces of raw exploration history in one uninterrupted session produced the same implementation accuracy and cost as clearing context after proposal selection and compacting at 250k-450k text pieces, context clearing would add no value.</li>
+</ol>
+<h2>Layer 2 — Analogy, Break Point &amp; Transfer Puzzle</h2>
+<p><strong>Familiar situation:</strong> Picture a movie director who auditions three script endings, then prints only the chosen ending on fresh paper for the camera crew so nobody shoots a scene from an old draft.</p>
+<p><strong>What the analogy does not preserve:</strong> A human crew can usually recognize a crossed-out page as rejected, whereas a language model still attends to rejected proposal text pieces sitting in the same conversation history.</p>
+<p><strong>Transfer puzzle:</strong> An engineer uses one long 600,000-text piece chat to investigate a billing bug, debate three database migration options, pick Option B, and ask the agent to code it. The resulting patch accidentally mixes column names from Option A and Option B. What workflow change prevents this?</p>
+<details><summary>Show Transfer Rubric</summary>
+  <ul>
+    <li><strong>Strong:</strong> Writes the chosen Option B design and explicit non-goals to a clean plan file, clears/resets the session before implementation so Option A is absent from context, and uses a strong model for planning with a lighter model for bounded edits.</li>
+    <li><strong>Partial:</strong> Suggests reminding the agent in a new message to ignore Option A, without clearing the bloated 600k-text piece session.</li>
+    <li><strong>Misconception:</strong> Believes that because the model supports 1,000,000 text pieces, keeping the entire debate in one thread gives the model richer context.</li>
+  </ul>
+</details>
+<h2>Layer 3 — Precise Terms &amp; Pinned Provenance</h2>
+<ul><li><strong>Smart text pieces vs. Dumb Zone</strong>: The usable portion of a context window (roughly 250k-450k text pieces, or half to three-quarters of an advertised 1M window) before extra history starts hurting reasoning.</li><li><strong>RePPIT (Research, Propose, Plan, Implement, Test)</strong>: A five-stage spec-driven workflow where the agent first documents current code, proposes two orthogonal options, writes a scoped design plan, then implements and verifies.</li><li><strong>Proposal-Boundary Context Clearing</strong>: Persisting the chosen proposal to disk and starting a fresh agent session so discarded alternatives cannot confuse downstream implementation.</li></ul>
+<p><strong>Source:</strong> <code>raw-material/transcripts/9-29-26-transcript.txt</code> · SHA-256: <code>c7ad161830111a6c…</code> · Scope: <code>complete_source_read</code></p>
+<ul><li>9-29-26-transcript.txt lines 51-57 &amp; 227-241: Effective &#x27;smart text pieces&#x27; are roughly half to three-quarters of advertised 1M capacity; compaction studies recommend compressing around 250,000-450,000 text pieces.</li><li>9-29-26-transcript.txt lines 127-151 &amp; 233-236: Propose two orthogonal solutions (diminishing returns past two), then clear context after selecting one so unused text pieces from the rejected proposal do not confuse the agent.</li><li>9-29-26-transcript.txt lines 237-255: Use a strong model for Research/Propose/Plan and lighter models for Implement/Test; scale process weight from vanilla prompting (copy fixes) to full RePPIT (medium features and refactors).</li></ul>
+<p><strong>Evidence boundaries:</strong> Grounded in Mihail Eric&#x27;s Week 2 Tuesday live RePPIT demonstration and cited compaction study range (250k-450k text pieces); exact thresholds vary by model generation and task complexity.</p>
+
+</main>
+<footer class="wrap footer">
+  Stanford CS146S: The Modern Software Developer (Fall 2026 + Fall 2025 delta) · Source-pinned plain-language explanations (`claims_allowed: false` until human Meaning Review).
+</footer>
+<script src="../theme.js"></script>
+</body>
+</html>
